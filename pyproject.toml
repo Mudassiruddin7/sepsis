@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "glassbox"
+version = "0.1.0"
+description = "Perturbation-based verification of glass-box explanations in sepsis clinical decision support"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "pandas>=2.1",
+    "pyarrow",
+    "scipy",
+    "scikit-learn",
+    "xgboost>=2.0",
+    "matplotlib",
+    "pyyaml",
+    "typer",
+    "tqdm",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+llm-local = ["torch", "transformers>=4.56", "huggingface_hub"]   # the free local narrators (llm.backend: local_hf)
+llm-api = ["anthropic"]                                           # optional paid hosted narrator (llm.backend: anthropic)
+
+[project.scripts]
+glassbox = "glassbox.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]

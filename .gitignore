@@ -1,0 +1,28 @@
+# PhysioNet credentialed DUA: never commit patient-level data or anything derived from it.
+# Raw data, caches, manifests of local files
+/data/
+*.parquet
+*.feather
+*.npz
+*.npy
+*.pkl
+*.pickle
+*.joblib
+# models trained on patient data
+outputs/models/
+*.ubj
+*.json.model
+# per-alert / per-claim tables and any row-level outputs
+outputs/tables/
+outputs/rows/
+# LLM narrations of patient-derived facts and their audits
+outputs/llm_cache/
+outputs/llm_check_flags.jsonl
+outputs/llm_flag_audit.json
+# scratch
+*.log
+# python
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
