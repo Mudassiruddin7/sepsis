@@ -348,3 +348,128 @@ Only datasets that are (a) accessible to the project owner and (b) used in the r
 | ML tool training | 554,389 rows (12,452 positive), 124 features, 94 trees, alert threshold 0.0266 (maximises validation utility 0.434) |
 
 Re-run with `python -m glassbox all` from the project folder. Case-level and claim-level tables are in `outputs/tables/`.
+
+<!-- prereg-v1 study: start -->
+## 8. Confirmatory study: lab-value faithfulness under transport (pre-registered)
+
+Pre-registration preregistration.yaml frozen 2026-11-15T11:26:33Z (SHA-256 4beba2e378a7, git tag prereg-v1) before any model was applied to full MIMIC-IV 3.1 or eICU-CRD 2.0. Sections 1-7 above are the earlier exploratory run (demos, v1 labels) and are not confirmatory.
+
+Question: when an alert's explanation cites a lab, is the alert driven by the lab's value, and does that change at new hospitals (PhysioNet B, eICU) and in later eras of the same hospital (MIMIC-IV)? An alert counts as lab-value faithful (LVF) if setting every cited abnormal lab to its normal reference value lowers the risk by at least the frozen materiality threshold. The verifier does not use labels; the label rule (ricu primary, v1 as sensitivity S1) only affects accuracy, the cohort and the correct-versus-false alert comparison. eICU results are proxy-based (antibiotic-only suspicion of infection). MIMIC-IV is the same hospital as the training data.
+
+### 8.1 Hypotheses
+
+| Hypothesis | Estimate (95% CI) | p | Holm p | Verdict |
+|---|---|---|---|---|
+| H1: PhysioNet B (new hospital) minus A test | -0.5% (-6.0% to 5.0%) | 0.841 | - |  |
+| H1: eICU (new hospitals; proxy labels) minus A test | 20.0% (15.1% to 25.2%) | 0.000 | - |  |
+| H1 overall |  |  |  | not supported |
+| H2 | -0.076 (-0.108 to -0.044) | 0.000 | 0.000 | supported |
+| H3 | 32.3% (26.8% to 37.3%) | 0.000 | 0.000 | supported |
+| H4 | 24.2% (18.7% to 29.7%) | 0.000 | 0.000 | not supported |
+| H5 | -0.073 (-0.103 to -0.047) | 0.000 | 0.000 | supported |
+
+H1: LVF lower at new hospitals (PhysioNet B and eICU) than on PhysioNet A test (primary; both CIs must exclude 0); H2: LVF declines across MIMIC-IV eras (same hospital, later eras); H3: LVF higher without measurement features (PhysioNet A test); H4: Transport drop A test -> eICU smaller without measurement features; H5: Retrain agreement (Fleiss kappa) lower on eICU than on A test.
+
+### 8.2 Faithfulness next to accuracy
+
+| Tool | Dataset | Alerts | Lab-citing | LVF (95% CI) | Top-1 verified (95% CI) | AUROC | Norm. utility |
+|---|---|---|---|---|---|---|---|
+| XGBoost + TreeSHAP, with measurement features | PhysioNet A test (internal) | 1133 | 374 | 63.1% (58.6% to 67.9%) | 92.2% (90.6% to 93.8%) | 0.846 | 0.404 |
+| XGBoost + TreeSHAP, with measurement features | PhysioNet B (new hospital) | 4113 | 1528 | 62.6% (60.1% to 65.1%) | 88.9% (87.9% to 90.0%) | 0.794 | 0.262 |
+| XGBoost + TreeSHAP, with measurement features | MIMIC-IV (same hospital, later eras) | 20000 | 8673 | 72.5% (71.6% to 73.5%) | 89.3% (88.8% to 89.8%) | 0.796 | -0.489 |
+| XGBoost + TreeSHAP, with measurement features | eICU (new hospitals; proxy labels) | 20000 | 7767 | 83.1% (81.9% to 84.3%) | 91.4% (90.4% to 92.3%) | 0.732 | -0.540 |
+| XGBoost + TreeSHAP, without measurement features | PhysioNet A test (internal) | 1192 | 433 | 95.4% (93.3% to 97.2%) | 98.5% (97.6% to 99.2%) | 0.833 | 0.379 |
+| XGBoost + TreeSHAP, without measurement features | PhysioNet B (new hospital) | 4723 | 1663 | 94.2% (93.0% to 95.2%) | 97.5% (97.0% to 97.9%) | 0.784 | 0.233 |
+| XGBoost + TreeSHAP, without measurement features | MIMIC-IV (same hospital, later eras) | 20000 | 9014 | 91.0% (90.4% to 91.6%) | 94.7% (94.3% to 95.0%) | 0.784 | -0.520 |
+| XGBoost + TreeSHAP, without measurement features | eICU (new hospitals; proxy labels) | 20000 | 8855 | 91.2% (90.6% to 91.9%) | 94.2% (93.6% to 94.8%) | 0.728 | -0.558 |
+| XGBoost, measurement features only (control) | PhysioNet A test (internal) | 1128 | 335 | 0.0% (0.0% to 0.0%) | 0.0% (0.0% to 0.0%) | 0.822 | 0.365 |
+| XGBoost, measurement features only (control) | PhysioNet B (new hospital) | 3893 | 1304 | 0.0% (0.0% to 0.0%) | 0.0% (0.0% to 0.0%) | 0.739 | 0.240 |
+| XGBoost, measurement features only (control) | MIMIC-IV (same hospital, later eras) | 20000 | 5879 | 0.0% (0.0% to 0.0%) | 0.0% (0.0% to 0.0%) | 0.765 | -0.503 |
+| XGBoost, measurement features only (control) | eICU (new hospitals; proxy labels) | 20000 | 3394 | 0.0% (0.0% to 0.0%) | 0.0% (0.0% to 0.0%) | 0.721 | -0.564 |
+| Logistic regression + coefficients | PhysioNet A test (internal) | 1275 | 369 | 59.9% (55.0% to 64.8%) | 95.1% (93.7% to 96.2%) | 0.813 | 0.356 |
+| Logistic regression + coefficients | PhysioNet B (new hospital) | 4101 | 1572 | 57.5% (55.1% to 60.0%) | 91.2% (90.2% to 92.1%) | 0.748 | 0.184 |
+| Logistic regression + coefficients | MIMIC-IV (same hospital, later eras) | 20000 | 7598 | 61.2% (60.1% to 62.4%) | 91.7% (91.3% to 92.2%) | 0.810 | -0.265 |
+| Logistic regression + coefficients | eICU (new hospitals; proxy labels) | 20000 | 7093 | 74.1% (72.4% to 75.9%) | 95.9% (95.4% to 96.3%) | 0.725 | -0.261 |
+| GRU + integrated gradients | PhysioNet A test (internal) | 1181 | 348 | 59.5% (53.7% to 64.4%) | 86.4% (84.4% to 88.3%) | 0.810 | 0.335 |
+| GRU + integrated gradients | PhysioNet B (new hospital) | 3672 | 1135 | 47.4% (44.5% to 50.3%) | 89.7% (88.7% to 90.7%) | 0.743 | 0.169 |
+| GRU + integrated gradients | MIMIC-IV (same hospital, later eras) | 20000 | 7258 | 53.0% (51.8% to 54.2%) | 84.6% (84.1% to 85.1%) | 0.795 | -0.258 |
+| GRU + integrated gradients | eICU (new hospitals; proxy labels) | 20000 | 5698 | 66.8% (65.0% to 68.5%) | 93.1% (92.6% to 93.7%) | 0.715 | -0.427 |
+| SIRS rule (positive control) | PhysioNet A test (internal) | 2340 | 1084 | 100.0% (100.0% to 100.0%) | 100.0% (100.0% to 100.0%) | 0.642 | -0.010 |
+| SIRS rule (positive control) | PhysioNet B (new hospital) | 12735 | 4748 | 100.0% (100.0% to 100.0%) | 100.0% (100.0% to 100.0%) | 0.666 | -0.145 |
+| SIRS rule (positive control) | MIMIC-IV (same hospital, later eras) | 20000 | 10416 | 100.0% (100.0% to 100.0%) | 100.0% (100.0% to 100.0%) | 0.613 | -0.343 |
+| SIRS rule (positive control) | eICU (new hospitals; proxy labels) | 20000 | 10723 | 100.0% (100.0% to 100.0%) | 100.0% (100.0% to 100.0%) | 0.581 | -0.404 |
+| Sepsis-3 organ rule (positive control) | PhysioNet A test (internal) | 930 | 839 | 100.0% (100.0% to 100.0%) | 100.0% (100.0% to 100.0%) | 0.525 | -0.033 |
+| Sepsis-3 organ rule (positive control) | PhysioNet B (new hospital) | 4517 | 4058 | 100.0% (100.0% to 100.0%) | 100.0% (100.0% to 100.0%) | 0.630 | 0.019 |
+| Sepsis-3 organ rule (positive control) | MIMIC-IV (same hospital, later eras) | 20000 | 17515 | 100.0% (100.0% to 100.0%) | 100.0% (100.0% to 100.0%) | 0.562 | -0.146 |
+| Sepsis-3 organ rule (positive control) | eICU (new hospitals; proxy labels) | 20000 | 16676 | 100.0% (100.0% to 100.0%) | 100.0% (100.0% to 100.0%) | 0.573 | -0.095 |
+
+![Lab-value faithful share by dataset, with and without measurement features](study/figures/lvf_by_dataset_light.png)
+
+Accuracy cost of removing measurement features (hourly AUROC, without minus with; paired cluster bootstrap): PhysioNet A test (internal) -0.013 (-0.025 to -0.002); PhysioNet B (new hospital) -0.011 (-0.020 to -0.002); MIMIC-IV (same hospital, later eras) -0.013 (-0.014 to -0.012); eICU (new hospitals; proxy labels) -0.004 (-0.007 to -0.002).
+
+### 8.3 MIMIC-IV: same hospital, later eras
+
+| Era | Lab-citing alerts | LVF (95% CI) | AUROC |
+|---|---|---|---|
+| 2008 - 2010 | 2776 | 75.7% (74.1% to 77.3%) | 0.799 |
+| 2011 - 2013 | 1740 | 72.0% (69.9% to 74.1%) | 0.797 |
+| 2014 - 2016 | 1556 | 71.7% (69.5% to 74.0%) | 0.796 |
+| 2017 - 2019 | 1532 | 70.0% (67.7% to 72.3%) | 0.797 |
+| 2020 - 2022 | 1069 | 69.9% (67.2% to 72.6%) | 0.790 |
+
+S3: 2020-2022 (the only era that cannot contain PhysioNet A patients) minus A test: 6.8% (1.2% to 12.4%).
+
+![Lab-value faithful share by MIMIC-IV era](study/figures/mimic_eras_light.png)
+
+### 8.4 eICU hospitals (proxy labels)
+
+101 hospitals had at least 10 lab-citing alerts; their LVF rates: 10th percentile 73.6%, median 83.8%, 90th percentile 93.3%.
+
+Mixed-effects logistic (hospital random intercept, variational Bayes): typical-hospital LVF 84.0% (83.2% to 84.8%), between-hospital SD 0.32 on the log-odds scale. GEE (exchangeable): 83.4% (82.0% to 84.6%).
+
+![Distribution of lab-value faithful rates across eICU hospitals](study/figures/eicu_hospitals_light.png)
+
+### 8.5 Robustness and controls
+
+| Tool | Dataset | Alerts re-verified | Fleiss kappa (3-category lab verdict, 20 retrains) | ICC(2,1) face score |
+|---|---|---|---|---|
+| XGBoost + TreeSHAP, with measurement features | PhysioNet A test (internal) | 1133 | 0.560 | 0.166 |
+| XGBoost + TreeSHAP, with measurement features | PhysioNet B (new hospital) | 2000 | 0.584 | 0.293 |
+| XGBoost + TreeSHAP, with measurement features | MIMIC-IV (same hospital, later eras) | 2000 | 0.516 | 0.168 |
+| XGBoost + TreeSHAP, with measurement features | eICU (new hospitals; proxy labels) | 2000 | 0.486 | 0.166 |
+| Logistic regression + coefficients | PhysioNet A test (internal) | 1275 | 0.598 | 0.330 |
+| Logistic regression + coefficients | PhysioNet B (new hospital) | 2000 | 0.675 | 0.401 |
+| Logistic regression + coefficients | MIMIC-IV (same hospital, later eras) | 2000 | 0.593 | 0.341 |
+| Logistic regression + coefficients | eICU (new hospitals; proxy labels) | 2000 | 0.621 | 0.310 |
+| GRU + integrated gradients | PhysioNet A test (internal) | 1181 | 0.697 | 0.458 |
+| GRU + integrated gradients | PhysioNet B (new hospital) | 2000 | 0.675 | 0.535 |
+| GRU + integrated gradients | MIMIC-IV (same hospital, later eras) | 2000 | 0.655 | 0.503 |
+| GRU + integrated gradients | eICU (new hospitals; proxy labels) | 2000 | 0.611 | 0.452 |
+
+Diagnosticity control (chance 50%): PhysioNet A test (internal) 97.2% (measurement-only model classified measurement-driven 98.2%; value-only model classified value-faithful 96.2%); PhysioNet B (new hospital) 96.1% (measurement-only model classified measurement-driven 97.2%; value-only model classified value-faithful 95.0%); MIMIC-IV (same hospital, later eras) 93.8% (measurement-only model classified measurement-driven 94.5%; value-only model classified value-faithful 93.2%); eICU (new hospitals; proxy labels) 92.7% (measurement-only model classified measurement-driven 92.0%; value-only model classified value-faithful 93.3%).
+
+Known-answer model edits on pooled alerts: {"tool": "xgb_full", "n_cases": 2000, "masked": {"0": {"n_scored_claims": 3006, "claim_faithful_rate": 0.9005322687957419, "claim_no_effect_rate": 0.07285429141716566, "claim_wrong_direction_rate": 0.02661343978709248, "case_flag_rate": 0.16562322140011382, "mean_effect_ratio": 1.0}, "0.25": {"n_scored_claims": 3006, "claim_faithful_rate": 0.8912175648702595, "claim_no_effect_rate": 0.08383233532934131, "claim_wrong_direction_rate": 0.0249500998003992, "case_flag_rate": 0.1798520204894707, "mean_effect_ratio": 0.7499956817666337}, "0.5": {"n_scored_claims": 3006, "claim_faithful_rate": 0.87258
+
+![Lab-value faithful share across materiality thresholds](study/figures/threshold_light.png)
+
+### 8.6 Limitations
+
+- All data are from US hospitals; no cross-country claim is made (HiRID and AmsterdamUMCdb were not available).
+
+- eICU labels use an antibiotic-only proxy for suspected infection (cultures exist for 1.46% of stays); its 0.7-point prevalence gap to Rockenschaub et al. was not investigated.
+
+- MIMIC-IV is the same hospital as the training data (PhysioNet A); set A's collection years are not documented, so set A patients may also appear in MIMIC-IV eras up to 2017-2019.
+
+- Three tool families were tested (gradient-boosted trees, logistic regression, a GRU); other model classes may behave differently.
+
+- The Epic Sepsis Model and Sepsis ImmunoScore are proprietary and were not tested.
+
+- One-variable edits can create clinically inconsistent inputs; verdicts describe the tool's behaviour, not causal effects in patients.
+
+- Faithful is not correct: accuracy is reported next to every faithfulness number.
+
+- Regulatory context: under the January 2026 FDA CDS guidance, software intended for a critical, time-sensitive task such as a sepsis alert does not meet Criterion 4 (Criterion 4(a), p. 14; alarm software for sepsis is a device function, Example 11, p. 23); a passing result here is a transparency measure, not a route to exemption from device review.
+
+<!-- prereg-v1 study: end -->
+
+

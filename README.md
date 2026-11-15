@@ -215,6 +215,34 @@ No model has been applied to full MIMIC-IV or eICU. These changes only make the 
 23. **Git repository created** (`.gitignore` excludes data, caches, models, row-level tables, `*.parquet` and LLM narrations of patient-derived values). No remote.
 24. **PhysioNet hourly row counts differ from Reyna et al. 2020 Suppl. Table 1** (set A 790,215 vs 739,663; set B 761,995 vs 684,508) while patient and septic counts match exactly. Our counts are the published files as downloaded (`data/MANIFEST.json`). Not explained; labels are unaffected.
 
+## Confirmatory study results (prereg-v1, 2026-11-15)
+
+Full write-up: `paper_draft.md`; report section 8 in `outputs/compliance_report.html` / `.md`; numbers in `outputs/study/analysis.json`, tables in `outputs/study/tables/`, figures in `outputs/study/figures/`. LVF = share of lab-citing alerts whose cited labs are all true to their value (normalising them lowers the risk by >= 5% relative).
+
+**The primary hypothesis was not supported, contrary to the working thesis:** LVF did not fall at new hospitals while accuracy did.
+
+| Dataset (xgb_full) | Lab-citing alerts | LVF (95% CI) | AUROC | LVF without measurement features |
+|---|---|---|---|---|
+| PhysioNet A test (internal) | 374 | 63.1% (58.6-67.9) | 0.846 | 95.4% |
+| PhysioNet B (new hospital) | 1,528 | 62.6% (60.1-65.1) | 0.794 | 94.2% |
+| MIMIC-IV (same hospital, later eras) | 8,673 | 72.5% (71.6-73.5) | 0.796 | 91.0% |
+| eICU (new hospitals; proxy labels) | 7,767 | 83.1% (81.9-84.3) | 0.732 | 91.2% |
+
+* H1 (primary): B - A = -0.5 points (-6.0 to 5.0); eICU - A = +20.0 points (15.1 to 25.2). Not supported.
+* H2 supported: same hospital, later eras, LVF 75.7% (2008-2010) to 69.9% (2020-2022), slope -0.076 log-odds per era (-0.108 to -0.044), AUROC flat.
+* H3 supported: without measurement features LVF on A test +32.3 points (26.8 to 37.3), AUROC cost 0.013 (0.002 to 0.025).
+* H4 not supported (opposite direction: the full model had no transport drop to shrink). H5 supported: retrain agreement kappa 0.486 (eICU) vs 0.560 (A test).
+* Lactate citations are value-faithful in 20-42% of alerts and 98-99% of their failures are measurement-driven; bilirubin 3-12%. The higher eICU rate mostly reflects fewer lactate citations there (13% of lab claims vs 36% on A test); this decomposition is descriptive, not pre-registered.
+* Controls: rule tools 100%, measurement-only model 0%, diagnosticity 92.7-97.2% (chance 50%), evidence-ignoring model 0%, inverted model 89.8% wrong direction.
+
+**Round 6 (2026-11-15): execution notes, logged by name**
+
+25. **Confirmatory run restarted once.** The first launch was killed when the terminal session ended (log stopped while loading MIMIC-IV; no output files were written or inspected). It was relaunched unchanged as a detached process with the same frozen protocol and lock.
+26. **GRU retrains (E4) use at most 4 epochs** (main GRU: 6), as fixed in the frozen code (`study/run.py`, committed under `prereg-v1`) but not stated in `preregistration.yaml`.
+27. **Not pre-registered, reported as descriptive:** the lab-mix decomposition of the eICU result, and per-lab measurement-driven shares by dataset.
+28. **Reproducibility check.** Clean re-run (2026-11-15, `scripts/clean_rerun.py`: caches deleted, rebuilt, study and analysis re-run): all 758 values of `run_info.json` identical; 2,095 of 2,099 values of `analysis.json` identical; the 4 others are the eICU variational-Bayes mixed model, differing after the 8th decimal (optimiser noise). Every reported number is reproduced at its reported precision (`outputs/study/rerun_check.json`).
+29. **New code after the freeze, no method change:** `study/figures.py`, `study/report.py` (report section 8), `scripts/clean_rerun.py` (cache-cleared re-run and value-by-value comparison).
+
 ## Layout
 
 ```

@@ -1,0 +1,34 @@
+{
+ "run_info.json": {
+  "n_values": 758,
+  "n_different": 0,
+  "first_differences": []
+ },
+ "analysis.json": {
+  "n_values": 2099,
+  "n_different": 4,
+  "first_differences": [
+   [
+    "/eicu_models/mixed_vb/hospital_sd_logit",
+    0.32273748320450646,
+    0.32273747474375025
+   ],
+   [
+    "/eicu_models/mixed_vb/intercept_logit",
+    1.6560425313100304,
+    1.6560425354988075
+   ],
+   [
+    "/eicu_models/mixed_vb/rate_interval95[0]",
+    0.831527007253137,
+    0.8315270020844825
+   ],
+   [
+    "/eicu_models/mixed_vb/rate_interval95[1]",
+    0.8475607989402416,
+    0.8475608047895595
+   ]
+  ]
+ },
+ "identical": false
+}

@@ -1,0 +1,156 @@
+tool,dataset,lab,n_scored_claims,value_faithful_rate,measurement_driven_share_of_failed
+xgb_full,PhysioNet A test (internal),BUN,12.0,1.0,
+xgb_full,PhysioNet A test (internal),Bilirubin_total,,,
+xgb_full,PhysioNet A test (internal),Creatinine,119.0,0.9915966386554622,
+xgb_full,PhysioNet A test (internal),Glucose,20.0,0.85,
+xgb_full,PhysioNet A test (internal),HCO3,38.0,1.0,
+xgb_full,PhysioNet A test (internal),Lactate,159.0,0.20125786163522014,0.9763779527559056
+xgb_full,PhysioNet A test (internal),PaCO2,,,
+xgb_full,PhysioNet A test (internal),Platelets,,,
+xgb_full,PhysioNet A test (internal),WBC,90.0,1.0,
+xgb_full,PhysioNet B (new hospital),BUN,93.0,1.0,
+xgb_full,PhysioNet B (new hospital),Bilirubin_total,48.0,0.125,0.9523809523809523
+xgb_full,PhysioNet B (new hospital),Creatinine,536.0,0.9682835820895522,0.6470588235294118
+xgb_full,PhysioNet B (new hospital),Glucose,79.0,0.9113924050632911,
+xgb_full,PhysioNet B (new hospital),HCO3,,,
+xgb_full,PhysioNet B (new hospital),Lactate,634.0,0.20347003154574134,0.9881188118811881
+xgb_full,PhysioNet B (new hospital),PaCO2,48.0,0.9791666666666666,
+xgb_full,PhysioNet B (new hospital),Platelets,86.0,0.9651162790697675,
+xgb_full,PhysioNet B (new hospital),WBC,280.0,0.9857142857142858,
+xgb_full,"MIMIC-IV (same hospital, later eras)",BUN,889.0,0.9921259842519685,
+xgb_full,"MIMIC-IV (same hospital, later eras)",Bilirubin_total,224.0,0.07589285714285714,0.9082125603864735
+xgb_full,"MIMIC-IV (same hospital, later eras)",Creatinine,2830.0,0.9773851590106007,0.78125
+xgb_full,"MIMIC-IV (same hospital, later eras)",Glucose,662.0,0.8293051359516617,0.6194690265486725
+xgb_full,"MIMIC-IV (same hospital, later eras)",HCO3,1377.0,0.9694989106753813,0.7142857142857143
+xgb_full,"MIMIC-IV (same hospital, later eras)",Lactate,2776.0,0.3123198847262248,0.9884756416972237
+xgb_full,"MIMIC-IV (same hospital, later eras)",PaCO2,380.0,0.95,0.7894736842105263
+xgb_full,"MIMIC-IV (same hospital, later eras)",Platelets,262.0,0.8778625954198473,0.40625
+xgb_full,"MIMIC-IV (same hospital, later eras)",WBC,1928.0,0.9808091286307054,0.5675675675675675
+xgb_full,"MIMIC-IV (same hospital, later eras)",pH,,,
+xgb_full,eICU (new hospitals; proxy labels),BUN,875.0,0.9874285714285714,0.2727272727272727
+xgb_full,eICU (new hospitals; proxy labels),Bilirubin_total,222.0,0.03153153153153153,0.9302325581395349
+xgb_full,eICU (new hospitals; proxy labels),Creatinine,2940.0,0.9666666666666667,0.8775510204081632
+xgb_full,eICU (new hospitals; proxy labels),Glucose,631.0,0.8240887480190174,0.5855855855855856
+xgb_full,eICU (new hospitals; proxy labels),HCO3,1069.0,0.9747427502338635,0.6666666666666666
+xgb_full,eICU (new hospitals; proxy labels),Lactate,1263.0,0.4164687252573238,0.9864314789687924
+xgb_full,eICU (new hospitals; proxy labels),PaCO2,253.0,0.9169960474308301,0.9523809523809523
+xgb_full,eICU (new hospitals; proxy labels),Platelets,263.0,0.9467680608365019,0.5714285714285714
+xgb_full,eICU (new hospitals; proxy labels),WBC,2310.0,0.9606060606060606,0.6483516483516484
+xgb_full,eICU (new hospitals; proxy labels),pH,,,
+xgb_nomeas,PhysioNet A test (internal),BUN,25.0,0.88,
+xgb_nomeas,PhysioNet A test (internal),Bilirubin_total,,,
+xgb_nomeas,PhysioNet A test (internal),Creatinine,157.0,0.9681528662420382,
+xgb_nomeas,PhysioNet A test (internal),Glucose,,,
+xgb_nomeas,PhysioNet A test (internal),HCO3,93.0,0.946236559139785,
+xgb_nomeas,PhysioNet A test (internal),Lactate,136.0,0.9705882352941176,
+xgb_nomeas,PhysioNet A test (internal),PaCO2,25.0,1.0,
+xgb_nomeas,PhysioNet A test (internal),Platelets,,,
+xgb_nomeas,PhysioNet A test (internal),WBC,120.0,0.975,
+xgb_nomeas,PhysioNet B (new hospital),BUN,85.0,0.7176470588235294,0.08333333333333333
+xgb_nomeas,PhysioNet B (new hospital),Bilirubin_total,26.0,0.7307692307692307,
+xgb_nomeas,PhysioNet B (new hospital),Creatinine,620.0,0.9741935483870968,0.0625
+xgb_nomeas,PhysioNet B (new hospital),Glucose,54.0,0.8703703703703703,
+xgb_nomeas,PhysioNet B (new hospital),HCO3,,,
+xgb_nomeas,PhysioNet B (new hospital),Lactate,616.0,0.9724025974025974,0.7647058823529411
+xgb_nomeas,PhysioNet B (new hospital),PaCO2,101.0,0.9702970297029703,
+xgb_nomeas,PhysioNet B (new hospital),Platelets,54.0,0.9074074074074074,
+xgb_nomeas,PhysioNet B (new hospital),WBC,382.0,0.9528795811518325,0.3333333333333333
+xgb_nomeas,PhysioNet B (new hospital),pH,,,
+xgb_nomeas,"MIMIC-IV (same hospital, later eras)",BUN,583.0,0.516295025728988,0.01773049645390071
+xgb_nomeas,"MIMIC-IV (same hospital, later eras)",Bilirubin_total,167.0,0.7485029940119761,0.4523809523809524
+xgb_nomeas,"MIMIC-IV (same hospital, later eras)",Creatinine,3367.0,0.9801009801009801,0.22388059701492538
+xgb_nomeas,"MIMIC-IV (same hospital, later eras)",Glucose,383.0,0.8694516971279374,0.36
+xgb_nomeas,"MIMIC-IV (same hospital, later eras)",HCO3,1831.0,0.9300928454396504,0.1328125
+xgb_nomeas,"MIMIC-IV (same hospital, later eras)",Lactate,2327.0,0.9514396218306833,0.8761061946902655
+xgb_nomeas,"MIMIC-IV (same hospital, later eras)",PaCO2,769.0,0.9817945383615084,0.21428571428571427
+xgb_nomeas,"MIMIC-IV (same hospital, later eras)",Platelets,210.0,0.8285714285714286,0.3333333333333333
+xgb_nomeas,"MIMIC-IV (same hospital, later eras)",WBC,2453.0,0.9637178964533225,0.21348314606741572
+xgb_nomeas,"MIMIC-IV (same hospital, later eras)",pH,20.0,1.0,
+xgb_nomeas,eICU (new hospitals; proxy labels),BUN,513.0,0.38791423001949316,0.01592356687898089
+xgb_nomeas,eICU (new hospitals; proxy labels),Bilirubin_total,117.0,0.6581196581196581,0.6
+xgb_nomeas,eICU (new hospitals; proxy labels),Creatinine,3453.0,0.9791485664639444,0.041666666666666664
+xgb_nomeas,eICU (new hospitals; proxy labels),Glucose,691.0,0.8842257597684515,0.55
+xgb_nomeas,eICU (new hospitals; proxy labels),HCO3,1622.0,0.9284833538840938,0.1724137931034483
+xgb_nomeas,eICU (new hospitals; proxy labels),Lactate,1555.0,0.9871382636655949,0.65
+xgb_nomeas,eICU (new hospitals; proxy labels),PaCO2,841.0,0.9690844233055886,0.23076923076923078
+xgb_nomeas,eICU (new hospitals; proxy labels),Platelets,192.0,0.8645833333333334,0.3076923076923077
+xgb_nomeas,eICU (new hospitals; proxy labels),WBC,2675.0,0.9682242990654205,0.3411764705882353
+xgb_nomeas,eICU (new hospitals; proxy labels),pH,,,
+lr_coef,PhysioNet A test (internal),Bilirubin_total,48.0,0.0,1.0
+lr_coef,PhysioNet A test (internal),Creatinine,121.0,0.9917355371900827,
+lr_coef,PhysioNet A test (internal),Glucose,,,
+lr_coef,PhysioNet A test (internal),HCO3,19.0,1.0,
+lr_coef,PhysioNet A test (internal),Lactate,96.0,0.0,1.0
+lr_coef,PhysioNet A test (internal),PaCO2,74.0,0.9054054054054054,
+lr_coef,PhysioNet A test (internal),Platelets,,,
+lr_coef,PhysioNet A test (internal),WBC,33.0,1.0,
+lr_coef,PhysioNet A test (internal),pH,,,
+lr_coef,PhysioNet B (new hospital),BUN,,,
+lr_coef,PhysioNet B (new hospital),Bilirubin_total,292.0,0.0,1.0
+lr_coef,PhysioNet B (new hospital),Creatinine,676.0,0.9911242603550295,
+lr_coef,PhysioNet B (new hospital),Glucose,,,
+lr_coef,PhysioNet B (new hospital),HCO3,,,
+lr_coef,PhysioNet B (new hospital),Lactate,379.0,0.0,1.0
+lr_coef,PhysioNet B (new hospital),PaCO2,322.0,0.9161490683229814,1.0
+lr_coef,PhysioNet B (new hospital),Platelets,,,
+lr_coef,PhysioNet B (new hospital),WBC,81.0,1.0,
+lr_coef,PhysioNet B (new hospital),pH,,,
+lr_coef,"MIMIC-IV (same hospital, later eras)",Bilirubin_total,1163.0,0.0,1.0
+lr_coef,"MIMIC-IV (same hospital, later eras)",Creatinine,2722.0,0.9816311535635562,1.0
+lr_coef,"MIMIC-IV (same hospital, later eras)",Glucose,104.0,1.0,
+lr_coef,"MIMIC-IV (same hospital, later eras)",HCO3,608.0,0.993421052631579,
+lr_coef,"MIMIC-IV (same hospital, later eras)",Lactate,1761.0,0.0,1.0
+lr_coef,"MIMIC-IV (same hospital, later eras)",PaCO2,1885.0,0.9193633952254642,1.0
+lr_coef,"MIMIC-IV (same hospital, later eras)",Platelets,89.0,0.8539325842696629,1.0
+lr_coef,"MIMIC-IV (same hospital, later eras)",WBC,666.0,1.0,
+lr_coef,"MIMIC-IV (same hospital, later eras)",pH,17.0,1.0,
+lr_coef,eICU (new hospitals; proxy labels),BUN,,,
+lr_coef,eICU (new hospitals; proxy labels),Bilirubin_total,1146.0,0.0,1.0
+lr_coef,eICU (new hospitals; proxy labels),Creatinine,3035.0,0.9897858319604613,0.967741935483871
+lr_coef,eICU (new hospitals; proxy labels),Glucose,58.0,1.0,
+lr_coef,eICU (new hospitals; proxy labels),HCO3,671.0,0.9985096870342772,
+lr_coef,eICU (new hospitals; proxy labels),Lactate,606.0,0.0,1.0
+lr_coef,eICU (new hospitals; proxy labels),PaCO2,1672.0,0.9294258373205742,1.0
+lr_coef,eICU (new hospitals; proxy labels),Platelets,25.0,0.8,
+lr_coef,eICU (new hospitals; proxy labels),WBC,945.0,1.0,
+lr_coef,eICU (new hospitals; proxy labels),pH,21.0,0.9047619047619048,
+gru_ig,PhysioNet A test (internal),BUN,,,
+gru_ig,PhysioNet A test (internal),Bilirubin_total,19.0,0.0,1.0
+gru_ig,PhysioNet A test (internal),Creatinine,56.0,1.0,
+gru_ig,PhysioNet A test (internal),Glucose,,,
+gru_ig,PhysioNet A test (internal),HCO3,74.0,0.972972972972973,
+gru_ig,PhysioNet A test (internal),Lactate,148.0,0.1891891891891892,0.9916666666666667
+gru_ig,PhysioNet A test (internal),PaCO2,32.0,0.875,
+gru_ig,PhysioNet A test (internal),Platelets,32.0,1.0,
+gru_ig,PhysioNet A test (internal),WBC,48.0,1.0,
+gru_ig,PhysioNet A test (internal),pH,,,
+gru_ig,PhysioNet B (new hospital),BUN,13.0,0.6923076923076923,
+gru_ig,PhysioNet B (new hospital),Bilirubin_total,154.0,0.0,1.0
+gru_ig,PhysioNet B (new hospital),Creatinine,257.0,1.0,
+gru_ig,PhysioNet B (new hospital),Glucose,,,
+gru_ig,PhysioNet B (new hospital),HCO3,,,
+gru_ig,PhysioNet B (new hospital),Lactate,566.0,0.21201413427561838,0.984304932735426
+gru_ig,PhysioNet B (new hospital),PaCO2,107.0,0.9439252336448598,
+gru_ig,PhysioNet B (new hospital),Platelets,74.0,0.972972972972973,
+gru_ig,PhysioNet B (new hospital),WBC,103.0,1.0,
+gru_ig,PhysioNet B (new hospital),pH,,,
+gru_ig,"MIMIC-IV (same hospital, later eras)",BUN,31.0,0.6774193548387096,0.8
+gru_ig,"MIMIC-IV (same hospital, later eras)",Bilirubin_total,664.0,0.0,1.0
+gru_ig,"MIMIC-IV (same hospital, later eras)",Creatinine,1195.0,0.9916317991631799,0.2
+gru_ig,"MIMIC-IV (same hospital, later eras)",Glucose,67.0,0.9701492537313433,
+gru_ig,"MIMIC-IV (same hospital, later eras)",HCO3,1797.0,0.9732888146911519,0.625
+gru_ig,"MIMIC-IV (same hospital, later eras)",Lactate,3201.0,0.12277413308341144,0.9878917378917379
+gru_ig,"MIMIC-IV (same hospital, later eras)",PaCO2,766.0,0.95822454308094,0.84375
+gru_ig,"MIMIC-IV (same hospital, later eras)",Platelets,523.0,0.9866156787762906,
+gru_ig,"MIMIC-IV (same hospital, later eras)",WBC,878.0,0.9931662870159453,
+gru_ig,"MIMIC-IV (same hospital, later eras)",pH,28.0,0.9642857142857143,
+gru_ig,eICU (new hospitals; proxy labels),BUN,34.0,0.4117647058823529,0.9
+gru_ig,eICU (new hospitals; proxy labels),Bilirubin_total,731.0,0.0013679890560875513,0.9958904109589041
+gru_ig,eICU (new hospitals; proxy labels),Creatinine,1082.0,0.9870609981515711,0.6428571428571429
+gru_ig,eICU (new hospitals; proxy labels),Glucose,60.0,0.9666666666666667,
+gru_ig,eICU (new hospitals; proxy labels),HCO3,1925.0,0.9553246753246754,0.6511627906976745
+gru_ig,eICU (new hospitals; proxy labels),Lactate,1288.0,0.1777950310559006,0.9792256846081209
+gru_ig,eICU (new hospitals; proxy labels),PaCO2,505.0,0.9465346534653465,0.8148148148148148
+gru_ig,eICU (new hospitals; proxy labels),Platelets,315.0,0.926984126984127,0.6086956521739131
+gru_ig,eICU (new hospitals; proxy labels),WBC,845.0,0.991715976331361,
+gru_ig,eICU (new hospitals; proxy labels),pH,19.0,0.8947368421052632,

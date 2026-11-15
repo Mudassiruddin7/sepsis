@@ -1,0 +1,25 @@
+tool,dataset,labels,alerts,n,lvf_rate
+xgb_full,PhysioNet A test (internal),primary,true_alert,,
+xgb_full,PhysioNet A test (internal),primary,false_or_early_alert,368.0,0.6304347826086957
+xgb_full,PhysioNet B (new hospital),primary,true_alert,56.0,0.6071428571428571
+xgb_full,PhysioNet B (new hospital),primary,false_or_early_alert,1472.0,0.626358695652174
+xgb_full,"MIMIC-IV (same hospital, later eras)",primary,true_alert,557.0,0.6588868940754039
+xgb_full,"MIMIC-IV (same hospital, later eras)",primary,false_or_early_alert,8116.0,0.7295465746673238
+xgb_full,"MIMIC-IV (same hospital, later eras)",S1_v1,true_alert,1426.0,0.7208976157082749
+xgb_full,"MIMIC-IV (same hospital, later eras)",S1_v1,false_or_early_alert,7247.0,0.7258175796881469
+xgb_full,eICU (new hospitals; proxy labels),primary,true_alert,674.0,0.7833827893175074
+xgb_full,eICU (new hospitals; proxy labels),primary,false_or_early_alert,7093.0,0.835612575778937
+xgb_full,eICU (new hospitals; proxy labels),S1_v1,true_alert,1786.0,0.8180291153415453
+xgb_full,eICU (new hospitals; proxy labels),S1_v1,false_or_early_alert,5981.0,0.8349774285236583
+xgb_nomeas,PhysioNet A test (internal),primary,true_alert,11.0,1.0
+xgb_nomeas,PhysioNet A test (internal),primary,false_or_early_alert,422.0,0.95260663507109
+xgb_nomeas,PhysioNet B (new hospital),primary,true_alert,64.0,0.953125
+xgb_nomeas,PhysioNet B (new hospital),primary,false_or_early_alert,1599.0,0.941213258286429
+xgb_nomeas,"MIMIC-IV (same hospital, later eras)",primary,true_alert,548.0,0.9142335766423357
+xgb_nomeas,"MIMIC-IV (same hospital, later eras)",primary,false_or_early_alert,8466.0,0.9101110323647531
+xgb_nomeas,"MIMIC-IV (same hospital, later eras)",S1_v1,true_alert,1536.0,0.9381510416666666
+xgb_nomeas,"MIMIC-IV (same hospital, later eras)",S1_v1,false_or_early_alert,7478.0,0.9046536507087457
+xgb_nomeas,eICU (new hospitals; proxy labels),primary,true_alert,667.0,0.9190404797601199
+xgb_nomeas,eICU (new hospitals; proxy labels),primary,false_or_early_alert,8188.0,0.9118221787982413
+xgb_nomeas,eICU (new hospitals; proxy labels),S1_v1,true_alert,2060.0,0.9359223300970874
+xgb_nomeas,eICU (new hospitals; proxy labels),S1_v1,false_or_early_alert,6795.0,0.905224429727741

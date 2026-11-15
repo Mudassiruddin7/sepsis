@@ -1,0 +1,2912 @@
+{
+ "mode": "confirmatory",
+ "B": 2000,
+ "seed": 2026,
+ "datasets": {
+  "physionet_a_test": "PhysioNet A test (internal)",
+  "physionet_b": "PhysioNet B (new hospital)",
+  "mimic_iv": "MIMIC-IV (same hospital, later eras)",
+  "eicu": "eICU (new hospitals; proxy labels)"
+ },
+ "E1_table": [
+  {
+   "tool": "xgb_full",
+   "dataset": "PhysioNet A test (internal)",
+   "n_alerts": 1133,
+   "n_lab_citing": 374,
+   "lvf_rate": 0.6310160427807486,
+   "lvf_ci_lo": 0.5855614973262032,
+   "lvf_ci_hi": 0.679144385026738,
+   "top1_rate": 0.9220055710306406,
+   "top1_ci_lo": 0.9062209842154132,
+   "top1_ci_hi": 0.9377901578458682,
+   "auroc": 0.8463005387592712,
+   "auprc": 0.12452571924689305,
+   "norm_utility": 0.40384496225153677,
+   "enc_sensitivity": 0.8916256157635468,
+   "enc_specificity": 0.6215637272402713
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "PhysioNet B (new hospital)",
+   "n_alerts": 4113,
+   "n_lab_citing": 1528,
+   "lvf_rate": 0.6256544502617801,
+   "lvf_ci_lo": 0.6014397905759162,
+   "lvf_ci_hi": 0.650523560209424,
+   "top1_rate": 0.8893193137797454,
+   "top1_ci_lo": 0.8790744327614831,
+   "top1_ci_hi": 0.899557277255119,
+   "auroc": 0.7941100792113325,
+   "auprc": 0.06481918770551325,
+   "norm_utility": 0.26174742707592447,
+   "enc_sensitivity": 0.7120669056152927,
+   "enc_specificity": 0.7682330427386774
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "MIMIC-IV (same hospital, later eras)",
+   "n_alerts": 20000,
+   "n_lab_citing": 8673,
+   "lvf_rate": 0.7250086475268074,
+   "lvf_ci_lo": 0.7158710608548248,
+   "lvf_ci_hi": 0.734510375264519,
+   "top1_rate": 0.8930733410942957,
+   "top1_ci_lo": 0.88838334903242,
+   "top1_ci_hi": 0.8978064488899735,
+   "auroc": 0.7964584492352409,
+   "auprc": 0.3102590838006593,
+   "norm_utility": -0.4888882410849341,
+   "enc_sensitivity": 0.9813741721854304,
+   "enc_specificity": 0.4770057653968425
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "eICU (new hospitals; proxy labels)",
+   "n_alerts": 20000,
+   "n_lab_citing": 7767,
+   "lvf_rate": 0.8310802111497361,
+   "lvf_ci_lo": 0.8186372570641516,
+   "lvf_ci_hi": 0.8432471893019182,
+   "top1_rate": 0.91418638692364,
+   "top1_ci_lo": 0.9044919703707284,
+   "top1_ci_hi": 0.9227411731677866,
+   "auroc": 0.7320142726143358,
+   "auprc": 0.1876820091322611,
+   "norm_utility": -0.5395623579703,
+   "enc_sensitivity": 0.8641374837872893,
+   "enc_specificity": 0.5730644460669692
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "PhysioNet A test (internal)",
+   "n_alerts": 1192,
+   "n_lab_citing": 433,
+   "lvf_rate": 0.953810623556582,
+   "lvf_ci_lo": 0.9330254041570438,
+   "lvf_ci_hi": 0.9722863741339491,
+   "top1_rate": 0.984573502722323,
+   "top1_ci_lo": 0.9764065335753176,
+   "top1_ci_hi": 0.9918330308529946,
+   "auroc": 0.8333256498013875,
+   "auprc": 0.11500471739301857,
+   "norm_utility": 0.3789733722503954,
+   "enc_sensitivity": 0.8768472906403941,
+   "enc_specificity": 0.5862192074259194
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "PhysioNet B (new hospital)",
+   "n_alerts": 4723,
+   "n_lab_citing": 1663,
+   "lvf_rate": 0.94167167769092,
+   "lvf_ci_lo": 0.9302465423932652,
+   "lvf_ci_hi": 0.952495490078172,
+   "top1_rate": 0.9748520710059172,
+   "top1_ci_lo": 0.9699211045364892,
+   "top1_ci_hi": 0.9792899408284024,
+   "auroc": 0.7835100775136914,
+   "auprc": 0.06122953299273465,
+   "norm_utility": 0.23258683495954463,
+   "enc_sensitivity": 0.7264038231780168,
+   "enc_specificity": 0.7293748671061024
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "MIMIC-IV (same hospital, later eras)",
+   "n_alerts": 20000,
+   "n_lab_citing": 9014,
+   "lvf_rate": 0.9103616596405592,
+   "lvf_ci_lo": 0.9042335954650397,
+   "lvf_ci_hi": 0.9160671898809482,
+   "top1_rate": 0.946553738317757,
+   "top1_ci_lo": 0.9432823360109215,
+   "top1_ci_hi": 0.9498687595943595,
+   "auroc": 0.7837955095022738,
+   "auprc": 0.2917811901301671,
+   "norm_utility": -0.519985846600471,
+   "enc_sensitivity": 0.9826158940397351,
+   "enc_specificity": 0.4677514952314241
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "eICU (new hospitals; proxy labels)",
+   "n_alerts": 20000,
+   "n_lab_citing": 8855,
+   "lvf_rate": 0.9123658949745906,
+   "lvf_ci_lo": 0.9058045906563797,
+   "lvf_ci_hi": 0.919376673762374,
+   "top1_rate": 0.9423088140932159,
+   "top1_ci_lo": 0.9364597843576218,
+   "top1_ci_hi": 0.9484434744668833,
+   "auroc": 0.7277265203734995,
+   "auprc": 0.18590512068516432,
+   "norm_utility": -0.5584711598559867,
+   "enc_sensitivity": 0.8711089494163424,
+   "enc_specificity": 0.5598665422046414
+  },
+  {
+   "tool": "xgb_measonly",
+   "dataset": "PhysioNet A test (internal)",
+   "n_alerts": 1128,
+   "n_lab_citing": 335,
+   "lvf_rate": 0.0,
+   "lvf_ci_lo": 0.0,
+   "lvf_ci_hi": 0.0,
+   "top1_rate": 0.0,
+   "top1_ci_lo": 0.0,
+   "top1_ci_hi": 0.0,
+   "auroc": 0.8219346651190585,
+   "auprc": 0.10109269023622337,
+   "norm_utility": 0.36456699333083303,
+   "enc_sensitivity": 0.8325123152709359,
+   "enc_specificity": 0.6347732952516958
+  },
+  {
+   "tool": "xgb_measonly",
+   "dataset": "PhysioNet B (new hospital)",
+   "n_alerts": 3893,
+   "n_lab_citing": 1304,
+   "lvf_rate": 0.0,
+   "lvf_ci_lo": 0.0,
+   "lvf_ci_hi": 0.0,
+   "top1_rate": 0.0,
+   "top1_ci_lo": 0.0,
+   "top1_ci_hi": 0.0,
+   "auroc": 0.7388839348668852,
+   "auprc": 0.060001423374560416,
+   "norm_utility": 0.2396562361235005,
+   "enc_sensitivity": 0.6463560334528077,
+   "enc_specificity": 0.7852434616202424
+  },
+  {
+   "tool": "xgb_measonly",
+   "dataset": "MIMIC-IV (same hospital, later eras)",
+   "n_alerts": 20000,
+   "n_lab_citing": 5879,
+   "lvf_rate": 0.0,
+   "lvf_ci_lo": 0.0,
+   "lvf_ci_hi": 0.0,
+   "top1_rate": 0.0,
+   "top1_ci_lo": 0.0,
+   "top1_ci_hi": 0.0,
+   "auroc": 0.765380852126432,
+   "auprc": 0.23242702468380513,
+   "norm_utility": -0.5033141203615291,
+   "enc_sensitivity": 0.9708195364238411,
+   "enc_specificity": 0.4959588339889003
+  },
+  {
+   "tool": "xgb_measonly",
+   "dataset": "eICU (new hospitals; proxy labels)",
+   "n_alerts": 20000,
+   "n_lab_citing": 3394,
+   "lvf_rate": 0.0,
+   "lvf_ci_lo": 0.0,
+   "lvf_ci_hi": 0.0,
+   "top1_rate": 0.0,
+   "top1_ci_lo": 0.0,
+   "top1_ci_hi": 0.0,
+   "auroc": 0.7210871926562215,
+   "auprc": 0.17615550407635766,
+   "norm_utility": -0.5636393981909558,
+   "enc_sensitivity": 0.8281452658884566,
+   "enc_specificity": 0.6463091156110501
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "PhysioNet A test (internal)",
+   "n_alerts": 1275,
+   "n_lab_citing": 369,
+   "lvf_rate": 0.5989159891598916,
+   "lvf_ci_lo": 0.5501355013550135,
+   "lvf_ci_hi": 0.6476964769647696,
+   "top1_rate": 0.9506283662477558,
+   "top1_ci_lo": 0.9371633752244165,
+   "top1_ci_hi": 0.9622980251346499,
+   "auroc": 0.8131825034893566,
+   "auprc": 0.08143973108276273,
+   "norm_utility": 0.3558824009000929,
+   "enc_sensitivity": 0.8719211822660099,
+   "enc_specificity": 0.5626561942163513
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "PhysioNet B (new hospital)",
+   "n_alerts": 4101,
+   "n_lab_citing": 1572,
+   "lvf_rate": 0.5750636132315522,
+   "lvf_ci_lo": 0.5508905852417303,
+   "lvf_ci_hi": 0.5998727735368957,
+   "top1_rate": 0.9119076549210207,
+   "top1_ci_lo": 0.9024832928311056,
+   "top1_ci_hi": 0.9213244228432563,
+   "auroc": 0.7479750245931758,
+   "auprc": 0.05310811091164343,
+   "norm_utility": 0.18412665977671866,
+   "enc_sensitivity": 0.6977299880525687,
+   "enc_specificity": 0.7654688496704232
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "MIMIC-IV (same hospital, later eras)",
+   "n_alerts": 20000,
+   "n_lab_citing": 7598,
+   "lvf_rate": 0.6121347723085022,
+   "lvf_ci_lo": 0.6010023484928467,
+   "lvf_ci_hi": 0.6240758743504409,
+   "top1_rate": 0.9174754280768993,
+   "top1_ci_lo": 0.9131743844267535,
+   "top1_ci_hi": 0.921772445030646,
+   "auroc": 0.8096517750155411,
+   "auprc": 0.34302355547421753,
+   "norm_utility": -0.26467607680095706,
+   "enc_sensitivity": 0.9764072847682119,
+   "enc_specificity": 0.4903820248935826
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "eICU (new hospitals; proxy labels)",
+   "n_alerts": 20000,
+   "n_lab_citing": 7093,
+   "lvf_rate": 0.7410122656139856,
+   "lvf_ci_lo": 0.7240725231470986,
+   "lvf_ci_hi": 0.7591010294897691,
+   "top1_rate": 0.9585144927536232,
+   "top1_ci_lo": 0.9535689033785725,
+   "top1_ci_hi": 0.962931711237654,
+   "auroc": 0.7246306222343633,
+   "auprc": 0.20342041423187124,
+   "norm_utility": -0.2607858464168432,
+   "enc_sensitivity": 0.7717250324254216,
+   "enc_specificity": 0.6947753676096822
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "PhysioNet A test (internal)",
+   "n_alerts": 1181,
+   "n_lab_citing": 348,
+   "lvf_rate": 0.5948275862068966,
+   "lvf_ci_lo": 0.5373563218390804,
+   "lvf_ci_hi": 0.6436781609195402,
+   "top1_rate": 0.8638334778837814,
+   "top1_ci_lo": 0.8438855160450998,
+   "top1_ci_hi": 0.8829141370338248,
+   "auroc": 0.8102201562430698,
+   "auprc": 0.08209338303600458,
+   "norm_utility": 0.3348117468651654,
+   "enc_sensitivity": 0.8571428571428571,
+   "enc_specificity": 0.5933595144591217
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "PhysioNet B (new hospital)",
+   "n_alerts": 3672,
+   "n_lab_citing": 1135,
+   "lvf_rate": 0.47400881057268723,
+   "lvf_ci_lo": 0.44493392070484583,
+   "lvf_ci_hi": 0.5031057268722465,
+   "top1_rate": 0.897406004080443,
+   "top1_ci_lo": 0.8872048965316235,
+   "top1_ci_hi": 0.9073156514135821,
+   "auroc": 0.7426125595323257,
+   "auprc": 0.05132585863572116,
+   "norm_utility": 0.16915399034097395,
+   "enc_sensitivity": 0.6929510155316607,
+   "enc_specificity": 0.7818413778439294
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "MIMIC-IV (same hospital, later eras)",
+   "n_alerts": 20000,
+   "n_lab_citing": 7258,
+   "lvf_rate": 0.5301736015431249,
+   "lvf_ci_lo": 0.5180174937396396,
+   "lvf_ci_hi": 0.5423801981763379,
+   "top1_rate": 0.8458429872299154,
+   "top1_ci_lo": 0.8408382237894549,
+   "top1_ci_hi": 0.851235842772443,
+   "auroc": 0.794583672357035,
+   "auprc": 0.32079234506597837,
+   "norm_utility": -0.25770318203536924,
+   "enc_sensitivity": 0.9733029801324503,
+   "enc_specificity": 0.4347890511342206
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "eICU (new hospitals; proxy labels)",
+   "n_alerts": 20000,
+   "n_lab_citing": 5698,
+   "lvf_rate": 0.6676026676026676,
+   "lvf_ci_lo": 0.6499627136808478,
+   "lvf_ci_hi": 0.6848141527761562,
+   "top1_rate": 0.9310926197857182,
+   "top1_ci_lo": 0.9258484560691094,
+   "top1_ci_hi": 0.9367167441056491,
+   "auroc": 0.7149275464135354,
+   "auprc": 0.19085569600946556,
+   "norm_utility": -0.4269522496347897,
+   "enc_sensitivity": 0.894455252918288,
+   "enc_specificity": 0.47458848972726175
+  },
+  {
+   "tool": "sirs",
+   "dataset": "PhysioNet A test (internal)",
+   "n_alerts": 2340,
+   "n_lab_citing": 1084,
+   "lvf_rate": 1.0,
+   "lvf_ci_lo": 1.0,
+   "lvf_ci_hi": 1.0,
+   "top1_rate": 1.0,
+   "top1_ci_lo": 1.0,
+   "top1_ci_hi": 1.0,
+   "auroc": 0.6423913800081615,
+   "auprc": 0.028684113330446074,
+   "norm_utility": -0.009640125882564025,
+   "enc_sensitivity": 0.9211822660098522,
+   "enc_specificity": 0.20956801142449122
+  },
+  {
+   "tool": "sirs",
+   "dataset": "PhysioNet B (new hospital)",
+   "n_alerts": 12735,
+   "n_lab_citing": 4748,
+   "lvf_rate": 1.0,
+   "lvf_ci_lo": 1.0,
+   "lvf_ci_hi": 1.0,
+   "top1_rate": 1.0,
+   "top1_ci_lo": 1.0,
+   "top1_ci_hi": 1.0,
+   "auroc": 0.6663606497813286,
+   "auprc": 0.021888988521249514,
+   "norm_utility": -0.1447973687209453,
+   "enc_sensitivity": 0.8924731182795699,
+   "enc_specificity": 0.33074633212842863
+  },
+  {
+   "tool": "sirs",
+   "dataset": "MIMIC-IV (same hospital, later eras)",
+   "n_alerts": 20000,
+   "n_lab_citing": 10416,
+   "lvf_rate": 1.0,
+   "lvf_ci_lo": 1.0,
+   "lvf_ci_hi": 1.0,
+   "top1_rate": 1.0,
+   "top1_ci_lo": 1.0,
+   "top1_ci_hi": 1.0,
+   "auroc": 0.6128903906607635,
+   "auprc": 0.1472205585930951,
+   "norm_utility": -0.3425625962910327,
+   "enc_sensitivity": 0.984478476821192,
+   "enc_specificity": 0.2126596260574385
+  },
+  {
+   "tool": "sirs",
+   "dataset": "eICU (new hospitals; proxy labels)",
+   "n_alerts": 20000,
+   "n_lab_citing": 10723,
+   "lvf_rate": 1.0,
+   "lvf_ci_lo": 1.0,
+   "lvf_ci_hi": 1.0,
+   "top1_rate": 1.0,
+   "top1_ci_lo": 1.0,
+   "top1_ci_hi": 1.0,
+   "auroc": 0.5808664617498958,
+   "auprc": 0.1040496924227262,
+   "norm_utility": -0.40416615194726857,
+   "enc_sensitivity": 0.8595979247730221,
+   "enc_specificity": 0.38712002883575636
+  },
+  {
+   "tool": "organ_rule",
+   "dataset": "PhysioNet A test (internal)",
+   "n_alerts": 930,
+   "n_lab_citing": 839,
+   "lvf_rate": 1.0,
+   "lvf_ci_lo": 1.0,
+   "lvf_ci_hi": 1.0,
+   "top1_rate": 1.0,
+   "top1_ci_lo": 1.0,
+   "top1_ci_hi": 1.0,
+   "auroc": 0.524715044928499,
+   "auprc": 0.01869462347003007,
+   "norm_utility": -0.032951228659481135,
+   "enc_sensitivity": 0.4975369458128079,
+   "enc_specificity": 0.6865405212424134
+  },
+  {
+   "tool": "organ_rule",
+   "dataset": "PhysioNet B (new hospital)",
+   "n_alerts": 4517,
+   "n_lab_citing": 4058,
+   "lvf_rate": 1.0,
+   "lvf_ci_lo": 1.0,
+   "lvf_ci_hi": 1.0,
+   "top1_rate": 1.0,
+   "top1_ci_lo": 1.0,
+   "top1_ci_hi": 1.0,
+   "auroc": 0.6302620902881726,
+   "auprc": 0.01981709296655671,
+   "norm_utility": 0.019255178267584203,
+   "enc_sensitivity": 0.5352449223416965,
+   "enc_specificity": 0.7750372102913035
+  },
+  {
+   "tool": "organ_rule",
+   "dataset": "MIMIC-IV (same hospital, later eras)",
+   "n_alerts": 20000,
+   "n_lab_citing": 17515,
+   "lvf_rate": 1.0,
+   "lvf_ci_lo": 1.0,
+   "lvf_ci_hi": 1.0,
+   "top1_rate": 1.0,
+   "top1_ci_lo": 1.0,
+   "top1_ci_hi": 1.0,
+   "auroc": 0.5622089639249458,
+   "auprc": 0.13582770993143448,
+   "norm_utility": -0.14566790039813174,
+   "enc_sensitivity": 0.6850165562913907,
+   "enc_specificity": 0.603197909370117
+  },
+  {
+   "tool": "organ_rule",
+   "dataset": "eICU (new hospitals; proxy labels)",
+   "n_alerts": 20000,
+   "n_lab_citing": 16676,
+   "lvf_rate": 1.0,
+   "lvf_ci_lo": 1.0,
+   "lvf_ci_hi": 1.0,
+   "top1_rate": 1.0,
+   "top1_ci_lo": 1.0,
+   "top1_ci_hi": 1.0,
+   "auroc": 0.5726226845328732,
+   "auprc": 0.1054247639486522,
+   "norm_utility": -0.09539270505500899,
+   "enc_sensitivity": 0.5689040207522698,
+   "enc_specificity": 0.7283246610412295
+  }
+ ],
+ "H1": {
+  "contrasts_external_minus_A": {
+   "physionet_b": {
+    "diff": -0.005361592518968505,
+    "ci": [
+     -0.060260782680516226,
+     0.04957416986309041
+    ],
+    "p": 0.841,
+    "n1": 1528,
+    "n0": 374
+   },
+   "eicu": {
+    "diff": 0.20006416836898744,
+    "ci": [
+     0.15054610462624493,
+     0.2515878323352049
+    ],
+    "p": 0.0,
+    "n1": 7767,
+    "n0": 374
+   }
+  },
+  "supported": false,
+  "rule": "supported only if both upper 95% CI bounds < 0 (intersection-union)"
+ },
+ "S2_top1": {
+  "physionet_b": {
+   "diff": -0.032686257250895245,
+   "ci": [
+    -0.052034354945869776,
+    -0.013222186339208047
+   ],
+   "p": 0.001,
+   "n1": 3614,
+   "n0": 1077
+  },
+  "eicu": {
+   "diff": -0.007819184107000665,
+   "ci": [
+    -0.026677084926972936,
+    0.010852338573597006
+   ],
+   "p": 0.384,
+   "n1": 16396,
+   "n0": 1077
+  }
+ },
+ "by_lab": [
+  {
+   "tool": "xgb_full",
+   "dataset": "PhysioNet A test (internal)",
+   "lab": "BUN",
+   "n_scored_claims": 12,
+   "value_faithful_rate": 1.0,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "PhysioNet A test (internal)",
+   "lab": "Bilirubin_total",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "PhysioNet A test (internal)",
+   "lab": "Creatinine",
+   "n_scored_claims": 119,
+   "value_faithful_rate": 0.9915966386554622,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "PhysioNet A test (internal)",
+   "lab": "Glucose",
+   "n_scored_claims": 20,
+   "value_faithful_rate": 0.85,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "PhysioNet A test (internal)",
+   "lab": "HCO3",
+   "n_scored_claims": 38,
+   "value_faithful_rate": 1.0,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "PhysioNet A test (internal)",
+   "lab": "Lactate",
+   "n_scored_claims": 159,
+   "value_faithful_rate": 0.20125786163522014,
+   "measurement_driven_share_of_failed": 0.9763779527559056
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "PhysioNet A test (internal)",
+   "lab": "PaCO2",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "PhysioNet A test (internal)",
+   "lab": "Platelets",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "PhysioNet A test (internal)",
+   "lab": "WBC",
+   "n_scored_claims": 90,
+   "value_faithful_rate": 1.0,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "PhysioNet B (new hospital)",
+   "lab": "BUN",
+   "n_scored_claims": 93,
+   "value_faithful_rate": 1.0,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "PhysioNet B (new hospital)",
+   "lab": "Bilirubin_total",
+   "n_scored_claims": 48,
+   "value_faithful_rate": 0.125,
+   "measurement_driven_share_of_failed": 0.9523809523809523
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "PhysioNet B (new hospital)",
+   "lab": "Creatinine",
+   "n_scored_claims": 536,
+   "value_faithful_rate": 0.9682835820895522,
+   "measurement_driven_share_of_failed": 0.6470588235294118
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "PhysioNet B (new hospital)",
+   "lab": "Glucose",
+   "n_scored_claims": 79,
+   "value_faithful_rate": 0.9113924050632911,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "PhysioNet B (new hospital)",
+   "lab": "HCO3",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "PhysioNet B (new hospital)",
+   "lab": "Lactate",
+   "n_scored_claims": 634,
+   "value_faithful_rate": 0.20347003154574134,
+   "measurement_driven_share_of_failed": 0.9881188118811881
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "PhysioNet B (new hospital)",
+   "lab": "PaCO2",
+   "n_scored_claims": 48,
+   "value_faithful_rate": 0.9791666666666666,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "PhysioNet B (new hospital)",
+   "lab": "Platelets",
+   "n_scored_claims": 86,
+   "value_faithful_rate": 0.9651162790697675,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "PhysioNet B (new hospital)",
+   "lab": "WBC",
+   "n_scored_claims": 280,
+   "value_faithful_rate": 0.9857142857142858,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "MIMIC-IV (same hospital, later eras)",
+   "lab": "BUN",
+   "n_scored_claims": 889,
+   "value_faithful_rate": 0.9921259842519685,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "MIMIC-IV (same hospital, later eras)",
+   "lab": "Bilirubin_total",
+   "n_scored_claims": 224,
+   "value_faithful_rate": 0.07589285714285714,
+   "measurement_driven_share_of_failed": 0.9082125603864735
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "MIMIC-IV (same hospital, later eras)",
+   "lab": "Creatinine",
+   "n_scored_claims": 2830,
+   "value_faithful_rate": 0.9773851590106007,
+   "measurement_driven_share_of_failed": 0.78125
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "MIMIC-IV (same hospital, later eras)",
+   "lab": "Glucose",
+   "n_scored_claims": 662,
+   "value_faithful_rate": 0.8293051359516617,
+   "measurement_driven_share_of_failed": 0.6194690265486725
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "MIMIC-IV (same hospital, later eras)",
+   "lab": "HCO3",
+   "n_scored_claims": 1377,
+   "value_faithful_rate": 0.9694989106753813,
+   "measurement_driven_share_of_failed": 0.7142857142857143
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "MIMIC-IV (same hospital, later eras)",
+   "lab": "Lactate",
+   "n_scored_claims": 2776,
+   "value_faithful_rate": 0.3123198847262248,
+   "measurement_driven_share_of_failed": 0.9884756416972237
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "MIMIC-IV (same hospital, later eras)",
+   "lab": "PaCO2",
+   "n_scored_claims": 380,
+   "value_faithful_rate": 0.95,
+   "measurement_driven_share_of_failed": 0.7894736842105263
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "MIMIC-IV (same hospital, later eras)",
+   "lab": "Platelets",
+   "n_scored_claims": 262,
+   "value_faithful_rate": 0.8778625954198473,
+   "measurement_driven_share_of_failed": 0.40625
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "MIMIC-IV (same hospital, later eras)",
+   "lab": "WBC",
+   "n_scored_claims": 1928,
+   "value_faithful_rate": 0.9808091286307054,
+   "measurement_driven_share_of_failed": 0.5675675675675675
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "MIMIC-IV (same hospital, later eras)",
+   "lab": "pH",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "eICU (new hospitals; proxy labels)",
+   "lab": "BUN",
+   "n_scored_claims": 875,
+   "value_faithful_rate": 0.9874285714285714,
+   "measurement_driven_share_of_failed": 0.2727272727272727
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "eICU (new hospitals; proxy labels)",
+   "lab": "Bilirubin_total",
+   "n_scored_claims": 222,
+   "value_faithful_rate": 0.03153153153153153,
+   "measurement_driven_share_of_failed": 0.9302325581395349
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "eICU (new hospitals; proxy labels)",
+   "lab": "Creatinine",
+   "n_scored_claims": 2940,
+   "value_faithful_rate": 0.9666666666666667,
+   "measurement_driven_share_of_failed": 0.8775510204081632
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "eICU (new hospitals; proxy labels)",
+   "lab": "Glucose",
+   "n_scored_claims": 631,
+   "value_faithful_rate": 0.8240887480190174,
+   "measurement_driven_share_of_failed": 0.5855855855855856
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "eICU (new hospitals; proxy labels)",
+   "lab": "HCO3",
+   "n_scored_claims": 1069,
+   "value_faithful_rate": 0.9747427502338635,
+   "measurement_driven_share_of_failed": 0.6666666666666666
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "eICU (new hospitals; proxy labels)",
+   "lab": "Lactate",
+   "n_scored_claims": 1263,
+   "value_faithful_rate": 0.4164687252573238,
+   "measurement_driven_share_of_failed": 0.9864314789687924
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "eICU (new hospitals; proxy labels)",
+   "lab": "PaCO2",
+   "n_scored_claims": 253,
+   "value_faithful_rate": 0.9169960474308301,
+   "measurement_driven_share_of_failed": 0.9523809523809523
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "eICU (new hospitals; proxy labels)",
+   "lab": "Platelets",
+   "n_scored_claims": 263,
+   "value_faithful_rate": 0.9467680608365019,
+   "measurement_driven_share_of_failed": 0.5714285714285714
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "eICU (new hospitals; proxy labels)",
+   "lab": "WBC",
+   "n_scored_claims": 2310,
+   "value_faithful_rate": 0.9606060606060606,
+   "measurement_driven_share_of_failed": 0.6483516483516484
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "eICU (new hospitals; proxy labels)",
+   "lab": "pH",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "PhysioNet A test (internal)",
+   "lab": "BUN",
+   "n_scored_claims": 25,
+   "value_faithful_rate": 0.88,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "PhysioNet A test (internal)",
+   "lab": "Bilirubin_total",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "PhysioNet A test (internal)",
+   "lab": "Creatinine",
+   "n_scored_claims": 157,
+   "value_faithful_rate": 0.9681528662420382,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "PhysioNet A test (internal)",
+   "lab": "Glucose",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "PhysioNet A test (internal)",
+   "lab": "HCO3",
+   "n_scored_claims": 93,
+   "value_faithful_rate": 0.946236559139785,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "PhysioNet A test (internal)",
+   "lab": "Lactate",
+   "n_scored_claims": 136,
+   "value_faithful_rate": 0.9705882352941176,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "PhysioNet A test (internal)",
+   "lab": "PaCO2",
+   "n_scored_claims": 25,
+   "value_faithful_rate": 1.0,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "PhysioNet A test (internal)",
+   "lab": "Platelets",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "PhysioNet A test (internal)",
+   "lab": "WBC",
+   "n_scored_claims": 120,
+   "value_faithful_rate": 0.975,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "PhysioNet B (new hospital)",
+   "lab": "BUN",
+   "n_scored_claims": 85,
+   "value_faithful_rate": 0.7176470588235294,
+   "measurement_driven_share_of_failed": 0.08333333333333333
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "PhysioNet B (new hospital)",
+   "lab": "Bilirubin_total",
+   "n_scored_claims": 26,
+   "value_faithful_rate": 0.7307692307692307,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "PhysioNet B (new hospital)",
+   "lab": "Creatinine",
+   "n_scored_claims": 620,
+   "value_faithful_rate": 0.9741935483870968,
+   "measurement_driven_share_of_failed": 0.0625
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "PhysioNet B (new hospital)",
+   "lab": "Glucose",
+   "n_scored_claims": 54,
+   "value_faithful_rate": 0.8703703703703703,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "PhysioNet B (new hospital)",
+   "lab": "HCO3",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "PhysioNet B (new hospital)",
+   "lab": "Lactate",
+   "n_scored_claims": 616,
+   "value_faithful_rate": 0.9724025974025974,
+   "measurement_driven_share_of_failed": 0.7647058823529411
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "PhysioNet B (new hospital)",
+   "lab": "PaCO2",
+   "n_scored_claims": 101,
+   "value_faithful_rate": 0.9702970297029703,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "PhysioNet B (new hospital)",
+   "lab": "Platelets",
+   "n_scored_claims": 54,
+   "value_faithful_rate": 0.9074074074074074,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "PhysioNet B (new hospital)",
+   "lab": "WBC",
+   "n_scored_claims": 382,
+   "value_faithful_rate": 0.9528795811518325,
+   "measurement_driven_share_of_failed": 0.3333333333333333
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "PhysioNet B (new hospital)",
+   "lab": "pH",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "MIMIC-IV (same hospital, later eras)",
+   "lab": "BUN",
+   "n_scored_claims": 583,
+   "value_faithful_rate": 0.516295025728988,
+   "measurement_driven_share_of_failed": 0.01773049645390071
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "MIMIC-IV (same hospital, later eras)",
+   "lab": "Bilirubin_total",
+   "n_scored_claims": 167,
+   "value_faithful_rate": 0.7485029940119761,
+   "measurement_driven_share_of_failed": 0.4523809523809524
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "MIMIC-IV (same hospital, later eras)",
+   "lab": "Creatinine",
+   "n_scored_claims": 3367,
+   "value_faithful_rate": 0.9801009801009801,
+   "measurement_driven_share_of_failed": 0.22388059701492538
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "MIMIC-IV (same hospital, later eras)",
+   "lab": "Glucose",
+   "n_scored_claims": 383,
+   "value_faithful_rate": 0.8694516971279374,
+   "measurement_driven_share_of_failed": 0.36
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "MIMIC-IV (same hospital, later eras)",
+   "lab": "HCO3",
+   "n_scored_claims": 1831,
+   "value_faithful_rate": 0.9300928454396504,
+   "measurement_driven_share_of_failed": 0.1328125
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "MIMIC-IV (same hospital, later eras)",
+   "lab": "Lactate",
+   "n_scored_claims": 2327,
+   "value_faithful_rate": 0.9514396218306833,
+   "measurement_driven_share_of_failed": 0.8761061946902655
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "MIMIC-IV (same hospital, later eras)",
+   "lab": "PaCO2",
+   "n_scored_claims": 769,
+   "value_faithful_rate": 0.9817945383615084,
+   "measurement_driven_share_of_failed": 0.21428571428571427
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "MIMIC-IV (same hospital, later eras)",
+   "lab": "Platelets",
+   "n_scored_claims": 210,
+   "value_faithful_rate": 0.8285714285714286,
+   "measurement_driven_share_of_failed": 0.3333333333333333
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "MIMIC-IV (same hospital, later eras)",
+   "lab": "WBC",
+   "n_scored_claims": 2453,
+   "value_faithful_rate": 0.9637178964533225,
+   "measurement_driven_share_of_failed": 0.21348314606741572
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "MIMIC-IV (same hospital, later eras)",
+   "lab": "pH",
+   "n_scored_claims": 20,
+   "value_faithful_rate": 1.0,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "eICU (new hospitals; proxy labels)",
+   "lab": "BUN",
+   "n_scored_claims": 513,
+   "value_faithful_rate": 0.38791423001949316,
+   "measurement_driven_share_of_failed": 0.01592356687898089
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "eICU (new hospitals; proxy labels)",
+   "lab": "Bilirubin_total",
+   "n_scored_claims": 117,
+   "value_faithful_rate": 0.6581196581196581,
+   "measurement_driven_share_of_failed": 0.6
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "eICU (new hospitals; proxy labels)",
+   "lab": "Creatinine",
+   "n_scored_claims": 3453,
+   "value_faithful_rate": 0.9791485664639444,
+   "measurement_driven_share_of_failed": 0.041666666666666664
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "eICU (new hospitals; proxy labels)",
+   "lab": "Glucose",
+   "n_scored_claims": 691,
+   "value_faithful_rate": 0.8842257597684515,
+   "measurement_driven_share_of_failed": 0.55
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "eICU (new hospitals; proxy labels)",
+   "lab": "HCO3",
+   "n_scored_claims": 1622,
+   "value_faithful_rate": 0.9284833538840938,
+   "measurement_driven_share_of_failed": 0.1724137931034483
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "eICU (new hospitals; proxy labels)",
+   "lab": "Lactate",
+   "n_scored_claims": 1555,
+   "value_faithful_rate": 0.9871382636655949,
+   "measurement_driven_share_of_failed": 0.65
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "eICU (new hospitals; proxy labels)",
+   "lab": "PaCO2",
+   "n_scored_claims": 841,
+   "value_faithful_rate": 0.9690844233055886,
+   "measurement_driven_share_of_failed": 0.23076923076923078
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "eICU (new hospitals; proxy labels)",
+   "lab": "Platelets",
+   "n_scored_claims": 192,
+   "value_faithful_rate": 0.8645833333333334,
+   "measurement_driven_share_of_failed": 0.3076923076923077
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "eICU (new hospitals; proxy labels)",
+   "lab": "WBC",
+   "n_scored_claims": 2675,
+   "value_faithful_rate": 0.9682242990654205,
+   "measurement_driven_share_of_failed": 0.3411764705882353
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "eICU (new hospitals; proxy labels)",
+   "lab": "pH",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "PhysioNet A test (internal)",
+   "lab": "Bilirubin_total",
+   "n_scored_claims": 48,
+   "value_faithful_rate": 0.0,
+   "measurement_driven_share_of_failed": 1.0
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "PhysioNet A test (internal)",
+   "lab": "Creatinine",
+   "n_scored_claims": 121,
+   "value_faithful_rate": 0.9917355371900827,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "PhysioNet A test (internal)",
+   "lab": "Glucose",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "PhysioNet A test (internal)",
+   "lab": "HCO3",
+   "n_scored_claims": 19,
+   "value_faithful_rate": 1.0,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "PhysioNet A test (internal)",
+   "lab": "Lactate",
+   "n_scored_claims": 96,
+   "value_faithful_rate": 0.0,
+   "measurement_driven_share_of_failed": 1.0
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "PhysioNet A test (internal)",
+   "lab": "PaCO2",
+   "n_scored_claims": 74,
+   "value_faithful_rate": 0.9054054054054054,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "PhysioNet A test (internal)",
+   "lab": "Platelets",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "PhysioNet A test (internal)",
+   "lab": "WBC",
+   "n_scored_claims": 33,
+   "value_faithful_rate": 1.0,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "PhysioNet A test (internal)",
+   "lab": "pH",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "PhysioNet B (new hospital)",
+   "lab": "BUN",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "PhysioNet B (new hospital)",
+   "lab": "Bilirubin_total",
+   "n_scored_claims": 292,
+   "value_faithful_rate": 0.0,
+   "measurement_driven_share_of_failed": 1.0
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "PhysioNet B (new hospital)",
+   "lab": "Creatinine",
+   "n_scored_claims": 676,
+   "value_faithful_rate": 0.9911242603550295,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "PhysioNet B (new hospital)",
+   "lab": "Glucose",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "PhysioNet B (new hospital)",
+   "lab": "HCO3",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "PhysioNet B (new hospital)",
+   "lab": "Lactate",
+   "n_scored_claims": 379,
+   "value_faithful_rate": 0.0,
+   "measurement_driven_share_of_failed": 1.0
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "PhysioNet B (new hospital)",
+   "lab": "PaCO2",
+   "n_scored_claims": 322,
+   "value_faithful_rate": 0.9161490683229814,
+   "measurement_driven_share_of_failed": 1.0
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "PhysioNet B (new hospital)",
+   "lab": "Platelets",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "PhysioNet B (new hospital)",
+   "lab": "WBC",
+   "n_scored_claims": 81,
+   "value_faithful_rate": 1.0,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "PhysioNet B (new hospital)",
+   "lab": "pH",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "MIMIC-IV (same hospital, later eras)",
+   "lab": "Bilirubin_total",
+   "n_scored_claims": 1163,
+   "value_faithful_rate": 0.0,
+   "measurement_driven_share_of_failed": 1.0
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "MIMIC-IV (same hospital, later eras)",
+   "lab": "Creatinine",
+   "n_scored_claims": 2722,
+   "value_faithful_rate": 0.9816311535635562,
+   "measurement_driven_share_of_failed": 1.0
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "MIMIC-IV (same hospital, later eras)",
+   "lab": "Glucose",
+   "n_scored_claims": 104,
+   "value_faithful_rate": 1.0,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "MIMIC-IV (same hospital, later eras)",
+   "lab": "HCO3",
+   "n_scored_claims": 608,
+   "value_faithful_rate": 0.993421052631579,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "MIMIC-IV (same hospital, later eras)",
+   "lab": "Lactate",
+   "n_scored_claims": 1761,
+   "value_faithful_rate": 0.0,
+   "measurement_driven_share_of_failed": 1.0
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "MIMIC-IV (same hospital, later eras)",
+   "lab": "PaCO2",
+   "n_scored_claims": 1885,
+   "value_faithful_rate": 0.9193633952254642,
+   "measurement_driven_share_of_failed": 1.0
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "MIMIC-IV (same hospital, later eras)",
+   "lab": "Platelets",
+   "n_scored_claims": 89,
+   "value_faithful_rate": 0.8539325842696629,
+   "measurement_driven_share_of_failed": 1.0
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "MIMIC-IV (same hospital, later eras)",
+   "lab": "WBC",
+   "n_scored_claims": 666,
+   "value_faithful_rate": 1.0,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "MIMIC-IV (same hospital, later eras)",
+   "lab": "pH",
+   "n_scored_claims": 17,
+   "value_faithful_rate": 1.0,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "eICU (new hospitals; proxy labels)",
+   "lab": "BUN",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "eICU (new hospitals; proxy labels)",
+   "lab": "Bilirubin_total",
+   "n_scored_claims": 1146,
+   "value_faithful_rate": 0.0,
+   "measurement_driven_share_of_failed": 1.0
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "eICU (new hospitals; proxy labels)",
+   "lab": "Creatinine",
+   "n_scored_claims": 3035,
+   "value_faithful_rate": 0.9897858319604613,
+   "measurement_driven_share_of_failed": 0.967741935483871
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "eICU (new hospitals; proxy labels)",
+   "lab": "Glucose",
+   "n_scored_claims": 58,
+   "value_faithful_rate": 1.0,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "eICU (new hospitals; proxy labels)",
+   "lab": "HCO3",
+   "n_scored_claims": 671,
+   "value_faithful_rate": 0.9985096870342772,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "eICU (new hospitals; proxy labels)",
+   "lab": "Lactate",
+   "n_scored_claims": 606,
+   "value_faithful_rate": 0.0,
+   "measurement_driven_share_of_failed": 1.0
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "eICU (new hospitals; proxy labels)",
+   "lab": "PaCO2",
+   "n_scored_claims": 1672,
+   "value_faithful_rate": 0.9294258373205742,
+   "measurement_driven_share_of_failed": 1.0
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "eICU (new hospitals; proxy labels)",
+   "lab": "Platelets",
+   "n_scored_claims": 25,
+   "value_faithful_rate": 0.8,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "eICU (new hospitals; proxy labels)",
+   "lab": "WBC",
+   "n_scored_claims": 945,
+   "value_faithful_rate": 1.0,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "eICU (new hospitals; proxy labels)",
+   "lab": "pH",
+   "n_scored_claims": 21,
+   "value_faithful_rate": 0.9047619047619048,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "PhysioNet A test (internal)",
+   "lab": "BUN",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "PhysioNet A test (internal)",
+   "lab": "Bilirubin_total",
+   "n_scored_claims": 19,
+   "value_faithful_rate": 0.0,
+   "measurement_driven_share_of_failed": 1.0
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "PhysioNet A test (internal)",
+   "lab": "Creatinine",
+   "n_scored_claims": 56,
+   "value_faithful_rate": 1.0,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "PhysioNet A test (internal)",
+   "lab": "Glucose",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "PhysioNet A test (internal)",
+   "lab": "HCO3",
+   "n_scored_claims": 74,
+   "value_faithful_rate": 0.972972972972973,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "PhysioNet A test (internal)",
+   "lab": "Lactate",
+   "n_scored_claims": 148,
+   "value_faithful_rate": 0.1891891891891892,
+   "measurement_driven_share_of_failed": 0.9916666666666667
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "PhysioNet A test (internal)",
+   "lab": "PaCO2",
+   "n_scored_claims": 32,
+   "value_faithful_rate": 0.875,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "PhysioNet A test (internal)",
+   "lab": "Platelets",
+   "n_scored_claims": 32,
+   "value_faithful_rate": 1.0,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "PhysioNet A test (internal)",
+   "lab": "WBC",
+   "n_scored_claims": 48,
+   "value_faithful_rate": 1.0,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "PhysioNet A test (internal)",
+   "lab": "pH",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "PhysioNet B (new hospital)",
+   "lab": "BUN",
+   "n_scored_claims": 13,
+   "value_faithful_rate": 0.6923076923076923,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "PhysioNet B (new hospital)",
+   "lab": "Bilirubin_total",
+   "n_scored_claims": 154,
+   "value_faithful_rate": 0.0,
+   "measurement_driven_share_of_failed": 1.0
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "PhysioNet B (new hospital)",
+   "lab": "Creatinine",
+   "n_scored_claims": 257,
+   "value_faithful_rate": 1.0,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "PhysioNet B (new hospital)",
+   "lab": "Glucose",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "PhysioNet B (new hospital)",
+   "lab": "HCO3",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "PhysioNet B (new hospital)",
+   "lab": "Lactate",
+   "n_scored_claims": 566,
+   "value_faithful_rate": 0.21201413427561838,
+   "measurement_driven_share_of_failed": 0.984304932735426
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "PhysioNet B (new hospital)",
+   "lab": "PaCO2",
+   "n_scored_claims": 107,
+   "value_faithful_rate": 0.9439252336448598,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "PhysioNet B (new hospital)",
+   "lab": "Platelets",
+   "n_scored_claims": 74,
+   "value_faithful_rate": 0.972972972972973,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "PhysioNet B (new hospital)",
+   "lab": "WBC",
+   "n_scored_claims": 103,
+   "value_faithful_rate": 1.0,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "PhysioNet B (new hospital)",
+   "lab": "pH",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "MIMIC-IV (same hospital, later eras)",
+   "lab": "BUN",
+   "n_scored_claims": 31,
+   "value_faithful_rate": 0.6774193548387096,
+   "measurement_driven_share_of_failed": 0.8
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "MIMIC-IV (same hospital, later eras)",
+   "lab": "Bilirubin_total",
+   "n_scored_claims": 664,
+   "value_faithful_rate": 0.0,
+   "measurement_driven_share_of_failed": 1.0
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "MIMIC-IV (same hospital, later eras)",
+   "lab": "Creatinine",
+   "n_scored_claims": 1195,
+   "value_faithful_rate": 0.9916317991631799,
+   "measurement_driven_share_of_failed": 0.2
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "MIMIC-IV (same hospital, later eras)",
+   "lab": "Glucose",
+   "n_scored_claims": 67,
+   "value_faithful_rate": 0.9701492537313433,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "MIMIC-IV (same hospital, later eras)",
+   "lab": "HCO3",
+   "n_scored_claims": 1797,
+   "value_faithful_rate": 0.9732888146911519,
+   "measurement_driven_share_of_failed": 0.625
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "MIMIC-IV (same hospital, later eras)",
+   "lab": "Lactate",
+   "n_scored_claims": 3201,
+   "value_faithful_rate": 0.12277413308341144,
+   "measurement_driven_share_of_failed": 0.9878917378917379
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "MIMIC-IV (same hospital, later eras)",
+   "lab": "PaCO2",
+   "n_scored_claims": 766,
+   "value_faithful_rate": 0.95822454308094,
+   "measurement_driven_share_of_failed": 0.84375
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "MIMIC-IV (same hospital, later eras)",
+   "lab": "Platelets",
+   "n_scored_claims": 523,
+   "value_faithful_rate": 0.9866156787762906,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "MIMIC-IV (same hospital, later eras)",
+   "lab": "WBC",
+   "n_scored_claims": 878,
+   "value_faithful_rate": 0.9931662870159453,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "MIMIC-IV (same hospital, later eras)",
+   "lab": "pH",
+   "n_scored_claims": 28,
+   "value_faithful_rate": 0.9642857142857143,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "eICU (new hospitals; proxy labels)",
+   "lab": "BUN",
+   "n_scored_claims": 34,
+   "value_faithful_rate": 0.4117647058823529,
+   "measurement_driven_share_of_failed": 0.9
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "eICU (new hospitals; proxy labels)",
+   "lab": "Bilirubin_total",
+   "n_scored_claims": 731,
+   "value_faithful_rate": 0.0013679890560875513,
+   "measurement_driven_share_of_failed": 0.9958904109589041
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "eICU (new hospitals; proxy labels)",
+   "lab": "Creatinine",
+   "n_scored_claims": 1082,
+   "value_faithful_rate": 0.9870609981515711,
+   "measurement_driven_share_of_failed": 0.6428571428571429
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "eICU (new hospitals; proxy labels)",
+   "lab": "Glucose",
+   "n_scored_claims": 60,
+   "value_faithful_rate": 0.9666666666666667,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "eICU (new hospitals; proxy labels)",
+   "lab": "HCO3",
+   "n_scored_claims": 1925,
+   "value_faithful_rate": 0.9553246753246754,
+   "measurement_driven_share_of_failed": 0.6511627906976745
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "eICU (new hospitals; proxy labels)",
+   "lab": "Lactate",
+   "n_scored_claims": 1288,
+   "value_faithful_rate": 0.1777950310559006,
+   "measurement_driven_share_of_failed": 0.9792256846081209
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "eICU (new hospitals; proxy labels)",
+   "lab": "PaCO2",
+   "n_scored_claims": 505,
+   "value_faithful_rate": 0.9465346534653465,
+   "measurement_driven_share_of_failed": 0.8148148148148148
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "eICU (new hospitals; proxy labels)",
+   "lab": "Platelets",
+   "n_scored_claims": 315,
+   "value_faithful_rate": 0.926984126984127,
+   "measurement_driven_share_of_failed": 0.6086956521739131
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "eICU (new hospitals; proxy labels)",
+   "lab": "WBC",
+   "n_scored_claims": 845,
+   "value_faithful_rate": 0.991715976331361,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "eICU (new hospitals; proxy labels)",
+   "lab": "pH",
+   "n_scored_claims": 19,
+   "value_faithful_rate": 0.8947368421052632,
+   "measurement_driven_share_of_failed": null
+  }
+ ],
+ "mimic_eras": [
+  {
+   "era": "2008 - 2010",
+   "n_lab_citing": 2776,
+   "lvf_rate": 0.7568443804034583,
+   "ci_lo": 0.7405631327760301,
+   "ci_hi": 0.772646712437499,
+   "auroc": 0.798641902929771
+  },
+  {
+   "era": "2011 - 2013",
+   "n_lab_citing": 1740,
+   "lvf_rate": 0.7195402298850575,
+   "ci_lo": 0.6990728109643245,
+   "ci_hi": 0.7407827730016128,
+   "auroc": 0.7973355811442616
+  },
+  {
+   "era": "2014 - 2016",
+   "n_lab_citing": 1556,
+   "lvf_rate": 0.7172236503856041,
+   "ci_lo": 0.694531084246021,
+   "ci_hi": 0.7397207515266082,
+   "auroc": 0.7964168476739686
+  },
+  {
+   "era": "2017 - 2019",
+   "n_lab_citing": 1532,
+   "lvf_rate": 0.6997389033942559,
+   "ci_lo": 0.6769125134262398,
+   "ci_hi": 0.723244215567133,
+   "auroc": 0.7967010780615309
+  },
+  {
+   "era": "2020 - 2022",
+   "n_lab_citing": 1069,
+   "lvf_rate": 0.6987839101964453,
+   "ci_lo": 0.6720208124492395,
+   "ci_hi": 0.725823504353151,
+   "auroc": 0.7902482139935979
+  }
+ ],
+ "H2": {
+  "slope_log_odds_per_era": -0.07619212080519068,
+  "ci": [
+   -0.10777907812338026,
+   -0.04406242390472074
+  ],
+  "p": 0.0,
+  "n": 8673
+ },
+ "S3_mimic_2020_2022_minus_A": {
+  "diff": 0.06776786741569663,
+  "ci": [
+   0.011994069812604155,
+   0.12391932877417053
+  ],
+  "p": 0.011,
+  "n1": 1069,
+  "n0": 374
+ },
+ "eicu_hospitals": {
+  "n_hospitals_with_lab_citing_alerts": 118,
+  "n_hospitals_ge10": 101,
+  "rate_quantiles_ge10": {
+   "0.1": 0.7361111111111112,
+   "0.25": 0.8,
+   "0.5": 0.8378378378378378,
+   "0.75": 0.88,
+   "0.9": 0.9333333333333333
+  }
+ },
+ "eicu_models": {
+  "n_alerts": 7767,
+  "n_hospitals": 118,
+  "mixed_vb": {
+   "intercept_logit": 1.6560425354988075,
+   "rate_typical_hospital": 0.8397060449592533,
+   "rate_interval95": [
+    0.8315270020844825,
+    0.8475608047895595
+   ],
+   "hospital_sd_logit": 0.32273747474375025
+  },
+  "gee_exchangeable": {
+   "rate": 0.8335422024186552,
+   "ci": [
+    0.8202431824905808,
+    0.8460419929965023
+   ],
+   "within_hospital_correlation": 0.0087934839605494
+  }
+ },
+ "H3": {
+  "diff": 0.32279458077583334,
+  "ci": [
+   0.2677347445381679,
+   0.3725037359054476
+  ],
+  "p": 0.0,
+  "n1": 433,
+  "n0": 374
+ },
+ "H4": {
+  "did": 0.24150889695097877,
+  "ci": [
+   0.18744445889604025,
+   0.29716563848314703
+  ],
+  "p": 0.0,
+  "components": {
+   "f_ext": 0.8310802111497361,
+   "f_int": 0.6310160427807486,
+   "n_ext": 0.9123658949745906,
+   "n_int": 0.953810623556582
+  }
+ },
+ "H5": {
+  "kappa_A": 0.5596969944548469,
+  "kappa_eicu": 0.48645336933608685,
+  "diff": -0.07324362511876004,
+  "ci": [
+   -0.10261751187887101,
+   -0.04686316131439896
+  ],
+  "p": 0.0,
+  "B": 500
+ },
+ "holm": {
+  "raw_p": {
+   "H2": 0.0,
+   "H3": 0.0,
+   "H4": 0.0,
+   "H5": 0.0
+  },
+  "adjusted_p": {
+   "H2": 0.0,
+   "H3": 0.0,
+   "H4": 0.0,
+   "H5": 0.0
+  },
+  "direction_ok": {
+   "H2": true,
+   "H3": true,
+   "H4": false,
+   "H5": true
+  },
+  "supported": {
+   "H2": true,
+   "H3": true,
+   "H4": false,
+   "H5": true
+  }
+ },
+ "correct_vs_false": [
+  {
+   "tool": "xgb_full",
+   "dataset": "PhysioNet A test (internal)",
+   "labels": "primary",
+   "alerts": "true_alert",
+   "n": null,
+   "lvf_rate": null
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "PhysioNet A test (internal)",
+   "labels": "primary",
+   "alerts": "false_or_early_alert",
+   "n": 368,
+   "lvf_rate": 0.6304347826086957
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "PhysioNet B (new hospital)",
+   "labels": "primary",
+   "alerts": "true_alert",
+   "n": 56,
+   "lvf_rate": 0.6071428571428571
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "PhysioNet B (new hospital)",
+   "labels": "primary",
+   "alerts": "false_or_early_alert",
+   "n": 1472,
+   "lvf_rate": 0.626358695652174
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "MIMIC-IV (same hospital, later eras)",
+   "labels": "primary",
+   "alerts": "true_alert",
+   "n": 557,
+   "lvf_rate": 0.6588868940754039
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "MIMIC-IV (same hospital, later eras)",
+   "labels": "primary",
+   "alerts": "false_or_early_alert",
+   "n": 8116,
+   "lvf_rate": 0.7295465746673238
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "MIMIC-IV (same hospital, later eras)",
+   "labels": "S1_v1",
+   "alerts": "true_alert",
+   "n": 1426,
+   "lvf_rate": 0.7208976157082749
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "MIMIC-IV (same hospital, later eras)",
+   "labels": "S1_v1",
+   "alerts": "false_or_early_alert",
+   "n": 7247,
+   "lvf_rate": 0.7258175796881469
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "eICU (new hospitals; proxy labels)",
+   "labels": "primary",
+   "alerts": "true_alert",
+   "n": 674,
+   "lvf_rate": 0.7833827893175074
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "eICU (new hospitals; proxy labels)",
+   "labels": "primary",
+   "alerts": "false_or_early_alert",
+   "n": 7093,
+   "lvf_rate": 0.835612575778937
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "eICU (new hospitals; proxy labels)",
+   "labels": "S1_v1",
+   "alerts": "true_alert",
+   "n": 1786,
+   "lvf_rate": 0.8180291153415453
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "eICU (new hospitals; proxy labels)",
+   "labels": "S1_v1",
+   "alerts": "false_or_early_alert",
+   "n": 5981,
+   "lvf_rate": 0.8349774285236583
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "PhysioNet A test (internal)",
+   "labels": "primary",
+   "alerts": "true_alert",
+   "n": 11,
+   "lvf_rate": 1.0
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "PhysioNet A test (internal)",
+   "labels": "primary",
+   "alerts": "false_or_early_alert",
+   "n": 422,
+   "lvf_rate": 0.95260663507109
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "PhysioNet B (new hospital)",
+   "labels": "primary",
+   "alerts": "true_alert",
+   "n": 64,
+   "lvf_rate": 0.953125
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "PhysioNet B (new hospital)",
+   "labels": "primary",
+   "alerts": "false_or_early_alert",
+   "n": 1599,
+   "lvf_rate": 0.941213258286429
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "MIMIC-IV (same hospital, later eras)",
+   "labels": "primary",
+   "alerts": "true_alert",
+   "n": 548,
+   "lvf_rate": 0.9142335766423357
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "MIMIC-IV (same hospital, later eras)",
+   "labels": "primary",
+   "alerts": "false_or_early_alert",
+   "n": 8466,
+   "lvf_rate": 0.9101110323647531
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "MIMIC-IV (same hospital, later eras)",
+   "labels": "S1_v1",
+   "alerts": "true_alert",
+   "n": 1536,
+   "lvf_rate": 0.9381510416666666
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "MIMIC-IV (same hospital, later eras)",
+   "labels": "S1_v1",
+   "alerts": "false_or_early_alert",
+   "n": 7478,
+   "lvf_rate": 0.9046536507087457
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "eICU (new hospitals; proxy labels)",
+   "labels": "primary",
+   "alerts": "true_alert",
+   "n": 667,
+   "lvf_rate": 0.9190404797601199
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "eICU (new hospitals; proxy labels)",
+   "labels": "primary",
+   "alerts": "false_or_early_alert",
+   "n": 8188,
+   "lvf_rate": 0.9118221787982413
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "eICU (new hospitals; proxy labels)",
+   "labels": "S1_v1",
+   "alerts": "true_alert",
+   "n": 2060,
+   "lvf_rate": 0.9359223300970874
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "eICU (new hospitals; proxy labels)",
+   "labels": "S1_v1",
+   "alerts": "false_or_early_alert",
+   "n": 6795,
+   "lvf_rate": 0.905224429727741
+  }
+ ],
+ "diagnosticity": {
+  "physionet_a_test": {
+   "measonly_classified_measurement_driven": 0.9819121447028424,
+   "nomeas_classified_value_faithful": 0.9618717504332756,
+   "diagnosticity_balanced": 0.971891947568059,
+   "chance": 0.5,
+   "n_claims": [
+    387,
+    577
+   ]
+  },
+  "physionet_b": {
+   "measonly_classified_measurement_driven": 0.9718032786885246,
+   "nomeas_classified_value_faithful": 0.9497435897435897,
+   "diagnosticity_balanced": 0.9607734342160572,
+   "chance": 0.5,
+   "n_claims": [
+    1525,
+    1950
+   ]
+  },
+  "mimic_iv": {
+   "measonly_classified_measurement_driven": 0.9446158160403814,
+   "nomeas_classified_value_faithful": 0.932204789430223,
+   "diagnosticity_balanced": 0.9384103027353021,
+   "chance": 0.5,
+   "n_claims": [
+    7132,
+    12110
+   ]
+  },
+  "eicu": {
+   "measonly_classified_measurement_driven": 0.9203260583749672,
+   "nomeas_classified_value_faithful": 0.9332075795249936,
+   "diagnosticity_balanced": 0.9267668189499804,
+   "chance": 0.5,
+   "n_claims": [
+    3803,
+    11663
+   ]
+  }
+ },
+ "accuracy_cost_nomeas": {
+  "physionet_a_test": {
+   "auroc_1": 0.8333256498013875,
+   "auroc_0": 0.8463005387592712,
+   "diff": -0.01297488895788379,
+   "ci": [
+    -0.024916710679766894,
+    -0.0016715686540057218
+   ],
+   "B": 200
+  },
+  "physionet_b": {
+   "auroc_1": 0.7835100775136914,
+   "auroc_0": 0.7941100792113326,
+   "diff": -0.010600001697641193,
+   "ci": [
+    -0.019789416518811012,
+    -0.002467405682588309
+   ],
+   "B": 200
+  },
+  "mimic_iv": {
+   "auroc_1": 0.7837955095022738,
+   "auroc_0": 0.7964584492352409,
+   "diff": -0.01266293973296706,
+   "ci": [
+    -0.01381983848066739,
+    -0.011624503438956902
+   ],
+   "B": 200
+  },
+  "eicu": {
+   "auroc_1": 0.7277265203734996,
+   "auroc_0": 0.7320142726143358,
+   "diff": -0.004287752240836218,
+   "ci": [
+    -0.006760266086272906,
+    -0.0020031457347505603
+   ],
+   "B": 200
+  }
+ },
+ "accuracy_S1": {
+  "mimic_iv": {
+   "xgb_full": {
+    "auroc": 0.8219668505276418,
+    "auprc": 0.3953350595115661,
+    "utility": -0.20764991851183814,
+    "encounters_alerted": 0.5363827842467115,
+    "sensitivity_encounter": 0.979595521849043,
+    "specificity_encounter": 0.49870623722319907
+   },
+   "xgb_nomeas": {
+    "auroc": 0.8108322858746426,
+    "auprc": 0.37616577631628223,
+    "utility": -0.23710087608467323,
+    "encounters_alerted": 0.5456026705877678,
+    "sensitivity_encounter": 0.9814012278801011,
+    "specificity_encounter": 0.4888993724178353
+   }
+  },
+  "eicu": {
+   "xgb_full": {
+    "auroc": 0.7488739852392415,
+    "auprc": 0.19874768176604116,
+    "utility": -0.43606354517775364,
+    "encounters_alerted": 0.43683905479491103,
+    "sensitivity_encounter": 0.8795079204583754,
+    "specificity_encounter": 0.5896106249937068
+   },
+   "xgb_nomeas": {
+    "auroc": 0.7456091611874177,
+    "auprc": 0.19692652787894005,
+    "utility": -0.4569456704483421,
+    "encounters_alerted": 0.4500080762397028,
+    "sensitivity_encounter": 0.8837209302325582,
+    "specificity_encounter": 0.5759064775004279
+   }
+  }
+ },
+ "cohort": {
+  "physionet_a_test": {
+   "all stays": 3051,
+   "adult": 3051,
+   ">= 6 ICU hours": 3051,
+   ">= 4 measured hourly bins": 3050,
+   "no gap > 12 h": 3033,
+   "onset before hour 6 excluded": 3004,
+   "septic stays": 203,
+   "hospitals": 1
+  },
+  "physionet_b": {
+   "all stays": 20000,
+   "adult": 19978,
+   ">= 6 ICU hours": 19978,
+   ">= 4 measured hourly bins": 19882,
+   "no gap > 12 h": 19870,
+   "onset before hour 6 excluded": 19649,
+   "septic stays": 837,
+   "hospitals": 1
+  },
+  "mimic_iv": {
+   "all stays": 94444,
+   "adult": 94444,
+   ">= 6 ICU hours": 93502,
+   ">= 4 measured hourly bins": 93249,
+   "no gap > 12 h": 93028,
+   "onset before hour 6 excluded": 79068,
+   "septic stays": 4832,
+   "hospitals": 1
+  },
+  "eicu": {
+   "all stays": 199646,
+   "adult": 199028,
+   ">= 6 ICU hours": 185961,
+   ">= 4 measured hourly bins": 183115,
+   "no gap > 12 h": 181614,
+   "onset before hour 6 excluded": 162988,
+   "hospitals with >= 1 septic stay": 114367,
+   "septic stays": 6168,
+   "hospitals": 119
+  }
+ },
+ "cohort_S1": {
+  "mimic_iv": {
+   "all stays": 94444,
+   "adult": 94444,
+   ">= 6 ICU hours": 93502,
+   ">= 4 measured hourly bins": 93249,
+   "no gap > 12 h": 93028,
+   "onset before hour 6 excluded": 75489,
+   "septic stays": 5538,
+   "hospitals": 1
+  },
+  "eicu": {
+   "all stays": 199646,
+   "adult": 199028,
+   ">= 6 ICU hours": 185961,
+   ">= 4 measured hourly bins": 183115,
+   "no gap > 12 h": 181614,
+   "onset before hour 6 excluded": 154947,
+   "hospitals with >= 1 septic stay": 105247,
+   "septic stays": 5934,
+   "hospitals": 114
+  }
+ },
+ "e4": {
+  "xgb_full": {
+   "physionet_a_test": {
+    "n_alerts": 1133,
+    "fleiss_kappa_lab_category": 0.5596969944548469,
+    "icc21_face_score": 0.16575077211044406,
+    "n_alerts_icc": 917
+   },
+   "physionet_b": {
+    "n_alerts": 2000,
+    "fleiss_kappa_lab_category": 0.5841703381641135,
+    "icc21_face_score": 0.2932023359593948,
+    "n_alerts_icc": 1268
+   },
+   "mimic_iv": {
+    "n_alerts": 2000,
+    "fleiss_kappa_lab_category": 0.516227453320354,
+    "icc21_face_score": 0.16823777672187404,
+    "n_alerts_icc": 1236
+   },
+   "eicu": {
+    "n_alerts": 2000,
+    "fleiss_kappa_lab_category": 0.48645336933608685,
+    "icc21_face_score": 0.16604614196859416,
+    "n_alerts_icc": 1087
+   }
+  },
+  "lr_coef": {
+   "physionet_a_test": {
+    "n_alerts": 1275,
+    "fleiss_kappa_lab_category": 0.5983866584803483,
+    "icc21_face_score": 0.33016754675547966,
+    "n_alerts_icc": 743
+   },
+   "physionet_b": {
+    "n_alerts": 2000,
+    "fleiss_kappa_lab_category": 0.6746110784212533,
+    "icc21_face_score": 0.4010235338869207,
+    "n_alerts_icc": 1078
+   },
+   "mimic_iv": {
+    "n_alerts": 2000,
+    "fleiss_kappa_lab_category": 0.5934063797109387,
+    "icc21_face_score": 0.34101203062443186,
+    "n_alerts_icc": 1032
+   },
+   "eicu": {
+    "n_alerts": 2000,
+    "fleiss_kappa_lab_category": 0.6212109673260037,
+    "icc21_face_score": 0.3097816608507601,
+    "n_alerts_icc": 1179
+   }
+  },
+  "gru_ig": {
+   "physionet_a_test": {
+    "n_alerts": 1181,
+    "fleiss_kappa_lab_category": 0.6973762863415295,
+    "icc21_face_score": 0.45817364928087423,
+    "n_alerts_icc": 1033
+   },
+   "physionet_b": {
+    "n_alerts": 2000,
+    "fleiss_kappa_lab_category": 0.6753663064474908,
+    "icc21_face_score": 0.5348099210697261,
+    "n_alerts_icc": 1481
+   },
+   "mimic_iv": {
+    "n_alerts": 2000,
+    "fleiss_kappa_lab_category": 0.6550292715289784,
+    "icc21_face_score": 0.5027666303301556,
+    "n_alerts_icc": 1434
+   },
+   "eicu": {
+    "n_alerts": 2000,
+    "fleiss_kappa_lab_category": 0.6110085845222918,
+    "icc21_face_score": 0.4521272198005111,
+    "n_alerts_icc": 1375
+   }
+  }
+ },
+ "controls": {
+  "sources": {
+   "physionet_a_test": {
+    "native": {
+     "case_faithful_rate": 0.8233438485804416,
+     "case_faithful_ci": [
+      0.7978174582008368,
+      0.8462684299716097
+     ],
+     "claim_faithful_rate": 0.8985422740524781,
+     "n_scored_cases": 951,
+     "mean_coverage": 0.64118548114655,
+     "top_driver_cited_rate": 0.82706002034588
+    },
+    "textbook": {
+     "case_faithful_rate": 0.4670781893004115,
+     "case_faithful_ci": [
+      0.435904020802397,
+      0.4985115646778695
+     ],
+     "claim_faithful_rate": 0.7196144174350377,
+     "n_scored_cases": 972,
+     "mean_coverage": 0.5850185205930724,
+     "top_driver_cited_rate": 0.6225839267548321
+    },
+    "random": {
+     "case_faithful_rate": 0.37386934673366834,
+     "case_faithful_ci": [
+      0.344345079063844,
+      0.40436382533100707
+     ],
+     "claim_faithful_rate": 0.693745506829619,
+     "n_scored_cases": 995,
+     "mean_coverage": 0.6889763081218272,
+     "top_driver_cited_rate": 0.6846388606307223
+    },
+    "diagnosticity_native_vs_textbook": 0.6870967741935484,
+    "diagnosticity_native_vs_random": 0.732912723449001,
+    "auroc_native_vs_random": 0.7208952226960248,
+    "auroc_native_vs_textbook": 0.6796571077445012
+   },
+   "physionet_b": {
+    "native": {
+     "case_faithful_rate": 0.8261376896149358,
+     "case_faithful_ci": [
+      0.7993228153519926,
+      0.850041713499773
+     ],
+     "claim_faithful_rate": 0.893970893970894,
+     "n_scored_cases": 857,
+     "mean_coverage": 0.6239991192048053,
+     "top_driver_cited_rate": 0.7963558413719185
+    },
+    "textbook": {
+     "case_faithful_rate": 0.4730603448275862,
+     "case_faithful_ci": [
+      0.44111415007053706,
+      0.5052286618408436
+     ],
+     "claim_faithful_rate": 0.7129164764947512,
+     "n_scored_cases": 928,
+     "mean_coverage": 0.6653521090500154,
+     "top_driver_cited_rate": 0.7245444801714899
+    },
+    "random": {
+     "case_faithful_rate": 0.40227507755946224,
+     "case_faithful_ci": [
+      0.37181368489012145,
+      0.43350986119607826
+     ],
+     "claim_faithful_rate": 0.6897910918407568,
+     "n_scored_cases": 967,
+     "mean_coverage": 0.7466532205848385,
+     "top_driver_cited_rate": 0.7395498392282959
+    },
+    "diagnosticity_native_vs_textbook": 0.6983273596176822,
+    "diagnosticity_native_vs_random": 0.7170361726954493,
+    "auroc_native_vs_random": 0.7046700992736983,
+    "auroc_native_vs_textbook": 0.6727325423490121
+   },
+   "mimic_iv": {
+    "native": {
+     "case_faithful_rate": 0.8138173302107728,
+     "case_faithful_ci": [
+      0.7863254328530396,
+      0.8384985439743842
+     ],
+     "claim_faithful_rate": 0.8863636363636364,
+     "n_scored_cases": 854,
+     "mean_coverage": 0.5711673157732717,
+     "top_driver_cited_rate": 0.7596471885336273
+    },
+    "textbook": {
+     "case_faithful_rate": 0.37293729372937295,
+     "case_faithful_ci": [
+      0.34209622217314317,
+      0.40484782595086866
+     ],
+     "claim_faithful_rate": 0.6480571683787405,
+     "n_scored_cases": 909,
+     "mean_coverage": 0.5420422381711176,
+     "top_driver_cited_rate": 0.565600882028666
+    },
+    "random": {
+     "case_faithful_rate": 0.285563751317176,
+     "case_faithful_ci": [
+      0.25773528248449,
+      0.31512131823487405
+     ],
+     "claim_faithful_rate": 0.6244257274119449,
+     "n_scored_cases": 949,
+     "mean_coverage": 0.6615065850325068,
+     "top_driver_cited_rate": 0.6482910694597575
+    },
+    "diagnosticity_native_vs_textbook": 0.727217496962333,
+    "diagnosticity_native_vs_random": 0.7669789227166276,
+    "auroc_native_vs_random": 0.7543778364011915,
+    "auroc_native_vs_textbook": 0.7178778182267875
+   },
+   "eicu": {
+    "native": {
+     "case_faithful_rate": 0.8542963885429639,
+     "case_faithful_ci": [
+      0.8282065795080372,
+      0.8770123878828359
+     ],
+     "claim_faithful_rate": 0.9080459770114943,
+     "n_scored_cases": 803,
+     "mean_coverage": 0.5509238269392355,
+     "top_driver_cited_rate": 0.7233065442020666
+    },
+    "textbook": {
+     "case_faithful_rate": 0.42567567567567566,
+     "case_faithful_ci": [
+      0.3935430874969983,
+      0.45844856662633493
+     ],
+     "claim_faithful_rate": 0.6582215598609041,
+     "n_scored_cases": 888,
+     "mean_coverage": 0.5586414533832322,
+     "top_driver_cited_rate": 0.618828932261768
+    },
+    "random": {
+     "case_faithful_rate": 0.3343915343915344,
+     "case_faithful_ci": [
+      0.3050355472360858,
+      0.3650885282681923
+     ],
+     "claim_faithful_rate": 0.6518429487179487,
+     "n_scored_cases": 945,
+     "mean_coverage": 0.7276664025655207,
+     "top_driver_cited_rate": 0.7198622273249139
+    },
+    "diagnosticity_native_vs_textbook": 0.7067620286085826,
+    "diagnosticity_native_vs_random": 0.7409713574097135,
+    "auroc_native_vs_random": 0.7528869912431556,
+    "auroc_native_vs_textbook": 0.715773759438143
+   }
+  },
+  "known_answer": {
+   "tool": "xgb_full",
+   "n_cases": 2000,
+   "masked": {
+    "0": {
+     "n_scored_claims": 3006,
+     "claim_faithful_rate": 0.9005322687957419,
+     "claim_no_effect_rate": 0.07285429141716566,
+     "claim_wrong_direction_rate": 0.02661343978709248,
+     "case_flag_rate": 0.16562322140011382,
+     "mean_effect_ratio": 1.0
+    },
+    "0.25": {
+     "n_scored_claims": 3006,
+     "claim_faithful_rate": 0.8912175648702595,
+     "claim_no_effect_rate": 0.08383233532934131,
+     "claim_wrong_direction_rate": 0.0249500998003992,
+     "case_flag_rate": 0.1798520204894707,
+     "mean_effect_ratio": 0.7499956817666337
+    },
+    "0.5": {
+     "n_scored_claims": 3006,
+     "claim_faithful_rate": 0.8725881570192947,
+     "claim_no_effect_rate": 0.1051230871590153,
+     "claim_wrong_direction_rate": 0.022288755821689953,
+     "case_flag_rate": 0.20774046670461013,
+     "mean_effect_ratio": 0.500001778619646
+    },
+    "0.75": {
+     "n_scored_claims": 3006,
+     "claim_faithful_rate": 0.7984031936127745,
+     "claim_no_effect_rate": 0.18928809048569528,
+     "claim_wrong_direction_rate": 0.012308715901530274,
+     "case_flag_rate": 0.31360273192942517,
+     "mean_effect_ratio": 0.25000086963902773
+    },
+    "0.9": {
+     "n_scored_claims": 3006,
+     "claim_faithful_rate": 0.4151696606786427,
+     "claim_no_effect_rate": 0.5801729873586161,
+     "claim_wrong_direction_rate": 0.004657351962741184,
+     "case_flag_rate": 0.7177006260671599,
+     "mean_effect_ratio": 0.10000069006190694
+    },
+    "0.95": {
+     "n_scored_claims": 3006,
+     "claim_faithful_rate": 0.12341982701264138,
+     "claim_no_effect_rate": 0.8755821689953427,
+     "claim_wrong_direction_rate": 0.000998003992015968,
+     "case_flag_rate": 0.9351166761525327,
+     "mean_effect_ratio": 0.04999948445036372
+    },
+    "1": {
+     "n_scored_claims": 3006,
+     "claim_faithful_rate": 0.0,
+     "claim_no_effect_rate": 1.0,
+     "claim_wrong_direction_rate": 0.0,
+     "case_flag_rate": 1.0,
+     "mean_effect_ratio": 0.0
+    }
+   },
+   "inverted": {
+    "n_scored_claims": 3006,
+    "claim_faithful_rate": 0.02262142381902861,
+    "claim_no_effect_rate": 0.07984031936127745,
+    "claim_wrong_direction_rate": 0.8975382568196939,
+    "case_flag_rate": 0.993739328400683
+   },
+   "unedited": {
+    "n_scored_claims": 3006,
+    "claim_faithful_rate": 0.9005322687957419,
+    "claim_no_effect_rate": 0.07285429141716566,
+    "claim_wrong_direction_rate": 0.02661343978709248,
+    "case_flag_rate": 0.16562322140011382
+   },
+   "dose_response_spearman": -1.0
+  },
+  "dose_response": {
+   "xgb_full": {
+    "doses": [
+     0.25,
+     0.5,
+     0.75,
+     1.0
+    ],
+    "n_faithful_claims": 2707,
+    "monotone_share_of_faithful": 0.8618396749168822,
+    "monotone_and_falls_at_first_dose_share": 0.6376062061322497
+   },
+   "xgb_nomeas": {
+    "doses": [
+     0.25,
+     0.5,
+     0.75,
+     1.0
+    ],
+    "n_faithful_claims": 2954,
+    "monotone_share_of_faithful": 0.8097494922139472,
+    "monotone_and_falls_at_first_dose_share": 0.5859851049424509
+   }
+  }
+ },
+ "threshold_curve": {
+  "xgb_full": {
+   "physionet_a_test": {
+    "0.0125": {
+     "lvf_rate": 0.6951871657754011,
+     "n_lab_citing": 374,
+     "top1_rate": 0.9368616527390901
+    },
+    "0.025": {
+     "lvf_rate": 0.6737967914438503,
+     "n_lab_citing": 374,
+     "top1_rate": 0.9331476323119777
+    },
+    "0.05": {
+     "lvf_rate": 0.6310160427807486,
+     "n_lab_citing": 374,
+     "top1_rate": 0.9220055710306406
+    },
+    "0.10": {
+     "lvf_rate": 0.56951871657754,
+     "n_lab_citing": 374,
+     "top1_rate": 0.8802228412256268
+    },
+    "0.20": {
+     "lvf_rate": 0.42245989304812837,
+     "n_lab_citing": 374,
+     "top1_rate": 0.7428040854224698
+    }
+   },
+   "physionet_b": {
+    "0.0125": {
+     "lvf_rate": 0.7323298429319371,
+     "n_lab_citing": 1528,
+     "top1_rate": 0.9308245711123408
+    },
+    "0.025": {
+     "lvf_rate": 0.6825916230366492,
+     "n_lab_citing": 1528,
+     "top1_rate": 0.9120088544548977
+    },
+    "0.05": {
+     "lvf_rate": 0.6256544502617801,
+     "n_lab_citing": 1528,
+     "top1_rate": 0.8893193137797454
+    },
+    "0.10": {
+     "lvf_rate": 0.5674083769633508,
+     "n_lab_citing": 1528,
+     "top1_rate": 0.8464305478693968
+    },
+    "0.20": {
+     "lvf_rate": 0.42081151832460734,
+     "n_lab_citing": 1528,
+     "top1_rate": 0.719977863862756
+    }
+   },
+   "mimic_iv": {
+    "0.0125": {
+     "lvf_rate": 0.7854260348207079,
+     "n_lab_citing": 8673,
+     "top1_rate": 0.9277648428405122
+    },
+    "0.025": {
+     "lvf_rate": 0.7655943733425573,
+     "n_lab_citing": 8673,
+     "top1_rate": 0.9165308498253784
+    },
+    "0.05": {
+     "lvf_rate": 0.7250086475268074,
+     "n_lab_citing": 8673,
+     "top1_rate": 0.8930733410942957
+    },
+    "0.10": {
+     "lvf_rate": 0.6532918252046581,
+     "n_lab_citing": 8673,
+     "top1_rate": 0.8351571594877765
+    },
+    "0.20": {
+     "lvf_rate": 0.45981782543525884,
+     "n_lab_citing": 8673,
+     "top1_rate": 0.6556461001164144
+    }
+   },
+   "eicu": {
+    "0.0125": {
+     "lvf_rate": 0.8751126561091799,
+     "n_lab_citing": 7767,
+     "top1_rate": 0.9498048304464504
+    },
+    "0.025": {
+     "lvf_rate": 0.8624951718810352,
+     "n_lab_citing": 7767,
+     "top1_rate": 0.9384606001463771
+    },
+    "0.05": {
+     "lvf_rate": 0.8310802111497361,
+     "n_lab_citing": 7767,
+     "top1_rate": 0.91418638692364
+    },
+    "0.10": {
+     "lvf_rate": 0.7592378009527488,
+     "n_lab_citing": 7767,
+     "top1_rate": 0.8463039765796536
+    },
+    "0.20": {
+     "lvf_rate": 0.5264580919273851,
+     "n_lab_citing": 7767,
+     "top1_rate": 0.6178946084410832
+    }
+   }
+  },
+  "xgb_nomeas": {
+   "physionet_a_test": {
+    "0.0125": {
+     "lvf_rate": 0.9792147806004619,
+     "n_lab_citing": 433,
+     "top1_rate": 0.9936479128856625
+    },
+    "0.025": {
+     "lvf_rate": 0.9676674364896074,
+     "n_lab_citing": 433,
+     "top1_rate": 0.9900181488203267
+    },
+    "0.05": {
+     "lvf_rate": 0.953810623556582,
+     "n_lab_citing": 433,
+     "top1_rate": 0.984573502722323
+    },
+    "0.10": {
+     "lvf_rate": 0.9076212471131639,
+     "n_lab_citing": 433,
+     "top1_rate": 0.9655172413793104
+    },
+    "0.20": {
+     "lvf_rate": 0.6697459584295612,
+     "n_lab_citing": 433,
+     "top1_rate": 0.9056261343012704
+    }
+   },
+   "physionet_b": {
+    "0.0125": {
+     "lvf_rate": 0.9699338544798557,
+     "n_lab_citing": 1663,
+     "top1_rate": 0.9844674556213018
+    },
+    "0.025": {
+     "lvf_rate": 0.9615153337342153,
+     "n_lab_citing": 1663,
+     "top1_rate": 0.981508875739645
+    },
+    "0.05": {
+     "lvf_rate": 0.94167167769092,
+     "n_lab_citing": 1663,
+     "top1_rate": 0.9748520710059172
+    },
+    "0.10": {
+     "lvf_rate": 0.8833433553818401,
+     "n_lab_citing": 1663,
+     "top1_rate": 0.9499506903353058
+    },
+    "0.20": {
+     "lvf_rate": 0.6891160553217077,
+     "n_lab_citing": 1663,
+     "top1_rate": 0.8705621301775148
+    }
+   },
+   "mimic_iv": {
+    "0.0125": {
+     "lvf_rate": 0.960284002662525,
+     "n_lab_citing": 9014,
+     "top1_rate": 0.9739485981308411
+    },
+    "0.025": {
+     "lvf_rate": 0.9438650987353007,
+     "n_lab_citing": 9014,
+     "top1_rate": 0.9672897196261683
+    },
+    "0.05": {
+     "lvf_rate": 0.9103616596405592,
+     "n_lab_citing": 9014,
+     "top1_rate": 0.946553738317757
+    },
+    "0.10": {
+     "lvf_rate": 0.8449079210117595,
+     "n_lab_citing": 9014,
+     "top1_rate": 0.913376168224299
+    },
+    "0.20": {
+     "lvf_rate": 0.635234080319503,
+     "n_lab_citing": 9014,
+     "top1_rate": 0.7977803738317757
+    }
+   },
+   "eicu": {
+    "0.0125": {
+     "lvf_rate": 0.9582156973461321,
+     "n_lab_citing": 8855,
+     "top1_rate": 0.9738668844426297
+    },
+    "0.025": {
+     "lvf_rate": 0.9394692264257481,
+     "n_lab_citing": 8855,
+     "top1_rate": 0.9657586186781777
+    },
+    "0.05": {
+     "lvf_rate": 0.9123658949745906,
+     "n_lab_citing": 8855,
+     "top1_rate": 0.9423088140932159
+    },
+    "0.10": {
+     "lvf_rate": 0.8531902879728966,
+     "n_lab_citing": 8855,
+     "top1_rate": 0.9049174590211748
+    },
+    "0.20": {
+     "lvf_rate": 0.6457368718238283,
+     "n_lab_citing": 8855,
+     "top1_rate": 0.7725018958175348
+    }
+   }
+  }
+ },
+ "train": {
+  "n_train_rows": 554389,
+  "n_train_positive": 12452,
+  "n_val_rows": 117213,
+  "xgb_full": {
+   "best_iteration": 94,
+   "fit_s": 5.3,
+   "threshold": 0.026597497006735013,
+   "val_norm_utility": 0.43383400433570757
+  },
+  "xgb_nomeas": {
+   "best_iteration": 94,
+   "fit_s": 4.3,
+   "threshold": 0.02422669678926468,
+   "val_norm_utility": 0.3899208874123708
+  },
+  "xgb_measonly": {
+   "best_iteration": 84,
+   "fit_s": 2.6,
+   "threshold": 0.028429237601275633,
+   "val_norm_utility": 0.3995875446943889
+  },
+  "lr_coef": {
+   "fit_s": 5.0,
+   "threshold": 0.026976323500275613,
+   "val_norm_utility": 0.365135561248909
+  },
+  "gru_ig": {
+   "best_epoch": 4,
+   "fit_s": 157.5,
+   "threshold": 0.02803438000008464,
+   "val_norm_utility": 0.33512063965764793
+  }
+ }
+}

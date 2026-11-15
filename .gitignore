@@ -26,3 +26,5 @@ __pycache__/
 *.pyc
 *.egg-info/
 .pytest_cache/
+# raw process stderr (library warnings; never committed)
+*_stderr.txt
