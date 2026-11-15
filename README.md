@@ -217,7 +217,7 @@ No model has been applied to full MIMIC-IV or eICU. These changes only make the 
 
 ## Confirmatory study results (prereg-v1, 2026-11-15)
 
-Full write-up: `paper_draft.md`; report section 8 in `outputs/compliance_report.html` / `.md`; numbers in `outputs/study/analysis.json`, tables in `outputs/study/tables/`, figures in `outputs/study/figures/`. LVF = share of lab-citing alerts whose cited labs are all true to their value (normalising them lowers the risk by >= 5% relative).
+Full write-up: `paper_draft.md` (PDF: `paper/paper.pdf`, rebuilt with `python scripts/build_paper_pdf.py`; Section 5 compares seven published sepsis XAI tools, notes in `research/lit_notes/E_deployed_sepsis_xai.md`); report section 8 in `outputs/compliance_report.html` / `.md`; numbers in `outputs/study/analysis.json`, tables in `outputs/study/tables/`, figures in `outputs/study/figures/`. LVF = share of lab-citing alerts whose cited labs are all true to their value (normalising them lowers the risk by >= 5% relative).
 
 **The primary hypothesis was not supported, contrary to the working thesis:** LVF did not fall at new hospitals while accuracy did.
 
