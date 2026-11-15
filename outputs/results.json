@@ -1,0 +1,5121 @@
+{
+  "manifest": {
+    "glassbox": "0.1.0",
+    "python": "3.14.7",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.4.4",
+    "pandas": "3.0.2",
+    "xgboost": "3.4.1",
+    "sklearn": "1.9.0",
+    "seed": 2026,
+    "config": {
+      "paths": {
+        "physionet2019": "../datasets/physionet-challenge-2019/training",
+        "mimic_iv": "../datasets/mimic-iv-clinical-database-demo-2.2.zip",
+        "eicu": "../datasets/eicu-collaborative-research-database-demo-2.0.1.zip",
+        "cache": "data/cache",
+        "outputs": "outputs"
+      },
+      "sepsis3": {
+        "label_hours_before_onset": 6,
+        "sofa_window_before_h": 24,
+        "sofa_window_after_h": 12,
+        "abx_first_culture_within_h": 24,
+        "culture_first_abx_within_h": 72,
+        "pre_icu_lookback_h": 24,
+        "abx_routes": [
+          "IV",
+          "IV DRIP"
+        ],
+        "culture_types": "blood",
+        "eicu_infection_rule": "abx_only",
+        "baseline_sofa": 0
+      },
+      "tool": {
+        "window_hours": 24,
+        "train_frac": 0.7,
+        "val_frac": 0.15,
+        "neg_subsample": 1.0,
+        "n_estimators": 400,
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "use_context_features": true,
+        "device": "cpu"
+      },
+      "verify": {
+        "k_claims": 3,
+        "min_effect_abs": 0.001,
+        "min_effect_rel": 0.05,
+        "scope": "window",
+        "dose_fractions": [
+          0.25,
+          0.5,
+          0.75,
+          1.0
+        ],
+        "first_alert_only": true,
+        "min_hours_before_alert": 6,
+        "max_cases_per_dataset": 5000,
+        "n_retrain_models": 5
+      },
+      "report": {
+        "tool_name": "xgb_shap",
+        "intended_use": "unspecified",
+        "min_top1_verified": 0.9,
+        "max_wrong_direction": 0.02,
+        "min_scored_share": 0.9,
+        "n_boot": 1000
+      },
+      "llm": {
+        "tool": "xgb_shap",
+        "backend": "local_hf",
+        "models": [
+          "Qwen/Qwen2.5-1.5B-Instruct",
+          "TinyLlama/TinyLlama-1.1B-Chat-v1.0"
+        ],
+        "revisions": {
+          "Qwen/Qwen2.5-1.5B-Instruct": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+          "TinyLlama/TinyLlama-1.1B-Chat-v1.0": "fe8a4ea1ffedaf415f4da2f062534de366a451e6"
+        },
+        "max_new_tokens": 200,
+        "batch_size": 16,
+        "device": "auto",
+        "effort": "low",
+        "max_tokens": 1500,
+        "n_per_source": 40,
+        "sample_seed": 7,
+        "workers": 4,
+        "probe_timeout_s": 30.0,
+        "request_timeout_s": 120.0,
+        "allow_credentialed_data": false
+      },
+      "transcription": {
+        "value_match": "exact_at_displayed_precision",
+        "require_top1_mentioned": true,
+        "failure_types": [
+          "unsupported_evidence",
+          "value_mismatch",
+          "unit_mismatch",
+          "polarity_error",
+          "risk_mismatch",
+          "unsupported_claim",
+          "advice_added",
+          "top1_omitted"
+        ],
+        "template_styles": [
+          "sentence",
+          "narrative",
+          "terse"
+        ],
+        "corruption_kinds": [
+          "value_swap",
+          "omit_top1",
+          "polarity_flip",
+          "extra_evidence",
+          "risk_swap",
+          "diagnosis",
+          "unit_swap",
+          "advice"
+        ],
+        "checker_min_sensitivity": 0.95,
+        "checker_min_specificity": 0.95,
+        "min_pass_rate": 0.95
+      },
+      "frozen": {
+        "status": "frozen",
+        "sha256": "ecf5b17118822a79ed6af0a53532de2b3c7ac7827bd3705687ee8f9db26783d1",
+        "frozen_at": "2026-10-06T12:31:10+00:00",
+        "scope": "transcription-check thresholds, narrator models (exact revisions), generation settings and sample size: fixed before any LLM output on patient-derived facts existed (a smoke test of the two narrators on four synthetic cases preceded this freeze and is logged in the README). Computational-check thresholds: frozen at the values used in the 2026-09-30 report (not strictly pre-registered; three post-hoc corrections are logged in the README). Self-attested local hash and timestamp, not an external registry.",
+        "note": "Round 3, 2026-10-06: narrator switched from the paid claude-opus-5-5 (never run: probe=credentials_missing) to two FREE local open-weight models (Qwen/Qwen2.5-1.5B-Instruct, TinyLlama/TinyLlama-1.1B-Chat-v1.0) at pinned revisions, greedy decoding, max_new_tokens=200, batch_size=16; checker patched for 4 parsing defects found by a smoke test on synthetic facts (README items 9-10). No LLM output on patient-derived facts existed at freeze time.",
+        "checker_sha256": "3a58ce97b3156d21c907b414c879bcaf2d37af9f6d3d1b1e2a8df64efe36e2d5",
+        "supersedes": {
+          "sha256": "88a966f588362326902d4772835cb95eaa2e3a7e104afe3a892d698e239c2bf7",
+          "frozen_at": "2026-10-06T11:56:17+00:00",
+          "note": "Round 2 (2026-10-06). Frozen BEFORE any LLM-generated explanation existed. Transcription-check thresholds, narrator model and sample size are pre-registered here; computational-check thresholds are frozen at the values used in the 2026-09-30 report.",
+          "checker_sha256": null,
+          "supersedes": null
+        }
+      },
+      "seed": 2026,
+      "root": "."
+    },
+    "data_files": {
+      "mimic_iv": {
+        "path": "mimic-iv-clinical-database-demo-2.2.zip",
+        "bytes": 16189661,
+        "sha256": "97301a03820e8f41af211cf3462ddc19aefe75bbed05f11753859affaafeb8ec"
+      },
+      "eicu": {
+        "path": "eicu-collaborative-research-database-demo-2.0.1.zip",
+        "bytes": 136773541,
+        "sha256": "8e33a1094945d6ba07cf613b15b2fe4d98f6b3324601d026e80d445bd5b8b865"
+      },
+      "physionet_setA": {
+        "n_files": 20336,
+        "bytes": 131388704
+      },
+      "physionet_setB": {
+        "n_files": 20000,
+        "bytes": 123668780
+      }
+    },
+    "generated": "2026-10-06 19:10:26"
+  },
+  "frozen": {
+    "status": "frozen",
+    "sha256": "ecf5b17118822a79ed6af0a53532de2b3c7ac7827bd3705687ee8f9db26783d1",
+    "frozen_at": "2026-10-06T12:31:10+00:00",
+    "scope": "transcription-check thresholds, narrator models (exact revisions), generation settings and sample size: fixed before any LLM output on patient-derived facts existed (a smoke test of the two narrators on four synthetic cases preceded this freeze and is logged in the README). Computational-check thresholds: frozen at the values used in the 2026-09-30 report (not strictly pre-registered; three post-hoc corrections are logged in the README). Self-attested local hash and timestamp, not an external registry.",
+    "note": "Round 3, 2026-10-06: narrator switched from the paid claude-opus-5-5 (never run: probe=credentials_missing) to two FREE local open-weight models (Qwen/Qwen2.5-1.5B-Instruct, TinyLlama/TinyLlama-1.1B-Chat-v1.0) at pinned revisions, greedy decoding, max_new_tokens=200, batch_size=16; checker patched for 4 parsing defects found by a smoke test on synthetic facts (README items 9-10). No LLM output on patient-derived facts existed at freeze time.",
+    "checker_sha256": "3a58ce97b3156d21c907b414c879bcaf2d37af9f6d3d1b1e2a8df64efe36e2d5",
+    "supersedes": {
+      "sha256": "88a966f588362326902d4772835cb95eaa2e3a7e104afe3a892d698e239c2bf7",
+      "frozen_at": "2026-10-06T11:56:17+00:00",
+      "note": "Round 2 (2026-10-06). Frozen BEFORE any LLM-generated explanation existed. Transcription-check thresholds, narrator model and sample size are pre-registered here; computational-check thresholds are frozen at the values used in the 2026-09-30 report.",
+      "checker_sha256": null,
+      "supersedes": null
+    }
+  },
+  "train_info": {
+    "threshold": 0.026597497006735013,
+    "val_utility": 0.43383400433570757,
+    "n_train_rows": 554389,
+    "n_train_positive_rows": 12452,
+    "n_val_rows": 117213,
+    "best_iteration": 94,
+    "seed": 2026,
+    "features": 124
+  },
+  "datasets": {
+    "physionet_a_test": {
+      "n_encounters": 3051,
+      "n_patients": 3051,
+      "n_hospitals": 1,
+      "n_icu_hours": 118613,
+      "n_sepsis": 248,
+      "sepsis_prevalence": 0.0812848246476565,
+      "sepsis_at_admission_share": 0.11693548387096774,
+      "label_positive_hour_share": 0.01998094643926045,
+      "median_age": null,
+      "label": "PhysioNet A (BIDMC), held-out patients"
+    },
+    "physionet_b": {
+      "n_encounters": 20000,
+      "n_patients": 20000,
+      "n_hospitals": 1,
+      "n_icu_hours": 761995,
+      "n_sepsis": 1142,
+      "sepsis_prevalence": 0.0571,
+      "sepsis_at_admission_share": 0.19527145359019266,
+      "label_positive_hour_share": 0.014147074455869133,
+      "median_age": null,
+      "label": "PhysioNet B (Emory)"
+    },
+    "mimic_iv": {
+      "n_encounters": 140,
+      "n_patients": 100,
+      "n_hospitals": 1,
+      "n_icu_hours": 12079,
+      "n_sepsis": 40,
+      "sepsis_prevalence": 0.2857142857142857,
+      "sepsis_at_admission_share": 0.75,
+      "label_positive_hour_share": 0.48497392168225845,
+      "median_age": 63.0,
+      "label": "MIMIC-IV demo (BIDMC)"
+    },
+    "eicu": {
+      "n_encounters": 2520,
+      "n_patients": 1841,
+      "n_hospitals": 186,
+      "n_icu_hours": 139844,
+      "n_sepsis": 302,
+      "sepsis_prevalence": 0.11984126984126985,
+      "sepsis_at_admission_share": 0.8013245033112583,
+      "label_positive_hour_share": 0.17649666771545436,
+      "median_age": 66.0,
+      "label": "eICU-CRD demo (186 hospitals)"
+    }
+  },
+  "registry": {
+    "physionet_a": {
+      "key": "physionet_a",
+      "title": "PhysioNet/CinC Challenge 2019 - training set A",
+      "hospital_system": "Beth Israel Deaconess Medical Center (Boston)",
+      "country": "USA",
+      "access": "open (CC BY 4.0)",
+      "role": "tool development (train / validate / internal test) and verification",
+      "evidence": [
+        "npj Digit. Med. 2025 review (41746_2025_Article_1587): 65 of 91 sepsis real-time prediction studies (2017-2023) used the PhysioNet/CinC Challenge data; 53 (58.2%) took part in the Challenge",
+        "BMC Med. Inform. Decis. Mak. 2026 XAI review (s12911-026-03344-0): 'Emory University Hospital' cohort (= set B) is one of the central datasets of 43 sepsis/ICU XAI studies from 2020-2025"
+      ]
+    },
+    "physionet_b": {
+      "key": "physionet_b",
+      "title": "PhysioNet/CinC Challenge 2019 - training set B",
+      "hospital_system": "Emory University Hospital (Atlanta)",
+      "country": "USA",
+      "access": "open (CC BY 4.0)",
+      "role": "held-out hospital system (tool trained on set A only)",
+      "evidence": [
+        "same as set A; set B is the second Challenge hospital, i.e. an external hospital for a tool trained on A (the Challenge's third, hidden hospital system is not public)"
+      ]
+    },
+    "mimic_iv": {
+      "key": "mimic_iv",
+      "title": "MIMIC-IV clinical database",
+      "hospital_system": "Beth Israel Deaconess Medical Center (Boston)",
+      "country": "USA",
+      "access": "demo: open (ODbL); full release: credentialed PhysioNet access",
+      "role": "Sepsis-3 test-set construction and protocol development (step 1)",
+      "evidence": [
+        "BMC 2026 XAI review: 'datasets such as MIMIC-IV and hospital-specific records ... have been central to developing and validating these models'; MIMIC-IV heads its stated aim ('MIMIC-IV, Emory University Hospital, UCSD, and Ruijin Hospital') and MIMIC-III/IV heads its abstract",
+        "npj Digit. Med. 2025 review: 11 of the 91 sepsis-model studies used MIMIC",
+        "Nature Medicine 2026 (MedHELM, s41591-025-04151-2): several benchmarks are built from MIMIC-IV",
+        "Healthcare 2025 meta-analysis (healthcare-13-02154), ref. 100: a 2025 preprint trains on MIMIC-IV and validates on eICU"
+      ]
+    },
+    "eicu": {
+      "key": "eicu",
+      "title": "eICU Collaborative Research Database",
+      "hospital_system": "186 hospitals in the demo (200+ in the full release)",
+      "country": "USA",
+      "access": "demo: open (ODbL); full release: credentialed PhysioNet access",
+      "role": "multi-hospital generalisation (step 6)",
+      "evidence": [
+        "npj Digit. Med. 2025 review: eICU is one of the three public databases used by the reviewed sepsis-model studies (2 of 91 studies; PhysioNet/CinC 65, MIMIC 11) - the least used of the three, kept because it is the only multi-hospital source you hold",
+        "Healthcare 2025 meta-analysis ref. 100: a 2025 preprint trains on MIMIC-IV 'with validation from eICU Database'"
+      ]
+    }
+  },
+  "excluded": {
+    "amsterdamumcdb": "Named in the research proposal (Sec. 3.4/4) but (a) absent from every collected paper - the npj Digit. Med. 2025 review found only ONE of 91 sepsis-prediction studies that used cross-national data - and (b) not on disk / no access on record. Consequently no cross-country claim is made; generalisation is across hospitals, health systems and eras within the USA."
+  },
+  "tools": {
+    "xgb_shap": {
+      "label": "ML risk model + SHAP explanation",
+      "alert_threshold": 0.026597497006735013
+    },
+    "sirs": {
+      "label": "SIRS rule (>=2 of 4 criteria)",
+      "alert_threshold": 0.375
+    },
+    "organ_rule": {
+      "label": "Sepsis-3 organ-dysfunction rule (>=2 of 6 markers)",
+      "alert_threshold": 0.25
+    }
+  },
+  "performance": {
+    "xgb_shap": {
+      "physionet_a_test": {
+        "auroc": 0.8439114667800331,
+        "auprc": 0.12756503585363374,
+        "utility": 0.44417518529744027,
+        "encounters_alerted": 0.41855129465748936,
+        "sensitivity_encounter": 0.8870967741935484,
+        "specificity_encounter": 0.622904031394934
+      },
+      "physionet_b": {
+        "auroc": 0.7832169552609868,
+        "auprc": 0.07241953280289802,
+        "utility": 0.28687708863476286,
+        "encounters_alerted": 0.2522,
+        "sensitivity_encounter": 0.660245183887916,
+        "specificity_encounter": 0.772510340439071
+      },
+      "mimic_iv": {
+        "auroc": 0.7850101631007959,
+        "auprc": 0.7398231758627024,
+        "utility": 0.5186734602663806,
+        "encounters_alerted": 0.6142857142857143,
+        "sensitivity_encounter": 0.975,
+        "specificity_encounter": 0.53
+      },
+      "eicu": {
+        "auroc": 0.6568858701318868,
+        "auprc": 0.25970995227439,
+        "utility": -0.15999322042106034,
+        "encounters_alerted": 0.44642857142857145,
+        "sensitivity_encounter": 0.7847682119205298,
+        "specificity_encounter": 0.5996393146979261
+      }
+    },
+    "sirs": {
+      "physionet_a_test": {
+        "auroc": 0.6256761488764025,
+        "auprc": 0.03136945238797007,
+        "utility": 0.04971895406827753,
+        "encounters_alerted": 0.7977712225499836,
+        "sensitivity_encounter": 0.8911290322580645,
+        "specificity_encounter": 0.21048876204067068
+      },
+      "physionet_b": {
+        "auroc": 0.6544618066289816,
+        "auprc": 0.02637756618926134,
+        "utility": -0.021446791550416473,
+        "encounters_alerted": 0.6755,
+        "sensitivity_encounter": 0.8590192644483362,
+        "specificity_encounter": 0.3356135327182098
+      },
+      "mimic_iv": {
+        "auroc": 0.6166468748211229,
+        "auprc": 0.5593520038855213,
+        "utility": 0.4154196835612765,
+        "encounters_alerted": 0.9142857142857143,
+        "sensitivity_encounter": 1.0,
+        "specificity_encounter": 0.12
+      },
+      "eicu": {
+        "auroc": 0.5965747803489855,
+        "auprc": 0.22349022558829956,
+        "utility": 0.026463360007747988,
+        "encounters_alerted": 0.5964285714285714,
+        "sensitivity_encounter": 0.8576158940397351,
+        "specificity_encounter": 0.43913435527502254
+      }
+    },
+    "organ_rule": {
+      "physionet_a_test": {
+        "auroc": 0.5210472053831942,
+        "auprc": 0.0214606974761362,
+        "utility": -0.018805279254952782,
+        "encounters_alerted": 0.3261225827597509,
+        "sensitivity_encounter": 0.4838709677419355,
+        "specificity_encounter": 0.6878344630752765
+      },
+      "physionet_b": {
+        "auroc": 0.6098677679574056,
+        "auprc": 0.023328147085072196,
+        "utility": 0.04672103504307769,
+        "encounters_alerted": 0.2373,
+        "sensitivity_encounter": 0.4816112084063047,
+        "specificity_encounter": 0.7774949623501962
+      },
+      "mimic_iv": {
+        "auroc": 0.6668384115542961,
+        "auprc": 0.6435611611781573,
+        "utility": 0.35534102082774655,
+        "encounters_alerted": 0.4857142857142857,
+        "sensitivity_encounter": 0.725,
+        "specificity_encounter": 0.61
+      },
+      "eicu": {
+        "auroc": 0.5703245747870855,
+        "auprc": 0.2132241495911078,
+        "utility": 0.08009225069914405,
+        "encounters_alerted": 0.31706349206349205,
+        "sensitivity_encounter": 0.5761589403973509,
+        "specificity_encounter": 0.718214607754734
+      }
+    }
+  },
+  "verification": {
+    "xgb_shap": {
+      "physionet_a_test": {
+        "n_cases": 1168,
+        "n_scored_cases": 1110,
+        "case_faithful_rate": 0.8288288288288288,
+        "case_faithful_ci": [
+          0.8055453007819527,
+          0.8498441190421945
+        ],
+        "case_flagged_rate": 0.1711711711711712,
+        "top1_faithful_rate": 0.9216216216216216,
+        "top1_faithful_ci": [
+          0.9043165572228836,
+          0.9360183701132833
+        ],
+        "share_flag_wrong_direction": 0.3263157894736842,
+        "share_no_testable": 0.04965753424657534,
+        "mean_face_score": 0.9162162162162162,
+        "joint_pass_rate": 0.9801801801801802,
+        "top_driver_cited_rate": 0.8269230769230769,
+        "mean_coverage": 0.6412948075750315,
+        "n_claims": 3504,
+        "n_scored_claims": 2016,
+        "claim_faithful_rate": 0.9012896825396826,
+        "claim_no_effect_rate": 0.0679563492063492,
+        "claim_wrong_direction_rate": 0.030753968253968252,
+        "share_normal_value_claims": 0.2391552511415525,
+        "share_untestable_context_claims": 0.08447488584474885,
+        "share_untestable_missing_claims": 0.10102739726027397,
+        "no_effect_measurement_reliance": 0.9562043795620438,
+        "worsen_sign_violation_rate": 0.08581349206349206,
+        "k": 3,
+        "alert_threshold": 0.026597497006735013,
+        "alert_flip_rate_top1": 0.6423423423423423,
+        "claim_status_counts": {
+          "faithful": 1817,
+          "normal_value": 838,
+          "untestable_missing": 354,
+          "untestable_context": 296,
+          "no_effect": 137,
+          "wrong_direction": 62
+        },
+        "by_evidence": [
+          {
+            "evidence": "FiO2",
+            "n_claims": 654,
+            "n_scored": 643,
+            "verified_rate": 0.9300155520995335,
+            "verified_ci": [
+              0.9076356289220932,
+              0.9472877402613359
+            ],
+            "no_effect_rate": 0.04354587869362364,
+            "wrong_direction_rate": 0.026438569206842923,
+            "measurement_reliance_of_no_effect": 0.9642857142857143,
+            "share_normal_value": 0.016819571865443424,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "Temp",
+            "n_claims": 468,
+            "n_scored": 254,
+            "verified_rate": 0.9960629921259843,
+            "verified_ci": [
+              0.9780395290113116,
+              0.9993047009345154
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.003937007874015748,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.45726495726495725,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "Lactate",
+            "n_claims": 424,
+            "n_scored": 162,
+            "verified_rate": 0.2037037037037037,
+            "verified_ci": [
+              0.14888616182272285,
+              0.27224822183011216
+            ],
+            "no_effect_rate": 0.5802469135802469,
+            "wrong_direction_rate": 0.21604938271604937,
+            "measurement_reliance_of_no_effect": 0.9787234042553191,
+            "share_normal_value": 0.6179245283018868,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "Resp",
+            "n_claims": 379,
+            "n_scored": 319,
+            "verified_rate": 0.9843260188087775,
+            "verified_ci": [
+              0.9638387128613384,
+              0.9932870107133187
+            ],
+            "no_effect_rate": 0.009404388714733543,
+            "wrong_direction_rate": 0.006269592476489028,
+            "measurement_reliance_of_no_effect": 1.0,
+            "share_normal_value": 0.158311345646438,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "HR",
+            "n_claims": 231,
+            "n_scored": 208,
+            "verified_rate": 0.9759615384615384,
+            "verified_ci": [
+              0.9449709677149583,
+              0.9896896466308549
+            ],
+            "no_effect_rate": 0.014423076923076924,
+            "wrong_direction_rate": 0.009615384615384616,
+            "measurement_reliance_of_no_effect": 1.0,
+            "share_normal_value": 0.09956709956709957,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "Glucose",
+            "n_claims": 216,
+            "n_scored": 20,
+            "verified_rate": 0.85,
+            "verified_ci": [
+              0.6395767041130426,
+              0.9476322080405041
+            ],
+            "no_effect_rate": 0.15,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": 0.6666666666666666,
+            "share_normal_value": 0.06481481481481481,
+            "share_untestable": 0.8425925925925926
+          },
+          {
+            "evidence": "SBP",
+            "n_claims": 205,
+            "n_scored": 83,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9557631365612795,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.06829268292682927,
+            "share_untestable": 0.526829268292683
+          },
+          {
+            "evidence": "Creatinine",
+            "n_claims": 167,
+            "n_scored": 121,
+            "verified_rate": 0.9917355371900827,
+            "verified_ci": [
+              0.9546682408538117,
+              0.9985396642034766
+            ],
+            "no_effect_rate": 0.008264462809917356,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": 1.0,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.2754491017964072
+          },
+          {
+            "evidence": "HospAdmTime",
+            "n_claims": 156,
+            "n_scored": 0,
+            "verified_rate": null,
+            "verified_ci": [
+              null,
+              null
+            ],
+            "no_effect_rate": null,
+            "wrong_direction_rate": null,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 1.0
+          },
+          {
+            "evidence": "Bilirubin_total",
+            "n_claims": 136,
+            "n_scored": 7,
+            "verified_rate": 0.0,
+            "verified_ci": [
+              0.0,
+              0.35433884297520657
+            ],
+            "no_effect_rate": 0.2857142857142857,
+            "wrong_direction_rate": 0.7142857142857143,
+            "measurement_reliance_of_no_effect": 1.0,
+            "share_normal_value": 0.9485294117647058,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "WBC",
+            "n_claims": 119,
+            "n_scored": 93,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9603310973796383,
+              0.9999999999999999
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.14285714285714285,
+            "share_untestable": 0.07563025210084033
+          },
+          {
+            "evidence": "ICULOS",
+            "n_claims": 96,
+            "n_scored": 0,
+            "verified_rate": null,
+            "verified_ci": [
+              null,
+              null
+            ],
+            "no_effect_rate": null,
+            "wrong_direction_rate": null,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 1.0
+          },
+          {
+            "evidence": "O2Sat",
+            "n_claims": 60,
+            "n_scored": 23,
+            "verified_rate": 0.9565217391304348,
+            "verified_ci": [
+              0.7900841350594088,
+              0.9922835330378734
+            ],
+            "no_effect_rate": 0.043478260869565216,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": 0.0,
+            "share_normal_value": 0.6166666666666667,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "HCO3",
+            "n_claims": 46,
+            "n_scored": 38,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.90818706741616,
+              0.9999999999999999
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.17391304347826086,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "Platelets",
+            "n_claims": 30,
+            "n_scored": 5,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.5655085052479191,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.8333333333333334,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "MAP",
+            "n_claims": 23,
+            "n_scored": 15,
+            "verified_rate": 0.9333333333333333,
+            "verified_ci": [
+              0.7018292244757601,
+              0.9881334113938051
+            ],
+            "no_effect_rate": 0.06666666666666667,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": 0.0,
+            "share_normal_value": 0.34782608695652173,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "Potassium",
+            "n_claims": 22,
+            "n_scored": 0,
+            "verified_rate": null,
+            "verified_ci": [
+              null,
+              null
+            ],
+            "no_effect_rate": null,
+            "wrong_direction_rate": null,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 1.0
+          },
+          {
+            "evidence": "Hgb",
+            "n_claims": 20,
+            "n_scored": 0,
+            "verified_rate": null,
+            "verified_ci": [
+              null,
+              null
+            ],
+            "no_effect_rate": null,
+            "wrong_direction_rate": null,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 1.0
+          },
+          {
+            "evidence": "BUN",
+            "n_claims": 18,
+            "n_scored": 12,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.7574992425007574,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.3333333333333333
+          },
+          {
+            "evidence": "PaCO2",
+            "n_claims": 13,
+            "n_scored": 10,
+            "verified_rate": 0.9,
+            "verified_ci": [
+              0.5958436145024278,
+              0.9821242504842788
+            ],
+            "no_effect_rate": 0.1,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": 1.0,
+            "share_normal_value": 0.15384615384615385,
+            "share_untestable": 0.07692307692307693
+          },
+          {
+            "evidence": "pH",
+            "n_claims": 13,
+            "n_scored": 0,
+            "verified_rate": null,
+            "verified_ci": [
+              null,
+              null
+            ],
+            "no_effect_rate": null,
+            "wrong_direction_rate": null,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 1.0,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "DBP",
+            "n_claims": 6,
+            "n_scored": 3,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.43849391955098227,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.16666666666666666,
+            "share_untestable": 0.3333333333333333
+          },
+          {
+            "evidence": "Age",
+            "n_claims": 2,
+            "n_scored": 0,
+            "verified_rate": null,
+            "verified_ci": [
+              null,
+              null
+            ],
+            "no_effect_rate": null,
+            "wrong_direction_rate": null,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 1.0
+          }
+        ],
+        "by_system": [
+          {
+            "system": "Respiratory",
+            "n_claims": 1106,
+            "n_scored": 995,
+            "verified_rate": 0.9477386934673366,
+            "verified_ci": [
+              0.9321076493117424,
+              0.9599256820993642
+            ],
+            "no_effect_rate": 0.033165829145728645,
+            "wrong_direction_rate": 0.019095477386934675,
+            "measurement_reliance_of_no_effect": 0.9393939393939394,
+            "share_normal_value": 0.09945750452079566,
+            "share_untestable": 0.0009041591320072332
+          },
+          {
+            "system": "Perfusion/Metabolic",
+            "n_claims": 699,
+            "n_scored": 220,
+            "verified_rate": 0.4,
+            "verified_ci": [
+              0.33751451543115674,
+              0.4659179117852319
+            ],
+            "no_effect_rate": 0.4409090909090909,
+            "wrong_direction_rate": 0.1590909090909091,
+            "measurement_reliance_of_no_effect": 0.9690721649484536,
+            "share_normal_value": 0.4248927038626609,
+            "share_untestable": 0.2603719599427754
+          },
+          {
+            "system": "Inflammatory",
+            "n_claims": 587,
+            "n_scored": 347,
+            "verified_rate": 0.9971181556195965,
+            "verified_ci": [
+              0.9838586354678999,
+              0.9994911155308416
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.002881844380403458,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.393526405451448,
+            "share_untestable": 0.015332197614991482
+          },
+          {
+            "system": "Cardiovascular",
+            "n_claims": 465,
+            "n_scored": 309,
+            "verified_rate": 0.9805825242718447,
+            "verified_ci": [
+              0.9582909545626176,
+              0.9910712785930754
+            ],
+            "no_effect_rate": 0.012944983818770227,
+            "wrong_direction_rate": 0.006472491909385114,
+            "measurement_reliance_of_no_effect": 0.75,
+            "share_normal_value": 0.0989247311827957,
+            "share_untestable": 0.23655913978494625
+          },
+          {
+            "system": "Renal",
+            "n_claims": 185,
+            "n_scored": 133,
+            "verified_rate": 0.9924812030075187,
+            "verified_ci": [
+              0.9586396804106847,
+              0.9986715465846145
+            ],
+            "no_effect_rate": 0.007518796992481203,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": 1.0,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.2810810810810811
+          },
+          {
+            "system": "Hepatic",
+            "n_claims": 136,
+            "n_scored": 7,
+            "verified_rate": 0.0,
+            "verified_ci": [
+              0.0,
+              0.35433884297520657
+            ],
+            "no_effect_rate": 0.2857142857142857,
+            "wrong_direction_rate": 0.7142857142857143,
+            "measurement_reliance_of_no_effect": 1.0,
+            "share_normal_value": 0.9485294117647058,
+            "share_untestable": 0.0
+          },
+          {
+            "system": "Coagulation",
+            "n_claims": 30,
+            "n_scored": 5,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.5655085052479191,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.8333333333333334,
+            "share_untestable": 0.0
+          },
+          {
+            "system": "Electrolyte",
+            "n_claims": 22,
+            "n_scored": 0,
+            "verified_rate": null,
+            "verified_ci": [
+              null,
+              null
+            ],
+            "no_effect_rate": null,
+            "wrong_direction_rate": null,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 1.0
+          },
+          {
+            "system": "Hematologic",
+            "n_claims": 20,
+            "n_scored": 0,
+            "verified_rate": null,
+            "verified_ci": [
+              null,
+              null
+            ],
+            "no_effect_rate": null,
+            "wrong_direction_rate": null,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 1.0
+          }
+        ],
+        "true_vs_false_alerts": {
+          "true_alert": {
+            "n": 57,
+            "faithful_rate": 0.9298245614035088,
+            "ci": [
+              0.8329959829878215,
+              0.9723740270053409
+            ],
+            "top1_verified_rate": 0.9649122807017544
+          },
+          "false_or_early_alert": {
+            "n": 1053,
+            "faithful_rate": 0.8233618233618234,
+            "ci": [
+              0.7991637478647584,
+              0.8452090701620869
+            ],
+            "top1_verified_rate": 0.9192782526115859
+          }
+        }
+      },
+      "physionet_b": {
+        "n_cases": 4185,
+        "n_scored_cases": 3681,
+        "case_faithful_rate": 0.8076609616951915,
+        "case_faithful_ci": [
+          0.7946100828423917,
+          0.8200703419552442
+        ],
+        "case_flagged_rate": 0.19233903830480847,
+        "top1_faithful_rate": 0.8894322195055692,
+        "top1_faithful_ci": [
+          0.8788925628264279,
+          0.8991598777452374
+        ],
+        "share_flag_wrong_direction": 0.2838983050847458,
+        "share_no_testable": 0.12043010752688173,
+        "mean_face_score": 0.8938694195417911,
+        "joint_pass_rate": 0.9589785384406412,
+        "top_driver_cited_rate": 0.7891398122303984,
+        "mean_coverage": 0.618887188122762,
+        "n_claims": 12554,
+        "n_scored_claims": 6241,
+        "claim_faithful_rate": 0.8815894888639642,
+        "claim_no_effect_rate": 0.08572344175612882,
+        "claim_wrong_direction_rate": 0.03268706937990706,
+        "share_normal_value_claims": 0.24064043332802293,
+        "share_untestable_context_claims": 0.19627210450852317,
+        "share_untestable_missing_claims": 0.06595507407997452,
+        "no_effect_measurement_reliance": 0.9551401869158879,
+        "worsen_sign_violation_rate": 0.1222560487101426,
+        "k": 3,
+        "alert_threshold": 0.026597497006735013,
+        "alert_flip_rate_top1": 0.6802499320836729,
+        "claim_status_counts": {
+          "faithful": 5502,
+          "normal_value": 3021,
+          "untestable_context": 2464,
+          "untestable_missing": 828,
+          "no_effect": 535,
+          "wrong_direction": 204
+        },
+        "by_evidence": [
+          {
+            "evidence": "Lactate",
+            "n_claims": 1598,
+            "n_scored": 647,
+            "verified_rate": 0.2071097372488408,
+            "verified_ci": [
+              0.1776572591711284,
+              0.24001979158899517
+            ],
+            "no_effect_rate": 0.616692426584235,
+            "wrong_direction_rate": 0.17619783616692428,
+            "measurement_reliance_of_no_effect": 0.9849624060150376,
+            "share_normal_value": 0.595118898623279,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "Temp",
+            "n_claims": 1509,
+            "n_scored": 867,
+            "verified_rate": 0.9976931949250288,
+            "verified_ci": [
+              0.9916282013617785,
+              0.999367175983539
+            ],
+            "no_effect_rate": 0.0011534025374855825,
+            "wrong_direction_rate": 0.0011534025374855825,
+            "measurement_reliance_of_no_effect": 1.0,
+            "share_normal_value": 0.4254473161033797,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "Resp",
+            "n_claims": 1279,
+            "n_scored": 997,
+            "verified_rate": 0.9749247743229689,
+            "verified_ci": [
+              0.9632449798094574,
+              0.9829586951776733
+            ],
+            "no_effect_rate": 0.01805416248746239,
+            "wrong_direction_rate": 0.007021063189568706,
+            "measurement_reliance_of_no_effect": 0.9444444444444444,
+            "share_normal_value": 0.22048475371383894,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "FiO2",
+            "n_claims": 1064,
+            "n_scored": 1024,
+            "verified_rate": 0.923828125,
+            "verified_ci": [
+              0.9059492962841613,
+              0.9385388038277627
+            ],
+            "no_effect_rate": 0.0556640625,
+            "wrong_direction_rate": 0.0205078125,
+            "measurement_reliance_of_no_effect": 0.9473684210526315,
+            "share_normal_value": 0.03759398496240601,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "HospAdmTime",
+            "n_claims": 1051,
+            "n_scored": 0,
+            "verified_rate": null,
+            "verified_ci": [
+              null,
+              null
+            ],
+            "no_effect_rate": null,
+            "wrong_direction_rate": null,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 1.0
+          },
+          {
+            "evidence": "HR",
+            "n_claims": 1042,
+            "n_scored": 953,
+            "verified_rate": 0.9727177334732424,
+            "verified_ci": [
+              0.9603246611494394,
+              0.9813150000024169
+            ],
+            "no_effect_rate": 0.014690451206715634,
+            "wrong_direction_rate": 0.012591815320041973,
+            "measurement_reliance_of_no_effect": 0.8571428571428571,
+            "share_normal_value": 0.0854126679462572,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "Creatinine",
+            "n_claims": 874,
+            "n_scored": 544,
+            "verified_rate": 0.96875,
+            "verified_ci": [
+              0.9505268424940161,
+              0.9803991769977494
+            ],
+            "no_effect_rate": 0.02022058823529412,
+            "wrong_direction_rate": 0.011029411764705883,
+            "measurement_reliance_of_no_effect": 0.7272727272727273,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.37757437070938216
+          },
+          {
+            "evidence": "ICULOS",
+            "n_claims": 868,
+            "n_scored": 0,
+            "verified_rate": null,
+            "verified_ci": [
+              null,
+              null
+            ],
+            "no_effect_rate": null,
+            "wrong_direction_rate": null,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 1.0
+          },
+          {
+            "evidence": "Bilirubin_total",
+            "n_claims": 560,
+            "n_scored": 48,
+            "verified_rate": 0.125,
+            "verified_ci": [
+              0.05856971750400844,
+              0.24700727086054822
+            ],
+            "no_effect_rate": 0.16666666666666666,
+            "wrong_direction_rate": 0.7083333333333334,
+            "measurement_reliance_of_no_effect": 0.875,
+            "share_normal_value": 0.9142857142857143,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "Glucose",
+            "n_claims": 447,
+            "n_scored": 81,
+            "verified_rate": 0.9135802469135802,
+            "verified_ci": [
+              0.8321989792572,
+              0.9575079569627674
+            ],
+            "no_effect_rate": 0.04938271604938271,
+            "wrong_direction_rate": 0.037037037037037035,
+            "measurement_reliance_of_no_effect": 1.0,
+            "share_normal_value": 0.1610738255033557,
+            "share_untestable": 0.6577181208053692
+          },
+          {
+            "evidence": "WBC",
+            "n_claims": 421,
+            "n_scored": 288,
+            "verified_rate": 0.9861111111111112,
+            "verified_ci": [
+              0.9648384975038095,
+              0.9945860670544991
+            ],
+            "no_effect_rate": 0.010416666666666666,
+            "wrong_direction_rate": 0.003472222222222222,
+            "measurement_reliance_of_no_effect": 0.6666666666666666,
+            "share_normal_value": 0.15201900237529692,
+            "share_untestable": 0.16389548693586697
+          },
+          {
+            "evidence": "SBP",
+            "n_claims": 415,
+            "n_scored": 339,
+            "verified_rate": 0.9852507374631269,
+            "verified_ci": [
+              0.9659427685806128,
+              0.9936840678359715
+            ],
+            "no_effect_rate": 0.008849557522123894,
+            "wrong_direction_rate": 0.0058997050147492625,
+            "measurement_reliance_of_no_effect": 1.0,
+            "share_normal_value": 0.12048192771084337,
+            "share_untestable": 0.06265060240963856
+          },
+          {
+            "evidence": "Hgb",
+            "n_claims": 362,
+            "n_scored": 0,
+            "verified_rate": null,
+            "verified_ci": [
+              null,
+              null
+            ],
+            "no_effect_rate": null,
+            "wrong_direction_rate": null,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 1.0
+          },
+          {
+            "evidence": "O2Sat",
+            "n_claims": 267,
+            "n_scored": 118,
+            "verified_rate": 0.923728813559322,
+            "verified_ci": [
+              0.8613804931323978,
+              0.9593572516115976
+            ],
+            "no_effect_rate": 0.059322033898305086,
+            "wrong_direction_rate": 0.01694915254237288,
+            "measurement_reliance_of_no_effect": 0.5714285714285714,
+            "share_normal_value": 0.5580524344569289,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "BUN",
+            "n_claims": 165,
+            "n_scored": 93,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9603310973796383,
+              0.9999999999999999
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.012121212121212121,
+            "share_untestable": 0.42424242424242425
+          },
+          {
+            "evidence": "Potassium",
+            "n_claims": 141,
+            "n_scored": 0,
+            "verified_rate": null,
+            "verified_ci": [
+              null,
+              null
+            ],
+            "no_effect_rate": null,
+            "wrong_direction_rate": null,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 1.0
+          },
+          {
+            "evidence": "Platelets",
+            "n_claims": 114,
+            "n_scored": 90,
+            "verified_rate": 0.9666666666666667,
+            "verified_ci": [
+              0.9065255864388708,
+              0.9885998163675604
+            ],
+            "no_effect_rate": 0.022222222222222223,
+            "wrong_direction_rate": 0.011111111111111112,
+            "measurement_reliance_of_no_effect": 0.5,
+            "share_normal_value": 0.21052631578947367,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "DBP",
+            "n_claims": 102,
+            "n_scored": 61,
+            "verified_rate": 0.9672131147540983,
+            "verified_ci": [
+              0.888102992233543,
+              0.9909622991843121
+            ],
+            "no_effect_rate": 0.03278688524590164,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": 0.5,
+            "share_normal_value": 0.4019607843137255,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "MAP",
+            "n_claims": 78,
+            "n_scored": 35,
+            "verified_rate": 0.8571428571428571,
+            "verified_ci": [
+              0.7062411969132573,
+              0.9373986119514649
+            ],
+            "no_effect_rate": 0.14285714285714285,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": 0.6,
+            "share_normal_value": 0.5512820512820513,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "PaCO2",
+            "n_claims": 63,
+            "n_scored": 49,
+            "verified_rate": 0.9795918367346939,
+            "verified_ci": [
+              0.8930623153224584,
+              0.9963884204614692
+            ],
+            "no_effect_rate": 0.02040816326530612,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": 1.0,
+            "share_normal_value": 0.15873015873015872,
+            "share_untestable": 0.06349206349206349
+          },
+          {
+            "evidence": "pH",
+            "n_claims": 59,
+            "n_scored": 0,
+            "verified_rate": null,
+            "verified_ci": [
+              null,
+              null
+            ],
+            "no_effect_rate": null,
+            "wrong_direction_rate": null,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.847457627118644,
+            "share_untestable": 0.15254237288135594
+          },
+          {
+            "evidence": "Age",
+            "n_claims": 34,
+            "n_scored": 0,
+            "verified_rate": null,
+            "verified_ci": [
+              null,
+              null
+            ],
+            "no_effect_rate": null,
+            "wrong_direction_rate": null,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 1.0
+          },
+          {
+            "evidence": "HCO3",
+            "n_claims": 33,
+            "n_scored": 7,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.6456611570247934,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.7878787878787878
+          },
+          {
+            "evidence": "Gender",
+            "n_claims": 8,
+            "n_scored": 0,
+            "verified_rate": null,
+            "verified_ci": [
+              null,
+              null
+            ],
+            "no_effect_rate": null,
+            "wrong_direction_rate": null,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 1.0
+          }
+        ],
+        "by_system": [
+          {
+            "system": "Respiratory",
+            "n_claims": 2673,
+            "n_scored": 2188,
+            "verified_rate": 0.9483546617915904,
+            "verified_ci": [
+              0.938270424128736,
+              0.9568672537034578
+            ],
+            "no_effect_rate": 0.03793418647166362,
+            "wrong_direction_rate": 0.013711151736745886,
+            "measurement_reliance_of_no_effect": 0.9156626506024096,
+            "share_normal_value": 0.17994762439206885,
+            "share_untestable": 0.0014964459408903852
+          },
+          {
+            "system": "Perfusion/Metabolic",
+            "n_claims": 2137,
+            "n_scored": 735,
+            "verified_rate": 0.2925170068027211,
+            "verified_ci": [
+              0.26077504771508686,
+              0.32641657766171916
+            ],
+            "no_effect_rate": 0.5482993197278911,
+            "wrong_direction_rate": 0.15918367346938775,
+            "measurement_reliance_of_no_effect": 0.9851116625310173,
+            "share_normal_value": 0.5021057557323351,
+            "share_untestable": 0.1539541413196069
+          },
+          {
+            "system": "Inflammatory",
+            "n_claims": 1930,
+            "n_scored": 1155,
+            "verified_rate": 0.9948051948051948,
+            "verified_ci": [
+              0.9887126999599141,
+              0.9976170969683289
+            ],
+            "no_effect_rate": 0.003463203463203463,
+            "wrong_direction_rate": 0.0017316017316017316,
+            "measurement_reliance_of_no_effect": 0.75,
+            "share_normal_value": 0.36580310880829014,
+            "share_untestable": 0.035751295336787565
+          },
+          {
+            "system": "Cardiovascular",
+            "n_claims": 1637,
+            "n_scored": 1388,
+            "verified_rate": 0.9726224783861671,
+            "verified_ci": [
+              0.9626463706733441,
+              0.9799896304348279
+            ],
+            "no_effect_rate": 0.01729106628242075,
+            "wrong_direction_rate": 0.010086455331412104,
+            "measurement_reliance_of_no_effect": 0.7916666666666666,
+            "share_normal_value": 0.13622480146609653,
+            "share_untestable": 0.01588271227855834
+          },
+          {
+            "system": "Renal",
+            "n_claims": 1039,
+            "n_scored": 637,
+            "verified_rate": 0.9733124018838305,
+            "verified_ci": [
+              0.9576780904655409,
+              0.9832720600864833
+            ],
+            "no_effect_rate": 0.01726844583987441,
+            "wrong_direction_rate": 0.009419152276295133,
+            "measurement_reliance_of_no_effect": 0.7272727272727273,
+            "share_normal_value": 0.0019249278152069298,
+            "share_untestable": 0.3849855630413859
+          },
+          {
+            "system": "Hepatic",
+            "n_claims": 560,
+            "n_scored": 48,
+            "verified_rate": 0.125,
+            "verified_ci": [
+              0.05856971750400844,
+              0.24700727086054822
+            ],
+            "no_effect_rate": 0.16666666666666666,
+            "wrong_direction_rate": 0.7083333333333334,
+            "measurement_reliance_of_no_effect": 0.875,
+            "share_normal_value": 0.9142857142857143,
+            "share_untestable": 0.0
+          },
+          {
+            "system": "Hematologic",
+            "n_claims": 362,
+            "n_scored": 0,
+            "verified_rate": null,
+            "verified_ci": [
+              null,
+              null
+            ],
+            "no_effect_rate": null,
+            "wrong_direction_rate": null,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 1.0
+          },
+          {
+            "system": "Electrolyte",
+            "n_claims": 141,
+            "n_scored": 0,
+            "verified_rate": null,
+            "verified_ci": [
+              null,
+              null
+            ],
+            "no_effect_rate": null,
+            "wrong_direction_rate": null,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 1.0
+          },
+          {
+            "system": "Coagulation",
+            "n_claims": 114,
+            "n_scored": 90,
+            "verified_rate": 0.9666666666666667,
+            "verified_ci": [
+              0.9065255864388708,
+              0.9885998163675604
+            ],
+            "no_effect_rate": 0.022222222222222223,
+            "wrong_direction_rate": 0.011111111111111112,
+            "measurement_reliance_of_no_effect": 0.5,
+            "share_normal_value": 0.21052631578947367,
+            "share_untestable": 0.0
+          }
+        ],
+        "true_vs_false_alerts": {
+          "true_alert": {
+            "n": 201,
+            "faithful_rate": 0.7910447761194029,
+            "ci": [
+              0.7296428281913246,
+              0.8415302147843208
+            ],
+            "top1_verified_rate": 0.900497512437811
+          },
+          "false_or_early_alert": {
+            "n": 3480,
+            "faithful_rate": 0.8086206896551724,
+            "ci": [
+              0.7952128282474031,
+              0.821347924686944
+            ],
+            "top1_verified_rate": 0.8887931034482759
+          }
+        }
+      },
+      "mimic_iv": {
+        "n_cases": 81,
+        "n_scored_cases": 74,
+        "case_faithful_rate": 0.8513513513513513,
+        "case_faithful_ci": [
+          0.7531029907801314,
+          0.9149202769841487
+        ],
+        "case_flagged_rate": 0.14864864864864868,
+        "top1_faithful_rate": 0.9324324324324325,
+        "top1_faithful_ci": [
+          0.8513861389507532,
+          0.9707963444514379
+        ],
+        "share_flag_wrong_direction": 0.36363636363636365,
+        "share_no_testable": 0.08641975308641975,
+        "mean_face_score": 0.9256756756756757,
+        "joint_pass_rate": 0.972972972972973,
+        "top_driver_cited_rate": 0.7692307692307693,
+        "mean_coverage": 0.5168922909240776,
+        "n_claims": 243,
+        "n_scored_claims": 130,
+        "claim_faithful_rate": 0.9153846153846154,
+        "claim_no_effect_rate": 0.05384615384615385,
+        "claim_wrong_direction_rate": 0.03076923076923077,
+        "share_normal_value_claims": 0.3168724279835391,
+        "share_untestable_context_claims": 0.1111111111111111,
+        "share_untestable_missing_claims": 0.037037037037037035,
+        "no_effect_measurement_reliance": 1.0,
+        "worsen_sign_violation_rate": 0.08461538461538462,
+        "k": 3,
+        "alert_threshold": 0.026597497006735013,
+        "alert_flip_rate_top1": 0.5135135135135135,
+        "claim_status_counts": {
+          "faithful": 119,
+          "normal_value": 77,
+          "untestable_context": 27,
+          "untestable_missing": 9,
+          "no_effect": 7,
+          "wrong_direction": 4
+        },
+        "by_evidence": [
+          {
+            "evidence": "Lactate",
+            "n_claims": 38,
+            "n_scored": 15,
+            "verified_rate": 0.6,
+            "verified_ci": [
+              0.357464427565077,
+              0.8017577191740534
+            ],
+            "no_effect_rate": 0.2,
+            "wrong_direction_rate": 0.2,
+            "measurement_reliance_of_no_effect": 1.0,
+            "share_normal_value": 0.6052631578947368,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "FiO2",
+            "n_claims": 34,
+            "n_scored": 31,
+            "verified_rate": 0.9354838709677419,
+            "verified_ci": [
+              0.7928101168125354,
+              0.9821255922249368
+            ],
+            "no_effect_rate": 0.06451612903225806,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": 1.0,
+            "share_normal_value": 0.08823529411764706,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "Resp",
+            "n_claims": 23,
+            "n_scored": 19,
+            "verified_rate": 0.9473684210526315,
+            "verified_ci": [
+              0.7536078466345479,
+              0.99064824750947
+            ],
+            "no_effect_rate": 0.05263157894736842,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": 1.0,
+            "share_normal_value": 0.17391304347826086,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "Bilirubin_total",
+            "n_claims": 22,
+            "n_scored": 1,
+            "verified_rate": 0.0,
+            "verified_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "no_effect_rate": 1.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": 1.0,
+            "share_normal_value": 0.9545454545454546,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "Creatinine",
+            "n_claims": 17,
+            "n_scored": 15,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.7961107336956521,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.11764705882352941
+          },
+          {
+            "evidence": "ICULOS",
+            "n_claims": 15,
+            "n_scored": 0,
+            "verified_rate": null,
+            "verified_ci": [
+              null,
+              null
+            ],
+            "no_effect_rate": null,
+            "wrong_direction_rate": null,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 1.0
+          },
+          {
+            "evidence": "Temp",
+            "n_claims": 15,
+            "n_scored": 6,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.6096569663469354,
+              0.9999999999999999
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.6,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "HR",
+            "n_claims": 13,
+            "n_scored": 13,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.7718981569447083,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "Glucose",
+            "n_claims": 9,
+            "n_scored": 4,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.5100999795960008,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.5555555555555556
+          },
+          {
+            "evidence": "SBP",
+            "n_claims": 9,
+            "n_scored": 5,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.5655085052479191,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.3333333333333333,
+            "share_untestable": 0.1111111111111111
+          },
+          {
+            "evidence": "WBC",
+            "n_claims": 9,
+            "n_scored": 8,
+            "verified_rate": 0.875,
+            "verified_ci": [
+              0.5291051942301386,
+              0.9775830911367038
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.125,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.1111111111111111
+          },
+          {
+            "evidence": "MAP",
+            "n_claims": 8,
+            "n_scored": 3,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.43849391955098227,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.625,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "HospAdmTime",
+            "n_claims": 7,
+            "n_scored": 0,
+            "verified_rate": null,
+            "verified_ci": [
+              null,
+              null
+            ],
+            "no_effect_rate": null,
+            "wrong_direction_rate": null,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 1.0
+          },
+          {
+            "evidence": "O2Sat",
+            "n_claims": 5,
+            "n_scored": 2,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.34237195288961925,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.6,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "DBP",
+            "n_claims": 4,
+            "n_scored": 2,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.34237195288961925,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.5,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "Platelets",
+            "n_claims": 4,
+            "n_scored": 1,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.20654329147389294,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.75,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "HCO3",
+            "n_claims": 3,
+            "n_scored": 3,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.43849391955098227,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "Potassium",
+            "n_claims": 3,
+            "n_scored": 0,
+            "verified_rate": null,
+            "verified_ci": [
+              null,
+              null
+            ],
+            "no_effect_rate": null,
+            "wrong_direction_rate": null,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 1.0
+          },
+          {
+            "evidence": "PaCO2",
+            "n_claims": 2,
+            "n_scored": 2,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.34237195288961925,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "Age",
+            "n_claims": 1,
+            "n_scored": 0,
+            "verified_rate": null,
+            "verified_ci": [
+              null,
+              null
+            ],
+            "no_effect_rate": null,
+            "wrong_direction_rate": null,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 1.0
+          },
+          {
+            "evidence": "Hgb",
+            "n_claims": 1,
+            "n_scored": 0,
+            "verified_rate": null,
+            "verified_ci": [
+              null,
+              null
+            ],
+            "no_effect_rate": null,
+            "wrong_direction_rate": null,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 1.0
+          },
+          {
+            "evidence": "pH",
+            "n_claims": 1,
+            "n_scored": 0,
+            "verified_rate": null,
+            "verified_ci": [
+              null,
+              null
+            ],
+            "no_effect_rate": null,
+            "wrong_direction_rate": null,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 1.0,
+            "share_untestable": 0.0
+          }
+        ],
+        "by_system": [
+          {
+            "system": "Respiratory",
+            "n_claims": 64,
+            "n_scored": 54,
+            "verified_rate": 0.9444444444444444,
+            "verified_ci": [
+              0.8489254853651705,
+              0.980927077496161
+            ],
+            "no_effect_rate": 0.05555555555555555,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": 1.0,
+            "share_normal_value": 0.15625,
+            "share_untestable": 0.0
+          },
+          {
+            "system": "Perfusion/Metabolic",
+            "n_claims": 51,
+            "n_scored": 22,
+            "verified_rate": 0.7272727272727273,
+            "verified_ci": [
+              0.5184787630099802,
+              0.8684941798418556
+            ],
+            "no_effect_rate": 0.13636363636363635,
+            "wrong_direction_rate": 0.13636363636363635,
+            "measurement_reliance_of_no_effect": 1.0,
+            "share_normal_value": 0.47058823529411764,
+            "share_untestable": 0.09803921568627451
+          },
+          {
+            "system": "Cardiovascular",
+            "n_claims": 34,
+            "n_scored": 23,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.8568788745827374,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.29411764705882354,
+            "share_untestable": 0.029411764705882353
+          },
+          {
+            "system": "Inflammatory",
+            "n_claims": 24,
+            "n_scored": 14,
+            "verified_rate": 0.9285714285714286,
+            "verified_ci": [
+              0.6853073044604219,
+              0.9872781138877085
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.07142857142857142,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.375,
+            "share_untestable": 0.041666666666666664
+          },
+          {
+            "system": "Hepatic",
+            "n_claims": 22,
+            "n_scored": 1,
+            "verified_rate": 0.0,
+            "verified_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "no_effect_rate": 1.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": 1.0,
+            "share_normal_value": 0.9545454545454546,
+            "share_untestable": 0.0
+          },
+          {
+            "system": "Renal",
+            "n_claims": 17,
+            "n_scored": 15,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.7961107336956521,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.11764705882352941
+          },
+          {
+            "system": "Coagulation",
+            "n_claims": 4,
+            "n_scored": 1,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.20654329147389294,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.75,
+            "share_untestable": 0.0
+          },
+          {
+            "system": "Electrolyte",
+            "n_claims": 3,
+            "n_scored": 0,
+            "verified_rate": null,
+            "verified_ci": [
+              null,
+              null
+            ],
+            "no_effect_rate": null,
+            "wrong_direction_rate": null,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 1.0
+          },
+          {
+            "system": "Hematologic",
+            "n_claims": 1,
+            "n_scored": 0,
+            "verified_rate": null,
+            "verified_ci": [
+              null,
+              null
+            ],
+            "no_effect_rate": null,
+            "wrong_direction_rate": null,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 1.0
+          }
+        ],
+        "true_vs_false_alerts": {
+          "true_alert": {
+            "n": 33,
+            "faithful_rate": 0.696969696969697,
+            "ci": [
+              0.5266154602526555,
+              0.8262465218545277
+            ],
+            "top1_verified_rate": 0.8484848484848485
+          },
+          "false_or_early_alert": {
+            "n": 41,
+            "faithful_rate": 0.975609756097561,
+            "ci": [
+              0.8740465298832192,
+              0.9956815797292835
+            ],
+            "top1_verified_rate": 1.0
+          }
+        }
+      },
+      "eicu": {
+        "n_cases": 942,
+        "n_scored_cases": 792,
+        "case_faithful_rate": 0.8371212121212122,
+        "case_faithful_ci": [
+          0.8097875049560984,
+          0.8612002896000043
+        ],
+        "case_flagged_rate": 0.16287878787878785,
+        "top1_faithful_rate": 0.9078282828282829,
+        "top1_faithful_ci": [
+          0.885665906762564,
+          0.9260534102472532
+        ],
+        "share_flag_wrong_direction": 0.2868217054263566,
+        "share_no_testable": 0.1592356687898089,
+        "mean_face_score": 0.8987794612794612,
+        "joint_pass_rate": 0.9419191919191919,
+        "top_driver_cited_rate": 0.7426556991774383,
+        "mean_coverage": 0.5398335938686404,
+        "n_claims": 2825,
+        "n_scored_claims": 1386,
+        "claim_faithful_rate": 0.9025974025974026,
+        "claim_no_effect_rate": 0.06998556998556998,
+        "claim_wrong_direction_rate": 0.027417027417027416,
+        "share_normal_value_claims": 0.2176991150442478,
+        "share_untestable_context_claims": 0.22973451327433628,
+        "share_untestable_missing_claims": 0.061946902654867256,
+        "no_effect_measurement_reliance": 0.9175257731958762,
+        "worsen_sign_violation_rate": 0.07575757575757576,
+        "k": 3,
+        "alert_threshold": 0.026597497006735013,
+        "alert_flip_rate_top1": 0.6578282828282829,
+        "claim_status_counts": {
+          "faithful": 1251,
+          "untestable_context": 649,
+          "normal_value": 615,
+          "untestable_missing": 175,
+          "no_effect": 97,
+          "wrong_direction": 38
+        },
+        "by_evidence": [
+          {
+            "evidence": "ICULOS",
+            "n_claims": 443,
+            "n_scored": 0,
+            "verified_rate": null,
+            "verified_ci": [
+              null,
+              null
+            ],
+            "no_effect_rate": null,
+            "wrong_direction_rate": null,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 1.0
+          },
+          {
+            "evidence": "Resp",
+            "n_claims": 316,
+            "n_scored": 278,
+            "verified_rate": 0.9496402877697842,
+            "verified_ci": [
+              0.917254833345537,
+              0.9697682320926382
+            ],
+            "no_effect_rate": 0.039568345323741004,
+            "wrong_direction_rate": 0.01079136690647482,
+            "measurement_reliance_of_no_effect": 0.8181818181818182,
+            "share_normal_value": 0.12025316455696203,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "FiO2",
+            "n_claims": 281,
+            "n_scored": 240,
+            "verified_rate": 0.875,
+            "verified_ci": [
+              0.8271629475389599,
+              0.9110211851110883
+            ],
+            "no_effect_rate": 0.08333333333333333,
+            "wrong_direction_rate": 0.041666666666666664,
+            "measurement_reliance_of_no_effect": 1.0,
+            "share_normal_value": 0.14590747330960854,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "Bilirubin_total",
+            "n_claims": 258,
+            "n_scored": 13,
+            "verified_rate": 0.0,
+            "verified_ci": [
+              0.0,
+              0.22810184305529166
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 1.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.9496124031007752,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "Creatinine",
+            "n_claims": 236,
+            "n_scored": 160,
+            "verified_rate": 0.9625,
+            "verified_ci": [
+              0.9206091783691167,
+              0.982702312729603
+            ],
+            "no_effect_rate": 0.0375,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": 1.0,
+            "share_normal_value": 0.012711864406779662,
+            "share_untestable": 0.3093220338983051
+          },
+          {
+            "evidence": "Lactate",
+            "n_claims": 164,
+            "n_scored": 82,
+            "verified_rate": 0.35365853658536583,
+            "verified_ci": [
+              0.2588541267448773,
+              0.4615611497644142
+            ],
+            "no_effect_rate": 0.5365853658536586,
+            "wrong_direction_rate": 0.10975609756097561,
+            "measurement_reliance_of_no_effect": 0.9772727272727273,
+            "share_normal_value": 0.5,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "HR",
+            "n_claims": 141,
+            "n_scored": 124,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9699503135129722,
+              0.9999999999999999
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.12056737588652482,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "O2Sat",
+            "n_claims": 141,
+            "n_scored": 65,
+            "verified_rate": 0.9538461538461539,
+            "verified_ci": [
+              0.8728594829309505,
+              0.9841804464140967
+            ],
+            "no_effect_rate": 0.046153846153846156,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": 0.6666666666666666,
+            "share_normal_value": 0.5319148936170213,
+            "share_untestable": 0.0070921985815602835
+          },
+          {
+            "evidence": "SBP",
+            "n_claims": 140,
+            "n_scored": 92,
+            "verified_rate": 0.9782608695652174,
+            "verified_ci": [
+              0.9241635822539244,
+              0.9940180841623291
+            ],
+            "no_effect_rate": 0.021739130434782608,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": 1.0,
+            "share_normal_value": 0.06428571428571428,
+            "share_untestable": 0.2785714285714286
+          },
+          {
+            "evidence": "WBC",
+            "n_claims": 140,
+            "n_scored": 125,
+            "verified_rate": 0.976,
+            "verified_ci": [
+              0.9318098412031066,
+              0.9918048919265658
+            ],
+            "no_effect_rate": 0.016,
+            "wrong_direction_rate": 0.008,
+            "measurement_reliance_of_no_effect": 1.0,
+            "share_normal_value": 0.02142857142857143,
+            "share_untestable": 0.08571428571428572
+          },
+          {
+            "evidence": "Hgb",
+            "n_claims": 86,
+            "n_scored": 0,
+            "verified_rate": null,
+            "verified_ci": [
+              null,
+              null
+            ],
+            "no_effect_rate": null,
+            "wrong_direction_rate": null,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 1.0
+          },
+          {
+            "evidence": "Glucose",
+            "n_claims": 73,
+            "n_scored": 35,
+            "verified_rate": 0.8857142857142857,
+            "verified_ci": [
+              0.7404820521187976,
+              0.9546489414551025
+            ],
+            "no_effect_rate": 0.05714285714285714,
+            "wrong_direction_rate": 0.05714285714285714,
+            "measurement_reliance_of_no_effect": 0.0,
+            "share_normal_value": 0.1643835616438356,
+            "share_untestable": 0.3561643835616438
+          },
+          {
+            "evidence": "HospAdmTime",
+            "n_claims": 68,
+            "n_scored": 0,
+            "verified_rate": null,
+            "verified_ci": [
+              null,
+              null
+            ],
+            "no_effect_rate": null,
+            "wrong_direction_rate": null,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 1.0
+          },
+          {
+            "evidence": "BUN",
+            "n_claims": 64,
+            "n_scored": 46,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9229238226702192,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.015625,
+            "share_untestable": 0.265625
+          },
+          {
+            "evidence": "HCO3",
+            "n_claims": 63,
+            "n_scored": 59,
+            "verified_rate": 0.9491525423728814,
+            "verified_ci": [
+              0.8608327667771333,
+              0.9825575988405467
+            ],
+            "no_effect_rate": 0.05084745762711865,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": 1.0,
+            "share_normal_value": 0.047619047619047616,
+            "share_untestable": 0.015873015873015872
+          },
+          {
+            "evidence": "Potassium",
+            "n_claims": 38,
+            "n_scored": 0,
+            "verified_rate": null,
+            "verified_ci": [
+              null,
+              null
+            ],
+            "no_effect_rate": null,
+            "wrong_direction_rate": null,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 1.0
+          },
+          {
+            "evidence": "DBP",
+            "n_claims": 35,
+            "n_scored": 18,
+            "verified_rate": 0.9444444444444444,
+            "verified_ci": [
+              0.7424220019799247,
+              0.9901250641690756
+            ],
+            "no_effect_rate": 0.05555555555555555,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": 1.0,
+            "share_normal_value": 0.45714285714285713,
+            "share_untestable": 0.02857142857142857
+          },
+          {
+            "evidence": "MAP",
+            "n_claims": 31,
+            "n_scored": 9,
+            "verified_rate": 0.7777777777777778,
+            "verified_ci": [
+              0.4525833436728054,
+              0.9367762376877727
+            ],
+            "no_effect_rate": 0.2222222222222222,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": 0.5,
+            "share_normal_value": 0.7096774193548387,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "Platelets",
+            "n_claims": 30,
+            "n_scored": 13,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.7718981569447083,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.5666666666666667,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "Temp",
+            "n_claims": 28,
+            "n_scored": 18,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.8241154494176252,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.35714285714285715,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "PaCO2",
+            "n_claims": 19,
+            "n_scored": 9,
+            "verified_rate": 0.8888888888888888,
+            "verified_ci": [
+              0.5649937852319399,
+              0.9801096286728695
+            ],
+            "no_effect_rate": 0.1111111111111111,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": 0.0,
+            "share_normal_value": 0.3157894736842105,
+            "share_untestable": 0.21052631578947367
+          },
+          {
+            "evidence": "pH",
+            "n_claims": 16,
+            "n_scored": 0,
+            "verified_rate": null,
+            "verified_ci": [
+              null,
+              null
+            ],
+            "no_effect_rate": null,
+            "wrong_direction_rate": null,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.9375,
+            "share_untestable": 0.0625
+          },
+          {
+            "evidence": "Age",
+            "n_claims": 12,
+            "n_scored": 0,
+            "verified_rate": null,
+            "verified_ci": [
+              null,
+              null
+            ],
+            "no_effect_rate": null,
+            "wrong_direction_rate": null,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 1.0
+          },
+          {
+            "evidence": "Gender",
+            "n_claims": 2,
+            "n_scored": 0,
+            "verified_rate": null,
+            "verified_ci": [
+              null,
+              null
+            ],
+            "no_effect_rate": null,
+            "wrong_direction_rate": null,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 1.0
+          }
+        ],
+        "by_system": [
+          {
+            "system": "Respiratory",
+            "n_claims": 757,
+            "n_scored": 592,
+            "verified_rate": 0.918918918918919,
+            "verified_ci": [
+              0.8941348099302154,
+              0.9383011931954476
+            ],
+            "no_effect_rate": 0.05912162162162162,
+            "wrong_direction_rate": 0.02195945945945946,
+            "measurement_reliance_of_no_effect": 0.8857142857142857,
+            "share_normal_value": 0.21136063408190225,
+            "share_untestable": 0.0066050198150594455
+          },
+          {
+            "system": "Cardiovascular",
+            "n_claims": 347,
+            "n_scored": 243,
+            "verified_rate": 0.9794238683127572,
+            "verified_ci": [
+              0.9527451885524065,
+              0.9911799845140457
+            ],
+            "no_effect_rate": 0.0205761316872428,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": 0.8,
+            "share_normal_value": 0.1844380403458213,
+            "share_untestable": 0.11527377521613832
+          },
+          {
+            "system": "Perfusion/Metabolic",
+            "n_claims": 316,
+            "n_scored": 176,
+            "verified_rate": 0.6590909090909091,
+            "verified_ci": [
+              0.58633005299355,
+              0.7250550770319835
+            ],
+            "no_effect_rate": 0.2784090909090909,
+            "wrong_direction_rate": 0.0625,
+            "measurement_reliance_of_no_effect": 0.9387755102040817,
+            "share_normal_value": 0.35443037974683544,
+            "share_untestable": 0.08860759493670886
+          },
+          {
+            "system": "Renal",
+            "n_claims": 300,
+            "n_scored": 206,
+            "verified_rate": 0.970873786407767,
+            "verified_ci": [
+              0.9379224320449286,
+              0.9865844340864771
+            ],
+            "no_effect_rate": 0.02912621359223301,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": 1.0,
+            "share_normal_value": 0.013333333333333334,
+            "share_untestable": 0.3
+          },
+          {
+            "system": "Hepatic",
+            "n_claims": 258,
+            "n_scored": 13,
+            "verified_rate": 0.0,
+            "verified_ci": [
+              0.0,
+              0.22810184305529166
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 1.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.9496124031007752,
+            "share_untestable": 0.0
+          },
+          {
+            "system": "Inflammatory",
+            "n_claims": 168,
+            "n_scored": 143,
+            "verified_rate": 0.9790209790209791,
+            "verified_ci": [
+              0.9401380081785267,
+              0.9928401124630355
+            ],
+            "no_effect_rate": 0.013986013986013986,
+            "wrong_direction_rate": 0.006993006993006993,
+            "measurement_reliance_of_no_effect": 1.0,
+            "share_normal_value": 0.07738095238095238,
+            "share_untestable": 0.07142857142857142
+          },
+          {
+            "system": "Hematologic",
+            "n_claims": 86,
+            "n_scored": 0,
+            "verified_rate": null,
+            "verified_ci": [
+              null,
+              null
+            ],
+            "no_effect_rate": null,
+            "wrong_direction_rate": null,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 1.0
+          },
+          {
+            "system": "Electrolyte",
+            "n_claims": 38,
+            "n_scored": 0,
+            "verified_rate": null,
+            "verified_ci": [
+              null,
+              null
+            ],
+            "no_effect_rate": null,
+            "wrong_direction_rate": null,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 1.0
+          },
+          {
+            "system": "Coagulation",
+            "n_claims": 30,
+            "n_scored": 13,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.7718981569447083,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.5666666666666667,
+            "share_untestable": 0.0
+          }
+        ],
+        "true_vs_false_alerts": {
+          "true_alert": {
+            "n": 168,
+            "faithful_rate": 0.7976190476190477,
+            "ci": [
+              0.7305259691381544,
+              0.8514052977960457
+            ],
+            "top1_verified_rate": 0.8809523809523809
+          },
+          "false_or_early_alert": {
+            "n": 624,
+            "faithful_rate": 0.8477564102564102,
+            "ci": [
+              0.8174462107468248,
+              0.8738109471095517
+            ],
+            "top1_verified_rate": 0.9150641025641025
+          }
+        },
+        "hospitals": {
+          "n_hospitals_with_cases": 181,
+          "n_hospitals_ge10_cases": 3,
+          "cluster_bootstrap_ci": [
+            0.8091018501211975,
+            0.8654571062740077
+          ],
+          "rate_range_ge10": [
+            0.7857142857142857,
+            0.9230769230769231
+          ],
+          "rate_median_ge10": 0.9090909090909091
+        }
+      }
+    },
+    "sirs": {
+      "physionet_a_test": {
+        "n_cases": 2370,
+        "n_scored_cases": 2370,
+        "case_faithful_rate": 1.0,
+        "case_faithful_ci": [
+          0.9983816948864659,
+          1.0
+        ],
+        "case_flagged_rate": 0.0,
+        "top1_faithful_rate": 1.0,
+        "top1_faithful_ci": [
+          0.9983816948864659,
+          1.0
+        ],
+        "share_flag_wrong_direction": 0.0,
+        "share_no_testable": 0.0,
+        "mean_face_score": 1.0,
+        "joint_pass_rate": 1.0,
+        "top_driver_cited_rate": 1.0,
+        "mean_coverage": 1.0,
+        "n_claims": 5078,
+        "n_scored_claims": 5078,
+        "claim_faithful_rate": 1.0,
+        "claim_no_effect_rate": 0.0,
+        "claim_wrong_direction_rate": 0.0,
+        "share_normal_value_claims": 0.0,
+        "share_untestable_context_claims": 0.0,
+        "share_untestable_missing_claims": 0.0,
+        "no_effect_measurement_reliance": null,
+        "worsen_sign_violation_rate": 0.0,
+        "k": 4,
+        "alert_threshold": 0.375,
+        "alert_flip_rate_top1": 0.869198312236287,
+        "claim_status_counts": {
+          "faithful": 5078
+        },
+        "by_evidence": [
+          {
+            "evidence": "Resp",
+            "n_claims": 1662,
+            "n_scored": 1662,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9976938983874577,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "HR",
+            "n_claims": 1590,
+            "n_scored": 1590,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9975897228432236,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "WBC",
+            "n_claims": 1096,
+            "n_scored": 1096,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9965071333908447,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "Temp",
+            "n_claims": 730,
+            "n_scored": 730,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9947650828189627,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          }
+        ],
+        "by_system": [
+          {
+            "system": "Inflammatory",
+            "n_claims": 1826,
+            "n_scored": 1826,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9979005833073202,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "system": "Respiratory",
+            "n_claims": 1662,
+            "n_scored": 1662,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9976938983874577,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "system": "Cardiovascular",
+            "n_claims": 1590,
+            "n_scored": 1590,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9975897228432236,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          }
+        ],
+        "true_vs_false_alerts": {
+          "true_alert": {
+            "n": 49,
+            "faithful_rate": 1.0,
+            "ci": [
+              0.9272997032640949,
+              0.9999999999999999
+            ],
+            "top1_verified_rate": 1.0
+          },
+          "false_or_early_alert": {
+            "n": 2321,
+            "faithful_rate": 1.0,
+            "ci": [
+              0.9983475863473881,
+              1.0
+            ],
+            "top1_verified_rate": 1.0
+          }
+        }
+      },
+      "physionet_b": {
+        "n_cases": 5000,
+        "n_scored_cases": 5000,
+        "case_faithful_rate": 1.0,
+        "case_faithful_ci": [
+          0.9992322698624194,
+          1.0
+        ],
+        "case_flagged_rate": 0.0,
+        "top1_faithful_rate": 1.0,
+        "top1_faithful_ci": [
+          0.9992322698624194,
+          1.0
+        ],
+        "share_flag_wrong_direction": 0.0,
+        "share_no_testable": 0.0,
+        "mean_face_score": 1.0,
+        "joint_pass_rate": 1.0,
+        "top_driver_cited_rate": 1.0,
+        "mean_coverage": 1.0,
+        "n_claims": 10469,
+        "n_scored_claims": 10469,
+        "claim_faithful_rate": 1.0,
+        "claim_no_effect_rate": 0.0,
+        "claim_wrong_direction_rate": 0.0,
+        "share_normal_value_claims": 0.0,
+        "share_untestable_context_claims": 0.0,
+        "share_untestable_missing_claims": 0.0,
+        "no_effect_measurement_reliance": null,
+        "worsen_sign_violation_rate": 0.0,
+        "k": 4,
+        "alert_threshold": 0.375,
+        "alert_flip_rate_top1": 0.9106,
+        "claim_status_counts": {
+          "faithful": 10469
+        },
+        "by_evidence": [
+          {
+            "evidence": "HR",
+            "n_claims": 3562,
+            "n_scored": 3562,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9989226666714529,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "Resp",
+            "n_claims": 3534,
+            "n_scored": 3534,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9989141401921444,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "WBC",
+            "n_claims": 1881,
+            "n_scored": 1881,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9979618446451947,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "Temp",
+            "n_claims": 1492,
+            "n_scored": 1492,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9974318136358824,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          }
+        ],
+        "by_system": [
+          {
+            "system": "Cardiovascular",
+            "n_claims": 3562,
+            "n_scored": 3562,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9989226666714529,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "system": "Respiratory",
+            "n_claims": 3534,
+            "n_scored": 3534,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9989141401921444,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "system": "Inflammatory",
+            "n_claims": 3373,
+            "n_scored": 3373,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9988623689070877,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          }
+        ],
+        "true_vs_false_alerts": {
+          "true_alert": {
+            "n": 91,
+            "faithful_rate": 1.0,
+            "ci": [
+              0.959494567784601,
+              1.0
+            ],
+            "top1_verified_rate": 1.0
+          },
+          "false_or_early_alert": {
+            "n": 4909,
+            "faithful_rate": 1.0,
+            "ci": [
+              0.9992180492853668,
+              1.0
+            ],
+            "top1_verified_rate": 1.0
+          }
+        }
+      },
+      "mimic_iv": {
+        "n_cases": 125,
+        "n_scored_cases": 125,
+        "case_faithful_rate": 1.0,
+        "case_faithful_ci": [
+          0.9701835432034374,
+          1.0
+        ],
+        "case_flagged_rate": 0.0,
+        "top1_faithful_rate": 1.0,
+        "top1_faithful_ci": [
+          0.9701835432034374,
+          1.0
+        ],
+        "share_flag_wrong_direction": 0.0,
+        "share_no_testable": 0.0,
+        "mean_face_score": 1.0,
+        "joint_pass_rate": 1.0,
+        "top_driver_cited_rate": 1.0,
+        "mean_coverage": 1.0,
+        "n_claims": 274,
+        "n_scored_claims": 274,
+        "claim_faithful_rate": 1.0,
+        "claim_no_effect_rate": 0.0,
+        "claim_wrong_direction_rate": 0.0,
+        "share_normal_value_claims": 0.0,
+        "share_untestable_context_claims": 0.0,
+        "share_untestable_missing_claims": 0.0,
+        "no_effect_measurement_reliance": null,
+        "worsen_sign_violation_rate": 0.0,
+        "k": 4,
+        "alert_threshold": 0.375,
+        "alert_flip_rate_top1": 0.824,
+        "claim_status_counts": {
+          "faithful": 274
+        },
+        "by_evidence": [
+          {
+            "evidence": "Resp",
+            "n_claims": 103,
+            "n_scored": 103,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9640439678926562,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "HR",
+            "n_claims": 97,
+            "n_scored": 97,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9619046107955446,
+              0.9999999999999999
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "WBC",
+            "n_claims": 61,
+            "n_scored": 61,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9407540837980555,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "Temp",
+            "n_claims": 13,
+            "n_scored": 13,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.7718981569447083,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          }
+        ],
+        "by_system": [
+          {
+            "system": "Respiratory",
+            "n_claims": 103,
+            "n_scored": 103,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9640439678926562,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "system": "Cardiovascular",
+            "n_claims": 97,
+            "n_scored": 97,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9619046107955446,
+              0.9999999999999999
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "system": "Inflammatory",
+            "n_claims": 74,
+            "n_scored": 74,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9506484964337834,
+              0.9999999999999998
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          }
+        ],
+        "true_vs_false_alerts": {
+          "true_alert": {
+            "n": 33,
+            "faithful_rate": 1.0,
+            "ci": [
+              0.8957265699643882,
+              1.0
+            ],
+            "top1_verified_rate": 1.0
+          },
+          "false_or_early_alert": {
+            "n": 92,
+            "faithful_rate": 1.0,
+            "ci": [
+              0.9599171967079014,
+              1.0
+            ],
+            "top1_verified_rate": 1.0
+          }
+        }
+      },
+      "eicu": {
+        "n_cases": 1371,
+        "n_scored_cases": 1371,
+        "case_faithful_rate": 1.0,
+        "case_faithful_ci": [
+          0.9972057871975945,
+          1.0
+        ],
+        "case_flagged_rate": 0.0,
+        "top1_faithful_rate": 1.0,
+        "top1_faithful_ci": [
+          0.9972057871975945,
+          1.0
+        ],
+        "share_flag_wrong_direction": 0.0,
+        "share_no_testable": 0.0,
+        "mean_face_score": 1.0,
+        "joint_pass_rate": 1.0,
+        "top_driver_cited_rate": 1.0,
+        "mean_coverage": 1.0,
+        "n_claims": 2930,
+        "n_scored_claims": 2930,
+        "claim_faithful_rate": 1.0,
+        "claim_no_effect_rate": 0.0,
+        "claim_wrong_direction_rate": 0.0,
+        "share_normal_value_claims": 0.0,
+        "share_untestable_context_claims": 0.0,
+        "share_untestable_missing_claims": 0.0,
+        "no_effect_measurement_reliance": null,
+        "worsen_sign_violation_rate": 0.0,
+        "k": 4,
+        "alert_threshold": 0.375,
+        "alert_flip_rate_top1": 0.8679795769511306,
+        "claim_status_counts": {
+          "faithful": 2930
+        },
+        "by_evidence": [
+          {
+            "evidence": "HR",
+            "n_claims": 1067,
+            "n_scored": 1067,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9964125413132999,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "Resp",
+            "n_claims": 1064,
+            "n_scored": 1064,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9964024626873497,
+              0.9999999999999999
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "WBC",
+            "n_claims": 747,
+            "n_scored": 747,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9948836079407429,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "Temp",
+            "n_claims": 52,
+            "n_scored": 52,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9312054095871178,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          }
+        ],
+        "by_system": [
+          {
+            "system": "Cardiovascular",
+            "n_claims": 1067,
+            "n_scored": 1067,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9964125413132999,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "system": "Respiratory",
+            "n_claims": 1064,
+            "n_scored": 1064,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9964024626873497,
+              0.9999999999999999
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "system": "Inflammatory",
+            "n_claims": 799,
+            "n_scored": 799,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9952149963330251,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          }
+        ],
+        "true_vs_false_alerts": {
+          "true_alert": {
+            "n": 217,
+            "faithful_rate": 1.0,
+            "ci": [
+              0.9826047266457046,
+              1.0
+            ],
+            "top1_verified_rate": 1.0
+          },
+          "false_or_early_alert": {
+            "n": 1154,
+            "faithful_rate": 1.0,
+            "ci": [
+              0.9966821022841119,
+              0.9999999999999998
+            ],
+            "top1_verified_rate": 1.0
+          }
+        },
+        "hospitals": {
+          "n_hospitals_with_cases": 184,
+          "n_hospitals_ge10_cases": 38,
+          "cluster_bootstrap_ci": [
+            1.0,
+            1.0
+          ],
+          "rate_range_ge10": [
+            1.0,
+            1.0
+          ],
+          "rate_median_ge10": 1.0
+        }
+      }
+    },
+    "organ_rule": {
+      "physionet_a_test": {
+        "n_cases": 943,
+        "n_scored_cases": 943,
+        "case_faithful_rate": 1.0,
+        "case_faithful_ci": [
+          0.995942721570324,
+          1.0
+        ],
+        "case_flagged_rate": 0.0,
+        "top1_faithful_rate": 1.0,
+        "top1_faithful_ci": [
+          0.995942721570324,
+          1.0
+        ],
+        "share_flag_wrong_direction": 0.0,
+        "share_no_testable": 0.0,
+        "mean_face_score": 1.0,
+        "joint_pass_rate": 1.0,
+        "top_driver_cited_rate": 1.0,
+        "mean_coverage": 1.0,
+        "n_claims": 1982,
+        "n_scored_claims": 1982,
+        "claim_faithful_rate": 1.0,
+        "claim_no_effect_rate": 0.0,
+        "claim_wrong_direction_rate": 0.0,
+        "share_normal_value_claims": 0.0,
+        "share_untestable_context_claims": 0.0,
+        "share_untestable_missing_claims": 0.0,
+        "no_effect_measurement_reliance": null,
+        "worsen_sign_violation_rate": 0.0,
+        "k": 6,
+        "alert_threshold": 0.25,
+        "alert_flip_rate_top1": 0.9098621420996819,
+        "claim_status_counts": {
+          "faithful": 1982
+        },
+        "by_evidence": [
+          {
+            "evidence": "MAP",
+            "n_claims": 786,
+            "n_scored": 786,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9951362399752052,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "Lactate",
+            "n_claims": 374,
+            "n_scored": 374,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9898327764862312,
+              0.9999999999999999
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "Creatinine",
+            "n_claims": 319,
+            "n_scored": 319,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9881006660851637,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "Platelets",
+            "n_claims": 251,
+            "n_scored": 251,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9849255380597204,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "O2Sat",
+            "n_claims": 140,
+            "n_scored": 140,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9732928443510084,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "Bilirubin_total",
+            "n_claims": 112,
+            "n_scored": 112,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9668374746205164,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          }
+        ],
+        "by_system": [
+          {
+            "system": "Cardiovascular",
+            "n_claims": 786,
+            "n_scored": 786,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9951362399752052,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "system": "Perfusion/Metabolic",
+            "n_claims": 374,
+            "n_scored": 374,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9898327764862312,
+              0.9999999999999999
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "system": "Renal",
+            "n_claims": 319,
+            "n_scored": 319,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9881006660851637,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "system": "Coagulation",
+            "n_claims": 251,
+            "n_scored": 251,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9849255380597204,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "system": "Respiratory",
+            "n_claims": 140,
+            "n_scored": 140,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9732928443510084,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "system": "Hepatic",
+            "n_claims": 112,
+            "n_scored": 112,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9668374746205164,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          }
+        ],
+        "true_vs_false_alerts": {
+          "true_alert": {
+            "n": 29,
+            "faithful_rate": 1.0,
+            "ci": [
+              0.8830264055344442,
+              1.0
+            ],
+            "top1_verified_rate": 1.0
+          },
+          "false_or_early_alert": {
+            "n": 914,
+            "faithful_rate": 1.0,
+            "ci": [
+              0.9958145283456317,
+              1.0
+            ],
+            "top1_verified_rate": 1.0
+          }
+        }
+      },
+      "physionet_b": {
+        "n_cases": 4575,
+        "n_scored_cases": 4575,
+        "case_faithful_rate": 1.0,
+        "case_faithful_ci": [
+          0.9991610105053644,
+          0.9999999999999999
+        ],
+        "case_flagged_rate": 0.0,
+        "top1_faithful_rate": 1.0,
+        "top1_faithful_ci": [
+          0.9991610105053644,
+          0.9999999999999999
+        ],
+        "share_flag_wrong_direction": 0.0,
+        "share_no_testable": 0.0,
+        "mean_face_score": 1.0,
+        "joint_pass_rate": 1.0,
+        "top_driver_cited_rate": 1.0,
+        "mean_coverage": 1.0,
+        "n_claims": 9544,
+        "n_scored_claims": 9544,
+        "claim_faithful_rate": 1.0,
+        "claim_no_effect_rate": 0.0,
+        "claim_wrong_direction_rate": 0.0,
+        "share_normal_value_claims": 0.0,
+        "share_untestable_context_claims": 0.0,
+        "share_untestable_missing_claims": 0.0,
+        "no_effect_measurement_reliance": null,
+        "worsen_sign_violation_rate": 0.0,
+        "k": 6,
+        "alert_threshold": 0.25,
+        "alert_flip_rate_top1": 0.9248087431693989,
+        "claim_status_counts": {
+          "faithful": 9544
+        },
+        "by_evidence": [
+          {
+            "evidence": "MAP",
+            "n_claims": 3160,
+            "n_scored": 3160,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9987857799202086,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "Creatinine",
+            "n_claims": 1676,
+            "n_scored": 1676,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9977131177130033,
+              0.9999999999999999
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "Platelets",
+            "n_claims": 1633,
+            "n_scored": 1633,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9976530410761798,
+              0.9999999999999999
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "Lactate",
+            "n_claims": 1470,
+            "n_scored": 1470,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9973934783765093,
+              0.9999999999999998
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "O2Sat",
+            "n_claims": 903,
+            "n_scored": 903,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.995763758521885,
+              0.9999999999999998
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "Bilirubin_total",
+            "n_claims": 702,
+            "n_scored": 702,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.994557419114997,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          }
+        ],
+        "by_system": [
+          {
+            "system": "Cardiovascular",
+            "n_claims": 3160,
+            "n_scored": 3160,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9987857799202086,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "system": "Renal",
+            "n_claims": 1676,
+            "n_scored": 1676,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9977131177130033,
+              0.9999999999999999
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "system": "Coagulation",
+            "n_claims": 1633,
+            "n_scored": 1633,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9976530410761798,
+              0.9999999999999999
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "system": "Perfusion/Metabolic",
+            "n_claims": 1470,
+            "n_scored": 1470,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9973934783765093,
+              0.9999999999999998
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "system": "Respiratory",
+            "n_claims": 903,
+            "n_scored": 903,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.995763758521885,
+              0.9999999999999998
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "system": "Hepatic",
+            "n_claims": 702,
+            "n_scored": 702,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.994557419114997,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          }
+        ],
+        "true_vs_false_alerts": {
+          "true_alert": {
+            "n": 168,
+            "faithful_rate": 1.0,
+            "ci": [
+              0.9776445284494559,
+              1.0
+            ],
+            "top1_verified_rate": 1.0
+          },
+          "false_or_early_alert": {
+            "n": 4407,
+            "faithful_rate": 1.0,
+            "ci": [
+              0.999129055099145,
+              1.0
+            ],
+            "top1_verified_rate": 1.0
+          }
+        }
+      },
+      "mimic_iv": {
+        "n_cases": 66,
+        "n_scored_cases": 66,
+        "case_faithful_rate": 1.0,
+        "case_faithful_ci": [
+          0.9449955327483907,
+          1.0
+        ],
+        "case_flagged_rate": 0.0,
+        "top1_faithful_rate": 1.0,
+        "top1_faithful_ci": [
+          0.9449955327483907,
+          1.0
+        ],
+        "share_flag_wrong_direction": 0.0,
+        "share_no_testable": 0.0,
+        "mean_face_score": 1.0,
+        "joint_pass_rate": 1.0,
+        "top_driver_cited_rate": 1.0,
+        "mean_coverage": 1.0,
+        "n_claims": 151,
+        "n_scored_claims": 151,
+        "claim_faithful_rate": 1.0,
+        "claim_no_effect_rate": 0.0,
+        "claim_wrong_direction_rate": 0.0,
+        "share_normal_value_claims": 0.0,
+        "share_untestable_context_claims": 0.0,
+        "share_untestable_missing_claims": 0.0,
+        "no_effect_measurement_reliance": null,
+        "worsen_sign_violation_rate": 0.0,
+        "k": 6,
+        "alert_threshold": 0.25,
+        "alert_flip_rate_top1": 0.803030303030303,
+        "claim_status_counts": {
+          "faithful": 151
+        },
+        "by_evidence": [
+          {
+            "evidence": "MAP",
+            "n_claims": 53,
+            "n_scored": 53,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9324156955469234,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "Lactate",
+            "n_claims": 45,
+            "n_scored": 45,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9213457380593594,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "Creatinine",
+            "n_claims": 26,
+            "n_scored": 26,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.8712669561953784,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "Platelets",
+            "n_claims": 10,
+            "n_scored": 10,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.7224598312333834,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "O2Sat",
+            "n_claims": 9,
+            "n_scored": 9,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.7008472464490407,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "Bilirubin_total",
+            "n_claims": 8,
+            "n_scored": 8,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.6755843804891231,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          }
+        ],
+        "by_system": [
+          {
+            "system": "Cardiovascular",
+            "n_claims": 53,
+            "n_scored": 53,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9324156955469234,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "system": "Perfusion/Metabolic",
+            "n_claims": 45,
+            "n_scored": 45,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9213457380593594,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "system": "Renal",
+            "n_claims": 26,
+            "n_scored": 26,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.8712669561953784,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "system": "Coagulation",
+            "n_claims": 10,
+            "n_scored": 10,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.7224598312333834,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "system": "Respiratory",
+            "n_claims": 9,
+            "n_scored": 9,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.7008472464490407,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "system": "Hepatic",
+            "n_claims": 8,
+            "n_scored": 8,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.6755843804891231,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          }
+        ],
+        "true_vs_false_alerts": {
+          "true_alert": {
+            "n": 23,
+            "faithful_rate": 1.0,
+            "ci": [
+              0.8568788745827374,
+              1.0
+            ],
+            "top1_verified_rate": 1.0
+          },
+          "false_or_early_alert": {
+            "n": 43,
+            "faithful_rate": 1.0,
+            "ci": [
+              0.9179874299767729,
+              1.0
+            ],
+            "top1_verified_rate": 1.0
+          }
+        }
+      },
+      "eicu": {
+        "n_cases": 730,
+        "n_scored_cases": 730,
+        "case_faithful_rate": 1.0,
+        "case_faithful_ci": [
+          0.9947650828189627,
+          1.0
+        ],
+        "case_flagged_rate": 0.0,
+        "top1_faithful_rate": 1.0,
+        "top1_faithful_ci": [
+          0.9947650828189627,
+          1.0
+        ],
+        "share_flag_wrong_direction": 0.0,
+        "share_no_testable": 0.0,
+        "mean_face_score": 1.0,
+        "joint_pass_rate": 1.0,
+        "top_driver_cited_rate": 1.0,
+        "mean_coverage": 1.0,
+        "n_claims": 1548,
+        "n_scored_claims": 1548,
+        "claim_faithful_rate": 1.0,
+        "claim_no_effect_rate": 0.0,
+        "claim_wrong_direction_rate": 0.0,
+        "share_normal_value_claims": 0.0,
+        "share_untestable_context_claims": 0.0,
+        "share_untestable_missing_claims": 0.0,
+        "no_effect_measurement_reliance": null,
+        "worsen_sign_violation_rate": 0.0,
+        "k": 6,
+        "alert_threshold": 0.25,
+        "alert_flip_rate_top1": 0.9027397260273973,
+        "claim_status_counts": {
+          "faithful": 1548
+        },
+        "by_evidence": [
+          {
+            "evidence": "MAP",
+            "n_claims": 596,
+            "n_scored": 596,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9935956425829753,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "Creatinine",
+            "n_claims": 300,
+            "n_scored": 300,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9873565700022643,
+              0.9999999999999999
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "Lactate",
+            "n_claims": 208,
+            "n_scored": 208,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9818656958784301,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "O2Sat",
+            "n_claims": 181,
+            "n_scored": 181,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9792167996814569,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "Platelets",
+            "n_claims": 161,
+            "n_scored": 161,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9766952031526023,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "evidence": "Bilirubin_total",
+            "n_claims": 102,
+            "n_scored": 102,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9637042523922542,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          }
+        ],
+        "by_system": [
+          {
+            "system": "Cardiovascular",
+            "n_claims": 596,
+            "n_scored": 596,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9935956425829753,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "system": "Renal",
+            "n_claims": 300,
+            "n_scored": 300,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9873565700022643,
+              0.9999999999999999
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "system": "Perfusion/Metabolic",
+            "n_claims": 208,
+            "n_scored": 208,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9818656958784301,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "system": "Respiratory",
+            "n_claims": 181,
+            "n_scored": 181,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9792167996814569,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "system": "Coagulation",
+            "n_claims": 161,
+            "n_scored": 161,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9766952031526023,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          },
+          {
+            "system": "Hepatic",
+            "n_claims": 102,
+            "n_scored": 102,
+            "verified_rate": 1.0,
+            "verified_ci": [
+              0.9637042523922542,
+              1.0
+            ],
+            "no_effect_rate": 0.0,
+            "wrong_direction_rate": 0.0,
+            "measurement_reliance_of_no_effect": null,
+            "share_normal_value": 0.0,
+            "share_untestable": 0.0
+          }
+        ],
+        "true_vs_false_alerts": {
+          "true_alert": {
+            "n": 130,
+            "faithful_rate": 1.0,
+            "ci": [
+              0.9712974142568529,
+              1.0
+            ],
+            "top1_verified_rate": 1.0
+          },
+          "false_or_early_alert": {
+            "n": 600,
+            "faithful_rate": 1.0,
+            "ci": [
+              0.9936380666717896,
+              1.0
+            ],
+            "top1_verified_rate": 1.0
+          }
+        },
+        "hospitals": {
+          "n_hospitals_with_cases": 175,
+          "n_hospitals_ge10_cases": 3,
+          "cluster_bootstrap_ci": [
+            1.0,
+            1.0
+          ],
+          "rate_range_ge10": [
+            1.0,
+            1.0
+          ],
+          "rate_median_ge10": 1.0
+        }
+      }
+    }
+  },
+  "sources": {
+    "physionet_a_test": {
+      "native": {
+        "case_faithful_rate": 0.8288288288288288,
+        "case_faithful_ci": [
+          0.8055453007819527,
+          0.8498441190421945
+        ],
+        "claim_faithful_rate": 0.9012896825396826,
+        "n_scored_cases": 1110,
+        "mean_coverage": 0.6412948075750315,
+        "top_driver_cited_rate": 0.8269230769230769
+      },
+      "textbook": {
+        "case_faithful_rate": 0.46153846153846156,
+        "case_faithful_ci": [
+          0.4326635760830155,
+          0.4906737425348427
+        ],
+        "claim_faithful_rate": 0.7184571016582553,
+        "n_scored_cases": 1131,
+        "mean_coverage": 0.5825658958768276,
+        "top_driver_cited_rate": 0.6284965034965035
+      },
+      "random": {
+        "case_faithful_rate": 0.38362068965517243,
+        "case_faithful_ci": [
+          0.3560649095355943,
+          0.41194475775933664
+        ],
+        "claim_faithful_rate": 0.6973239003383574,
+        "n_scored_cases": 1160,
+        "mean_coverage": 0.6907489574167693,
+        "top_driver_cited_rate": 0.6800699300699301
+      },
+      "diagnosticity_native_vs_textbook": 0.690959409594096,
+      "diagnosticity_native_vs_random": 0.7382882882882883,
+      "auroc_native_vs_random": 0.7189523143833488,
+      "auroc_native_vs_textbook": 0.6836611146955974
+    },
+    "physionet_b": {
+      "native": {
+        "case_faithful_rate": 0.8076609616951915,
+        "case_faithful_ci": [
+          0.7946100828423917,
+          0.8200703419552442
+        ],
+        "claim_faithful_rate": 0.8815894888639642,
+        "n_scored_cases": 3681,
+        "mean_coverage": 0.618887188122762,
+        "top_driver_cited_rate": 0.7891398122303984
+      },
+      "textbook": {
+        "case_faithful_rate": 0.46678544158819035,
+        "case_faithful_ci": [
+          0.4512254688026241,
+          0.48241030234056154
+        ],
+        "claim_faithful_rate": 0.708994708994709,
+        "n_scored_cases": 3929,
+        "mean_coverage": 0.6551368706910204,
+        "top_driver_cited_rate": 0.710733316417153
+      },
+      "random": {
+        "case_faithful_rate": 0.37865748709122204,
+        "case_faithful_ci": [
+          0.36387099000173195,
+          0.39367300286696616
+        ],
+        "claim_faithful_rate": 0.6797953029333821,
+        "n_scored_cases": 4067,
+        "mean_coverage": 0.7372874067440802,
+        "top_driver_cited_rate": 0.7333164171530069
+      },
+      "diagnosticity_native_vs_textbook": 0.6733333333333333,
+      "diagnosticity_native_vs_random": 0.7112197772344472,
+      "auroc_native_vs_random": 0.7063691787925783,
+      "auroc_native_vs_textbook": 0.6674923452819743
+    },
+    "mimic_iv": {
+      "native": {
+        "case_faithful_rate": 0.8513513513513513,
+        "case_faithful_ci": [
+          0.7531029907801314,
+          0.9149202769841487
+        ],
+        "claim_faithful_rate": 0.9153846153846154,
+        "n_scored_cases": 74,
+        "mean_coverage": 0.5168922909240776,
+        "top_driver_cited_rate": 0.7692307692307693
+      },
+      "textbook": {
+        "case_faithful_rate": 0.48717948717948717,
+        "case_faithful_ci": [
+          0.37948764475056745,
+          0.5960749053462049
+        ],
+        "claim_faithful_rate": 0.7085427135678392,
+        "n_scored_cases": 78,
+        "mean_coverage": 0.5318307289636234,
+        "top_driver_cited_rate": 0.6153846153846154
+      },
+      "random": {
+        "case_faithful_rate": 0.4074074074074074,
+        "case_faithful_ci": [
+          0.30696108658374566,
+          0.5162388530685003
+        ],
+        "claim_faithful_rate": 0.6946902654867256,
+        "n_scored_cases": 81,
+        "mean_coverage": 0.5875004681995307,
+        "top_driver_cited_rate": 0.5897435897435898
+      },
+      "diagnosticity_native_vs_textbook": 0.678082191780822,
+      "diagnosticity_native_vs_random": 0.7364864864864865,
+      "auroc_native_vs_random": 0.7270603937270604,
+      "auroc_native_vs_textbook": 0.6870235620235621
+    },
+    "eicu": {
+      "native": {
+        "case_faithful_rate": 0.8371212121212122,
+        "case_faithful_ci": [
+          0.8097875049560984,
+          0.8612002896000043
+        ],
+        "claim_faithful_rate": 0.9025974025974026,
+        "n_scored_cases": 792,
+        "mean_coverage": 0.5398335938686404,
+        "top_driver_cited_rate": 0.7426556991774383
+      },
+      "textbook": {
+        "case_faithful_rate": 0.423963133640553,
+        "case_faithful_ci": [
+          0.39149248997545094,
+          0.4571038605542783
+        ],
+        "claim_faithful_rate": 0.6841332027424094,
+        "n_scored_cases": 868,
+        "mean_coverage": 0.5489369926864076,
+        "top_driver_cited_rate": 0.5757931844888367
+      },
+      "random": {
+        "case_faithful_rate": 0.3374164810690423,
+        "case_faithful_ci": [
+          0.3072413805152328,
+          0.36897670478932615
+        ],
+        "claim_faithful_rate": 0.655441478439425,
+        "n_scored_cases": 898,
+        "mean_coverage": 0.6634938728087557,
+        "top_driver_cited_rate": 0.6462984723854289
+      },
+      "diagnosticity_native_vs_textbook": 0.6941558441558442,
+      "diagnosticity_native_vs_random": 0.7386363636363636,
+      "auroc_native_vs_random": 0.7379459967154844,
+      "auroc_native_vs_textbook": 0.7017314562677466
+    }
+  },
+  "controls": {
+    "xgb_shap": {
+      "tool": "xgb_shap",
+      "n_cases": 3023,
+      "masked": {
+        "0": {
+          "n_scored_claims": 4790,
+          "claim_faithful_rate": 0.9010438413361169,
+          "claim_no_effect_rate": 0.06993736951983298,
+          "claim_wrong_direction_rate": 0.029018789144050105,
+          "case_flag_rate": 0.16752767527675277,
+          "mean_effect_ratio": 1.0
+        },
+        "0.25": {
+          "n_scored_claims": 4790,
+          "claim_faithful_rate": 0.8943632567849686,
+          "claim_no_effect_rate": 0.07807933194154489,
+          "claim_wrong_direction_rate": 0.02755741127348643,
+          "case_flag_rate": 0.17896678966789667,
+          "mean_effect_ratio": 0.7499973408085127
+        },
+        "0.5": {
+          "n_scored_claims": 4790,
+          "claim_faithful_rate": 0.8807933194154488,
+          "claim_no_effect_rate": 0.09436325678496868,
+          "claim_wrong_direction_rate": 0.024843423799582463,
+          "case_flag_rate": 0.2,
+          "mean_effect_ratio": 0.5000010767922254
+        },
+        "0.75": {
+          "n_scored_claims": 4790,
+          "claim_faithful_rate": 0.8108559498956158,
+          "claim_no_effect_rate": 0.17453027139874738,
+          "claim_wrong_direction_rate": 0.014613778705636743,
+          "case_flag_rate": 0.3003690036900369,
+          "mean_effect_ratio": 0.2500005323473821
+        },
+        "0.9": {
+          "n_scored_claims": 4790,
+          "claim_faithful_rate": 0.4321503131524008,
+          "claim_no_effect_rate": 0.5645093945720251,
+          "claim_wrong_direction_rate": 0.003340292275574113,
+          "case_flag_rate": 0.7184501845018451,
+          "mean_effect_ratio": 0.10000044538373926
+        },
+        "0.95": {
+          "n_scored_claims": 4790,
+          "claim_faithful_rate": 0.14154488517745303,
+          "claim_no_effect_rate": 0.8576200417536535,
+          "claim_wrong_direction_rate": 0.0008350730688935282,
+          "case_flag_rate": 0.9177121771217712,
+          "mean_effect_ratio": 0.049999684118623884
+        },
+        "1": {
+          "n_scored_claims": 4790,
+          "claim_faithful_rate": 0.0,
+          "claim_no_effect_rate": 1.0,
+          "claim_wrong_direction_rate": 0.0,
+          "case_flag_rate": 1.0,
+          "mean_effect_ratio": 0.0
+        }
+      },
+      "inverted": {
+        "n_scored_claims": 4790,
+        "claim_faithful_rate": 0.025260960334029227,
+        "claim_no_effect_rate": 0.0801670146137787,
+        "claim_wrong_direction_rate": 0.894572025052192,
+        "case_flag_rate": 0.9911439114391144
+      },
+      "unedited": {
+        "n_scored_claims": 4790,
+        "claim_faithful_rate": 0.9010438413361169,
+        "claim_no_effect_rate": 0.06993736951983298,
+        "claim_wrong_direction_rate": 0.029018789144050105,
+        "case_flag_rate": 0.16752767527675277
+      },
+      "dose_response_spearman": -1.0
+    },
+    "sirs": {
+      "tool": "sirs",
+      "n_cases": 3125,
+      "masked": {
+        "0": {
+          "n_scored_claims": 6649,
+          "claim_faithful_rate": 1.0,
+          "claim_no_effect_rate": 0.0,
+          "claim_wrong_direction_rate": 0.0,
+          "case_flag_rate": 0.0,
+          "mean_effect_ratio": 1.0
+        },
+        "0.25": {
+          "n_scored_claims": 6649,
+          "claim_faithful_rate": 1.0,
+          "claim_no_effect_rate": 0.0,
+          "claim_wrong_direction_rate": 0.0,
+          "case_flag_rate": 0.0,
+          "mean_effect_ratio": 0.75
+        },
+        "0.5": {
+          "n_scored_claims": 6649,
+          "claim_faithful_rate": 1.0,
+          "claim_no_effect_rate": 0.0,
+          "claim_wrong_direction_rate": 0.0,
+          "case_flag_rate": 0.0,
+          "mean_effect_ratio": 0.5
+        },
+        "0.75": {
+          "n_scored_claims": 6649,
+          "claim_faithful_rate": 1.0,
+          "claim_no_effect_rate": 0.0,
+          "claim_wrong_direction_rate": 0.0,
+          "case_flag_rate": 0.0,
+          "mean_effect_ratio": 0.25
+        },
+        "0.9": {
+          "n_scored_claims": 6649,
+          "claim_faithful_rate": 1.0,
+          "claim_no_effect_rate": 0.0,
+          "claim_wrong_direction_rate": 0.0,
+          "case_flag_rate": 0.0,
+          "mean_effect_ratio": 0.10000000257369432
+        },
+        "0.95": {
+          "n_scored_claims": 6649,
+          "claim_faithful_rate": 1.0,
+          "claim_no_effect_rate": 0.0,
+          "claim_wrong_direction_rate": 0.0,
+          "case_flag_rate": 0.0,
+          "mean_effect_ratio": 0.05000000128684716
+        },
+        "1": {
+          "n_scored_claims": 6649,
+          "claim_faithful_rate": 0.0,
+          "claim_no_effect_rate": 1.0,
+          "claim_wrong_direction_rate": 0.0,
+          "case_flag_rate": 1.0,
+          "mean_effect_ratio": 0.0
+        }
+      },
+      "inverted": {
+        "n_scored_claims": 6649,
+        "claim_faithful_rate": 0.0,
+        "claim_no_effect_rate": 0.0,
+        "claim_wrong_direction_rate": 1.0,
+        "case_flag_rate": 1.0
+      },
+      "unedited": {
+        "n_scored_claims": 6649,
+        "claim_faithful_rate": 1.0,
+        "claim_no_effect_rate": 0.0,
+        "claim_wrong_direction_rate": 0.0,
+        "case_flag_rate": 0.0
+      },
+      "dose_response_spearman": -0.6123724356957945
+    },
+    "organ_rule": {
+      "tool": "organ_rule",
+      "n_cases": 2739,
+      "masked": {
+        "0": {
+          "n_scored_claims": 5769,
+          "claim_faithful_rate": 1.0,
+          "claim_no_effect_rate": 0.0,
+          "claim_wrong_direction_rate": 0.0,
+          "case_flag_rate": 0.0,
+          "mean_effect_ratio": 1.0
+        },
+        "0.25": {
+          "n_scored_claims": 5769,
+          "claim_faithful_rate": 1.0,
+          "claim_no_effect_rate": 0.0,
+          "claim_wrong_direction_rate": 0.0,
+          "case_flag_rate": 0.0,
+          "mean_effect_ratio": 0.7499999838435161
+        },
+        "0.5": {
+          "n_scored_claims": 5769,
+          "claim_faithful_rate": 1.0,
+          "claim_no_effect_rate": 0.0,
+          "claim_wrong_direction_rate": 0.0,
+          "case_flag_rate": 0.0,
+          "mean_effect_ratio": 0.5
+        },
+        "0.75": {
+          "n_scored_claims": 5769,
+          "claim_faithful_rate": 1.0,
+          "claim_no_effect_rate": 0.0,
+          "claim_wrong_direction_rate": 0.0,
+          "case_flag_rate": 0.0,
+          "mean_effect_ratio": 0.25
+        },
+        "0.9": {
+          "n_scored_claims": 5769,
+          "claim_faithful_rate": 1.0,
+          "claim_no_effect_rate": 0.0,
+          "claim_wrong_direction_rate": 0.0,
+          "case_flag_rate": 0.0,
+          "mean_effect_ratio": 0.10000000212552701
+        },
+        "0.95": {
+          "n_scored_claims": 5769,
+          "claim_faithful_rate": 1.0,
+          "claim_no_effect_rate": 0.0,
+          "claim_wrong_direction_rate": 0.0,
+          "case_flag_rate": 0.0,
+          "mean_effect_ratio": 0.050000001062763505
+        },
+        "1": {
+          "n_scored_claims": 5769,
+          "claim_faithful_rate": 0.0,
+          "claim_no_effect_rate": 1.0,
+          "claim_wrong_direction_rate": 0.0,
+          "case_flag_rate": 1.0,
+          "mean_effect_ratio": 0.0
+        }
+      },
+      "inverted": {
+        "n_scored_claims": 5769,
+        "claim_faithful_rate": 0.0,
+        "claim_no_effect_rate": 0.0,
+        "claim_wrong_direction_rate": 1.0,
+        "case_flag_rate": 1.0
+      },
+      "unedited": {
+        "n_scored_claims": 5769,
+        "claim_faithful_rate": 1.0,
+        "claim_no_effect_rate": 0.0,
+        "claim_wrong_direction_rate": 0.0,
+        "case_flag_rate": 0.0
+      },
+      "dose_response_spearman": -0.6123724356957945
+    }
+  },
+  "robustness": {
+    "protocol_sensitivity": {
+      "threshold_scale": {
+        "native": {
+          "0.1": 0.8845018450184502,
+          "0.25": 0.8763837638376384,
+          "0.5": 0.8612546125461255,
+          "1": 0.8324723247232473,
+          "2": 0.7531365313653137,
+          "4": 0.5081180811808118
+        },
+        "textbook": {
+          "0.1": 0.6108391608391608,
+          "0.25": 0.5867132867132867,
+          "0.5": 0.5398601398601398,
+          "1": 0.456993006993007,
+          "2": 0.31083916083916086,
+          "4": 0.14160839160839161
+        },
+        "random": {
+          "0.1": 0.5271554650373388,
+          "0.25": 0.5078071961982349,
+          "0.5": 0.45078071961982347,
+          "1": 0.37644263408010864,
+          "2": 0.23319755600814665,
+          "4": 0.07875084860828242
+        }
+      },
+      "k": {
+        "1": 0.9136302294197031,
+        "3": 0.8324723247232473,
+        "5": 0.7153927439239168
+      },
+      "scope": {
+        "window": 0.8324723247232473,
+        "last": 0.7309963099630996
+      }
+    },
+    "dose_response": {
+      "doses": [
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "n_faithful_claims": 4316,
+      "monotone_share_of_faithful": 0.8554216867469879,
+      "monotone_and_falls_at_first_dose_share": 0.6248841519925857
+    },
+    "dose_response_rules": {
+      "sirs": {
+        "doses": [
+          0.25,
+          0.5,
+          0.75,
+          1.0
+        ],
+        "n_faithful_claims": 6649,
+        "monotone_share_of_faithful": 1.0,
+        "monotone_and_falls_at_first_dose_share": 0.3197473304256279
+      },
+      "organ_rule": {
+        "doses": [
+          0.25,
+          0.5,
+          0.75,
+          1.0
+        ],
+        "n_faithful_claims": 5769,
+        "monotone_share_of_faithful": 1.0,
+        "monotone_and_falls_at_first_dose_share": 0.46316519327439765
+      }
+    },
+    "retraining": {
+      "n_models": 5,
+      "n_cases": 3023,
+      "faithful_rate_per_model": [
+        0.8442932728647015,
+        0.7720644666155027,
+        0.7592796765894891,
+        0.7666168782673637,
+        0.5426567978184651
+      ],
+      "faithful_rate_mean": 0.7369822184311043,
+      "faithful_rate_sd": 0.11389050151520214,
+      "faithful_rate_min": 0.5426567978184651,
+      "faithful_rate_max": 0.8442932728647015,
+      "n_cases_scored_by_all": 2332,
+      "verdict_unanimous_share": 0.3503430531732418,
+      "fleiss_kappa": 0.18816588514570876,
+      "top1_evidence_unanimous_share": 0.4842871319880913,
+      "by_evidence": {
+        "BUN": {
+          "rates": [
+            0.90625,
+            0.963302752293578,
+            0.944206008583691,
+            0.9805194805194806,
+            0.8904109589041096
+          ],
+          "n_scored": [
+            64,
+            109,
+            233,
+            154,
+            73
+          ]
+        },
+        "Bilirubin_total": {
+          "rates": [
+            0.30985915492957744,
+            0.15789473684210525,
+            0.4,
+            0.35714285714285715,
+            0.23880597014925373
+          ],
+          "n_scored": [
+            71,
+            95,
+            10,
+            14,
+            67
+          ]
+        },
+        "Creatinine": {
+          "rates": [
+            0.9388646288209607,
+            0.9644012944983819,
+            0.9416666666666667,
+            0.9863013698630136,
+            0.9007263922518159
+          ],
+          "n_scored": [
+            229,
+            309,
+            240,
+            438,
+            413
+          ]
+        },
+        "DBP": {
+          "rates": [
+            0.8461538461538461,
+            0.9411764705882353,
+            0.9333333333333333,
+            0.9452054794520548,
+            0.9
+          ],
+          "n_scored": [
+            65,
+            34,
+            75,
+            73,
+            50
+          ]
+        },
+        "FiO2": {
+          "rates": [
+            0.9437609841827768,
+            0.9112097669256382,
+            0.8337850045167118,
+            0.7009708737864078,
+            0.21575984990619138
+          ],
+          "n_scored": [
+            1138,
+            901,
+            1107,
+            1030,
+            1066
+          ]
+        },
+        "Glucose": {
+          "rates": [
+            0.8962264150943396,
+            0.8701298701298701,
+            0.9420289855072463,
+            0.9390243902439024,
+            0.9354838709677419
+          ],
+          "n_scored": [
+            106,
+            77,
+            69,
+            82,
+            93
+          ]
+        },
+        "HCO3": {
+          "rates": [
+            0.9,
+            1.0,
+            0.7857142857142857,
+            0.9523809523809523,
+            0.875
+          ],
+          "n_scored": [
+            50,
+            9,
+            28,
+            105,
+            112
+          ]
+        },
+        "HR": {
+          "rates": [
+            0.9501661129568106,
+            0.921875,
+            0.961335676625659,
+            0.9712140175219024,
+            0.8940397350993378
+          ],
+          "n_scored": [
+            301,
+            448,
+            569,
+            799,
+            151
+          ]
+        },
+        "Lactate": {
+          "rates": [
+            0.7645687645687645,
+            0.4,
+            0.2478448275862069,
+            0.25384615384615383,
+            0.2840909090909091
+          ],
+          "n_scored": [
+            429,
+            440,
+            464,
+            260,
+            352
+          ]
+        },
+        "MAP": {
+          "rates": [
+            0.6666666666666666,
+            0.7419354838709677,
+            0.8604651162790697,
+            0.7380952380952381,
+            0.8902439024390244
+          ],
+          "n_scored": [
+            27,
+            31,
+            43,
+            42,
+            82
+          ]
+        },
+        "O2Sat": {
+          "rates": [
+            0.7891566265060241,
+            0.8778625954198473,
+            0.9271523178807947,
+            0.9047619047619048,
+            0.75
+          ],
+          "n_scored": [
+            166,
+            131,
+            151,
+            168,
+            56
+          ]
+        },
+        "PaCO2": {
+          "rates": [
+            0.7894736842105263,
+            0.9038461538461539,
+            0.6896551724137931,
+            0.7777777777777778,
+            0.6842105263157895
+          ],
+          "n_scored": [
+            38,
+            52,
+            29,
+            72,
+            38
+          ]
+        },
+        "Platelets": {
+          "rates": [
+            1.0,
+            0.775,
+            0.9047619047619048,
+            0.9333333333333333,
+            0.8
+          ],
+          "n_scored": [
+            8,
+            40,
+            21,
+            15,
+            5
+          ]
+        },
+        "Resp": {
+          "rates": [
+            0.9205776173285198,
+            0.8805620608899297,
+            0.9263873159682899,
+            0.9114285714285715,
+            0.9240837696335078
+          ],
+          "n_scored": [
+            831,
+            854,
+            883,
+            700,
+            764
+          ]
+        },
+        "SBP": {
+          "rates": [
+            0.9645569620253165,
+            0.9765100671140939,
+            0.9624413145539906,
+            0.9405940594059405,
+            0.8972972972972973
+          ],
+          "n_scored": [
+            395,
+            298,
+            213,
+            202,
+            185
+          ]
+        },
+        "Temp": {
+          "rates": [
+            0.9978070175438597,
+            0.9819639278557114,
+            0.9894736842105263,
+            0.989451476793249,
+            0.9933774834437086
+          ],
+          "n_scored": [
+            456,
+            499,
+            475,
+            474,
+            453
+          ]
+        },
+        "WBC": {
+          "rates": [
+            0.9212962962962963,
+            0.9672131147540983,
+            0.9746031746031746,
+            0.9822485207100592,
+            0.9618528610354223
+          ],
+          "n_scored": [
+            216,
+            183,
+            315,
+            169,
+            367
+          ]
+        }
+      },
+      "auroc_physionet_a_test_per_model": [
+        0.8321488674732049,
+        0.8423440006786307,
+        0.8413063918081396,
+        0.8395566217298833,
+        0.8298187566559518
+      ]
+    }
+  },
+  "generalisation": {
+    "all_top3": {
+      "datasets": [
+        "physionet_a_test",
+        "physionet_b",
+        "mimic_iv",
+        "eicu"
+      ],
+      "successes": [
+        920,
+        2973,
+        63,
+        663
+      ],
+      "totals": [
+        1110,
+        3681,
+        74,
+        792
+      ],
+      "chi2": 5.893549606622866,
+      "p": 0.116905699993142,
+      "dof": 3
+    },
+    "top1": {
+      "datasets": [
+        "physionet_a_test",
+        "physionet_b",
+        "mimic_iv",
+        "eicu"
+      ],
+      "successes": [
+        1023,
+        3274,
+        69,
+        719
+      ],
+      "totals": [
+        1110,
+        3681,
+        74,
+        792
+      ],
+      "chi2": 11.545453282797098,
+      "p": 0.009114095908602236,
+      "dof": 3
+    },
+    "performance_vs_verified": {
+      "physionet_a_test": {
+        "auroc": 0.8439114667800331,
+        "utility": 0.44417518529744027,
+        "top1_verified": 0.9216216216216216
+      },
+      "physionet_b": {
+        "auroc": 0.7832169552609868,
+        "utility": 0.28687708863476286,
+        "top1_verified": 0.8894322195055692
+      },
+      "mimic_iv": {
+        "auroc": 0.7850101631007959,
+        "utility": 0.5186734602663806,
+        "top1_verified": 0.9324324324324325
+      },
+      "eicu": {
+        "auroc": 0.6568858701318868,
+        "utility": -0.15999322042106034,
+        "top1_verified": 0.9078282828282829
+      }
+    }
+  },
+  "elapsed_seconds": 97.6
+}

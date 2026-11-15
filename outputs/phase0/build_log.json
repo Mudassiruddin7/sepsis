@@ -1,0 +1,34 @@
+{
+ "physionet_a": {
+  "status": "ok",
+  "fingerprint": "aefe126533",
+  "hourly_rows": 790215,
+  "stays": 20336,
+  "minutes": 0.1,
+  "peak_rss_gb": 1.2
+ },
+ "physionet_b": {
+  "status": "ok",
+  "fingerprint": "adc2738cb7",
+  "hourly_rows": 761995,
+  "stays": 20000,
+  "minutes": 0.1,
+  "peak_rss_gb": 1.3
+ },
+ "mimic_iv": {
+  "status": "ok",
+  "fingerprint": "9321f7265c",
+  "hourly_rows": 7383887,
+  "stays": 94444,
+  "minutes": 13.9,
+  "peak_rss_gb": 12.4
+ },
+ "eicu": {
+  "status": "ok",
+  "fingerprint": "5f225acc6f",
+  "hourly_rows": 12167076,
+  "stays": 199646,
+  "minutes": 10.2,
+  "peak_rss_gb": 15.8
+ }
+}

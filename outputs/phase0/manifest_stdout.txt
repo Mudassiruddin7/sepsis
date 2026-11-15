@@ -1,0 +1,8 @@
+physionet_a: present=True
+physionet_b: present=True
+mimic_iv: 10 tables, sha256 all match PhysioNet: True
+eicu: 9 tables, sha256 all match PhysioNet: True
+  mimic_iv rows: admissions=546,028, labevents=158,374,764, microbiologyevents=3,988,224, patients=364,627, prescriptions=20,292,611, chartevents=432,997,491, icustays=94,458, inputevents=10,953,713, outputevents=5,359,395, procedureevents=808,706
+  eicu rows: infusionDrug=4,803,719, lab=39,132,531, medication=7,301,853, microLab=16,996, nurseCharting=151,604,232, patient=200,859, respiratoryCharting=20,168,176, vitalAperiodic=25,075,074, vitalPeriodic=146,671,642
+wrote data/MANIFEST.json
+exit=0

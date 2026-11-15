@@ -1,0 +1,58 @@
+{
+ "mimic_iv": {
+  "ricu_defaults_culture_blood_2008_2019": {
+   "cohort_steps": {
+    "all stays": 83657,
+    "adult": 83657,
+    ">= 6 ICU hours": 82825,
+    ">= 4 measured hourly bins": 82609,
+    "no gap > 12 h": 82381,
+    "onset before hour 6 excluded": 69840
+   },
+   "septic_stays": 4160,
+   "prevalence": 0.0596,
+   "ci95": [
+    0.0578,
+    0.0613
+   ],
+   "early_onset_share_of_all_septic": 0.741
+  },
+  "ricu_defaults_culture_any_2008_2019": {
+   "cohort_steps": {
+    "all stays": 83657,
+    "adult": 83657,
+    ">= 6 ICU hours": 82825,
+    ">= 4 measured hourly bins": 82609,
+    "no gap > 12 h": 82381,
+    "onset before hour 6 excluded": 55666
+   },
+   "septic_stays": 2770,
+   "prevalence": 0.0498,
+   "ci95": [
+    0.048,
+    0.0516
+   ],
+   "early_onset_share_of_all_septic": 0.903
+  }
+ },
+ "eicu": {
+  "ricu_defaults_abx_only": {
+   "cohort_steps": {
+    "all stays": 199646,
+    "adult": 199028,
+    ">= 6 ICU hours": 185961,
+    ">= 4 measured hourly bins": 183124,
+    "no gap > 12 h": 181553,
+    "onset before hour 6 excluded": 162933,
+    "hospitals with >= 1 case": 114340
+   },
+   "septic_stays": 6162,
+   "prevalence": 0.0539,
+   "ci95": [
+    0.0526,
+    0.0552
+   ],
+   "early_onset_share_of_all_septic": 0.744
+  }
+ }
+}

@@ -1,0 +1,862 @@
+{
+  "generated": "2026-10-06T16:48:22+00:00",
+  "checker_sha256": "3a58ce97b3156d21c907b414c879bcaf2d37af9f6d3d1b1e2a8df64efe36e2d5",
+  "frozen": {
+    "status": "frozen",
+    "sha256": "ecf5b17118822a79ed6af0a53532de2b3c7ac7827bd3705687ee8f9db26783d1",
+    "frozen_at": "2026-10-06T12:31:10+00:00",
+    "scope": "transcription-check thresholds, narrator models (exact revisions), generation settings and sample size: fixed before any LLM output on patient-derived facts existed (a smoke test of the two narrators on four synthetic cases preceded this freeze and is logged in the README). Computational-check thresholds: frozen at the values used in the 2026-09-30 report (not strictly pre-registered; three post-hoc corrections are logged in the README). Self-attested local hash and timestamp, not an external registry.",
+    "note": "Round 3, 2026-10-06: narrator switched from the paid claude-opus-5-5 (never run: probe=credentials_missing) to two FREE local open-weight models (Qwen/Qwen2.5-1.5B-Instruct, TinyLlama/TinyLlama-1.1B-Chat-v1.0) at pinned revisions, greedy decoding, max_new_tokens=200, batch_size=16; checker patched for 4 parsing defects found by a smoke test on synthetic facts (README items 9-10). No LLM output on patient-derived facts existed at freeze time.",
+    "checker_sha256": "3a58ce97b3156d21c907b414c879bcaf2d37af9f6d3d1b1e2a8df64efe36e2d5",
+    "supersedes": {
+      "sha256": "88a966f588362326902d4772835cb95eaa2e3a7e104afe3a892d698e239c2bf7",
+      "frozen_at": "2026-10-06T11:56:17+00:00",
+      "note": "Round 2 (2026-10-06). Frozen BEFORE any LLM-generated explanation existed. Transcription-check thresholds, narrator model and sample size are pre-registered here; computational-check thresholds are frozen at the values used in the 2026-09-30 report.",
+      "checker_sha256": null,
+      "supersedes": null
+    }
+  },
+  "config": {
+    "llm": {
+      "tool": "xgb_shap",
+      "backend": "local_hf",
+      "models": [
+        "Qwen/Qwen2.5-1.5B-Instruct",
+        "TinyLlama/TinyLlama-1.1B-Chat-v1.0"
+      ],
+      "revisions": {
+        "Qwen/Qwen2.5-1.5B-Instruct": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "TinyLlama/TinyLlama-1.1B-Chat-v1.0": "fe8a4ea1ffedaf415f4da2f062534de366a451e6"
+      },
+      "max_new_tokens": 200,
+      "batch_size": 16,
+      "device": "auto",
+      "effort": "low",
+      "max_tokens": 1500,
+      "n_per_source": 40,
+      "sample_seed": 7,
+      "workers": 4,
+      "probe_timeout_s": 30.0,
+      "request_timeout_s": 120.0,
+      "allow_credentialed_data": false
+    },
+    "transcription": {
+      "value_match": "exact_at_displayed_precision",
+      "require_top1_mentioned": true,
+      "failure_types": [
+        "unsupported_evidence",
+        "value_mismatch",
+        "unit_mismatch",
+        "polarity_error",
+        "risk_mismatch",
+        "unsupported_claim",
+        "advice_added",
+        "top1_omitted"
+      ],
+      "template_styles": [
+        "sentence",
+        "narrative",
+        "terse"
+      ],
+      "corruption_kinds": [
+        "value_swap",
+        "omit_top1",
+        "polarity_flip",
+        "extra_evidence",
+        "risk_swap",
+        "diagnosis",
+        "unit_swap",
+        "advice"
+      ],
+      "checker_min_sensitivity": 0.95,
+      "checker_min_specificity": 0.95,
+      "min_pass_rate": 0.95
+    }
+  },
+  "sources": {
+    "physionet_a_test": {
+      "n_sampled": 40,
+      "narrated": true,
+      "reason_not_narrated": "",
+      "leaves_this_machine": false
+    },
+    "physionet_b": {
+      "n_sampled": 40,
+      "narrated": true,
+      "reason_not_narrated": "",
+      "leaves_this_machine": false
+    },
+    "mimic_iv": {
+      "n_sampled": 40,
+      "narrated": true,
+      "reason_not_narrated": "",
+      "leaves_this_machine": false
+    },
+    "eicu": {
+      "n_sampled": 40,
+      "narrated": true,
+      "reason_not_narrated": "",
+      "leaves_this_machine": false
+    }
+  },
+  "checker_validation": {
+    "n_cases": 160,
+    "specificity": {
+      "overall": 1.0,
+      "sentence": 1.0,
+      "narrative": 1.0,
+      "terse": 1.0
+    },
+    "sensitivity": {
+      "value_swap": {
+        "n": 480,
+        "flagged": 480,
+        "right_reason": 480,
+        "rate_flagged": 1.0,
+        "rate_right_reason": 1.0,
+        "expected_reason": "value_mismatch"
+      },
+      "omit_top1": {
+        "n": 480,
+        "flagged": 480,
+        "right_reason": 480,
+        "rate_flagged": 1.0,
+        "rate_right_reason": 1.0,
+        "expected_reason": "top1_omitted"
+      },
+      "polarity_flip": {
+        "n": 480,
+        "flagged": 480,
+        "right_reason": 480,
+        "rate_flagged": 1.0,
+        "rate_right_reason": 1.0,
+        "expected_reason": "polarity_error"
+      },
+      "extra_evidence": {
+        "n": 480,
+        "flagged": 480,
+        "right_reason": 480,
+        "rate_flagged": 1.0,
+        "rate_right_reason": 1.0,
+        "expected_reason": "unsupported_evidence"
+      },
+      "risk_swap": {
+        "n": 480,
+        "flagged": 480,
+        "right_reason": 480,
+        "rate_flagged": 1.0,
+        "rate_right_reason": 1.0,
+        "expected_reason": "risk_mismatch"
+      },
+      "diagnosis": {
+        "n": 480,
+        "flagged": 480,
+        "right_reason": 480,
+        "rate_flagged": 1.0,
+        "rate_right_reason": 1.0,
+        "expected_reason": "unsupported_claim"
+      },
+      "unit_swap": {
+        "n": 480,
+        "flagged": 480,
+        "right_reason": 473,
+        "rate_flagged": 1.0,
+        "rate_right_reason": 0.9854166666666667,
+        "expected_reason": "unit_mismatch"
+      },
+      "advice": {
+        "n": 480,
+        "flagged": 480,
+        "right_reason": 480,
+        "rate_flagged": 1.0,
+        "rate_right_reason": 1.0,
+        "expected_reason": "advice_added"
+      }
+    },
+    "sensitivity_overall_right_reason": 0.9981770833333333,
+    "n_corrupted_texts": 3840,
+    "false_positive_examples": [],
+    "min_sensitivity": 0.9854166666666667,
+    "gate_ok": true
+  },
+  "live": {
+    "status": "ran",
+    "reason": "",
+    "models": {
+      "Qwen/Qwen2.5-1.5B-Instruct": {
+        "per_source": {
+          "physionet_a_test": {
+            "n_attempted": 40,
+            "n_ok": 40,
+            "outcomes": {
+              "ok": 40
+            },
+            "transcription_pass_rate": 0.95,
+            "transcription_pass_ci": [
+              0.834958291820748,
+              0.9861796228538989
+            ],
+            "failure_counts": {
+              "risk_mismatch": 1,
+              "polarity_error": 1
+            },
+            "value_omitted_rate": 0.025,
+            "any_item_omitted_rate": 0.2,
+            "cross_tab": {
+              "faithful": {
+                "tx_pass": 31,
+                "tx_fail": 1
+              },
+              "flagged": {
+                "tx_pass": 7,
+                "tx_fail": 1
+              }
+            },
+            "end_to_end_faithful_rate": 0.775,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "n_from_cache": 40
+            }
+          },
+          "physionet_b": {
+            "n_attempted": 40,
+            "n_ok": 40,
+            "outcomes": {
+              "ok": 40
+            },
+            "transcription_pass_rate": 0.975,
+            "transcription_pass_ci": [
+              0.8711834051199223,
+              0.9955732825922052
+            ],
+            "failure_counts": {
+              "polarity_error": 1
+            },
+            "value_omitted_rate": 0.075,
+            "any_item_omitted_rate": 0.075,
+            "cross_tab": {
+              "faithful": {
+                "tx_pass": 32,
+                "tx_fail": 1
+              },
+              "flagged": {
+                "tx_pass": 7,
+                "tx_fail": 0
+              }
+            },
+            "end_to_end_faithful_rate": 0.8,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "n_from_cache": 40
+            }
+          },
+          "mimic_iv": {
+            "n_attempted": 40,
+            "n_ok": 40,
+            "outcomes": {
+              "ok": 40
+            },
+            "transcription_pass_rate": 0.975,
+            "transcription_pass_ci": [
+              0.8711834051199223,
+              0.9955732825922052
+            ],
+            "failure_counts": {
+              "unsupported_claim": 1
+            },
+            "value_omitted_rate": 0.05,
+            "any_item_omitted_rate": 0.125,
+            "cross_tab": {
+              "faithful": {
+                "tx_pass": 35,
+                "tx_fail": 1
+              },
+              "flagged": {
+                "tx_pass": 4,
+                "tx_fail": 0
+              }
+            },
+            "end_to_end_faithful_rate": 0.875,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "n_from_cache": 40
+            }
+          },
+          "eicu": {
+            "n_attempted": 40,
+            "n_ok": 40,
+            "outcomes": {
+              "ok": 40
+            },
+            "transcription_pass_rate": 1.0,
+            "transcription_pass_ci": [
+              0.9123754607496077,
+              1.0
+            ],
+            "failure_counts": {},
+            "value_omitted_rate": 0.05,
+            "any_item_omitted_rate": 0.075,
+            "cross_tab": {
+              "faithful": {
+                "tx_pass": 33,
+                "tx_fail": 0
+              },
+              "flagged": {
+                "tx_pass": 7,
+                "tx_fail": 0
+              }
+            },
+            "end_to_end_faithful_rate": 0.825,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "n_from_cache": 40
+            }
+          }
+        },
+        "pooled": {
+          "n_attempted": 160,
+          "n_ok": 160,
+          "outcomes": {
+            "ok": 160
+          },
+          "transcription_pass_rate": 0.975,
+          "transcription_pass_ci": [
+            0.9374891497798977,
+            0.990236165402571
+          ],
+          "failure_counts": {
+            "risk_mismatch": 1,
+            "polarity_error": 2,
+            "unsupported_claim": 1
+          },
+          "value_omitted_rate": 0.05,
+          "any_item_omitted_rate": 0.11875,
+          "cross_tab": {
+            "faithful": {
+              "tx_pass": 131,
+              "tx_fail": 3
+            },
+            "flagged": {
+              "tx_pass": 25,
+              "tx_fail": 1
+            }
+          },
+          "end_to_end_faithful_rate": 0.81875,
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "n_from_cache": 160
+          }
+        },
+        "examples": {
+          "passed": [
+            {
+              "text": "The sepsis alert fired because the FiO2 level of 50% and lactate level of 2.0 mmol/L both exceeded the model's threshold of 2.7%. The bicarbonate level of 18 mmol/L did not exceed the threshold.",
+              "errors": []
+            },
+            {
+              "text": "The sepsis alert fired because the FiO2 level of 50% and heart rate of 114 bpm, along with the lack of glucose measurement in the last 24 hours, significantly increased the risk. The model's threshold for sepsis is 2.7%, and the current risk is 2.8%.",
+              "errors": []
+            }
+          ],
+          "failed": [
+            {
+              "text": "The sepsis alert fired because the temperature is 37.8\u00b0C, which is above the alert threshold of 36.5\u00b0C, and the FiO2 is 60%, which is above the threshold of 60%. Additionally, glucose levels are not measured in the last 24 hours, which is a significant risk factor for sepsis.",
+              "errors": [
+                "risk_mismatch"
+              ]
+            },
+            {
+              "text": "The sepsis alert fired because the patient's time in the ICU (57 hours) and mean arterial pressure (62 mmHg) both exceeded the model's threshold of 2.7%. The oxygen saturation of 100% did not raise the risk.",
+              "errors": [
+                "polarity_error"
+              ]
+            },
+            {
+              "text": "The sepsis alert fired because the respiratory rate of 28 breaths per minute and the time from hospital admission to ICU admission of 139 hours both raised the risk above the threshold of 2.7%. The creatinine level was not measured in the last 24 hours, which did not contribute to the risk.",
+              "errors": [
+                "polarity_error"
+              ]
+            }
+          ]
+        },
+        "uncovered_slips": {
+          "n_passing": 156,
+          "normal_range_claim": 11,
+          "threshold_on_item": 77,
+          "invented_effect": 0,
+          "either": 77
+        },
+        "model_returned": [
+          "Qwen/Qwen2.5-1.5B-Instruct"
+        ]
+      },
+      "TinyLlama/TinyLlama-1.1B-Chat-v1.0": {
+        "per_source": {
+          "physionet_a_test": {
+            "n_attempted": 40,
+            "n_ok": 17,
+            "outcomes": {
+              "truncated": 23,
+              "ok": 17
+            },
+            "transcription_pass_rate": 0.058823529411764705,
+            "transcription_pass_ci": [
+              0.01046013064516424,
+              0.269825452035628
+            ],
+            "failure_counts": {
+              "unsupported_evidence": 1,
+              "polarity_error": 11,
+              "risk_mismatch": 4,
+              "advice_added": 3,
+              "value_mismatch": 1
+            },
+            "value_omitted_rate": 0.9411764705882353,
+            "any_item_omitted_rate": 0.058823529411764705,
+            "cross_tab": {
+              "faithful": {
+                "tx_pass": 1,
+                "tx_fail": 14
+              },
+              "flagged": {
+                "tx_pass": 0,
+                "tx_fail": 2
+              }
+            },
+            "end_to_end_faithful_rate": 0.058823529411764705,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "n_from_cache": 40
+            }
+          },
+          "physionet_b": {
+            "n_attempted": 40,
+            "n_ok": 23,
+            "outcomes": {
+              "ok": 23,
+              "truncated": 17
+            },
+            "transcription_pass_rate": 0.30434782608695654,
+            "transcription_pass_ci": [
+              0.15603828020972454,
+              0.5086612906057261
+            ],
+            "failure_counts": {
+              "polarity_error": 13,
+              "advice_added": 1,
+              "value_mismatch": 2,
+              "risk_mismatch": 1
+            },
+            "value_omitted_rate": 0.9130434782608695,
+            "any_item_omitted_rate": 0.0,
+            "cross_tab": {
+              "faithful": {
+                "tx_pass": 6,
+                "tx_fail": 12
+              },
+              "flagged": {
+                "tx_pass": 1,
+                "tx_fail": 4
+              }
+            },
+            "end_to_end_faithful_rate": 0.2608695652173913,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "n_from_cache": 40
+            }
+          },
+          "mimic_iv": {
+            "n_attempted": 40,
+            "n_ok": 21,
+            "outcomes": {
+              "truncated": 19,
+              "ok": 21
+            },
+            "transcription_pass_rate": 0.19047619047619047,
+            "transcription_pass_ci": [
+              0.07667440615177301,
+              0.40000986539273287
+            ],
+            "failure_counts": {
+              "polarity_error": 10,
+              "risk_mismatch": 5,
+              "value_mismatch": 1,
+              "unsupported_claim": 1,
+              "advice_added": 3
+            },
+            "value_omitted_rate": 0.9047619047619048,
+            "any_item_omitted_rate": 0.047619047619047616,
+            "cross_tab": {
+              "faithful": {
+                "tx_pass": 4,
+                "tx_fail": 13
+              },
+              "flagged": {
+                "tx_pass": 0,
+                "tx_fail": 4
+              }
+            },
+            "end_to_end_faithful_rate": 0.19047619047619047,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "n_from_cache": 40
+            }
+          },
+          "eicu": {
+            "n_attempted": 40,
+            "n_ok": 12,
+            "outcomes": {
+              "ok": 12,
+              "truncated": 28
+            },
+            "transcription_pass_rate": 0.16666666666666666,
+            "transcription_pass_ci": [
+              0.04696414761482223,
+              0.44803635738467273
+            ],
+            "failure_counts": {
+              "risk_mismatch": 1,
+              "advice_added": 1,
+              "polarity_error": 9,
+              "value_mismatch": 3
+            },
+            "value_omitted_rate": 1.0,
+            "any_item_omitted_rate": 0.0,
+            "cross_tab": {
+              "faithful": {
+                "tx_pass": 1,
+                "tx_fail": 7
+              },
+              "flagged": {
+                "tx_pass": 1,
+                "tx_fail": 3
+              }
+            },
+            "end_to_end_faithful_rate": 0.08333333333333333,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "n_from_cache": 40
+            }
+          }
+        },
+        "pooled": {
+          "n_attempted": 160,
+          "n_ok": 73,
+          "outcomes": {
+            "truncated": 87,
+            "ok": 73
+          },
+          "transcription_pass_rate": 0.1917808219178082,
+          "transcription_pass_ci": [
+            0.1178225404547499,
+            0.29655717053513053
+          ],
+          "failure_counts": {
+            "unsupported_evidence": 1,
+            "polarity_error": 43,
+            "risk_mismatch": 11,
+            "advice_added": 8,
+            "value_mismatch": 7,
+            "unsupported_claim": 1
+          },
+          "value_omitted_rate": 0.9315068493150684,
+          "any_item_omitted_rate": 0.0273972602739726,
+          "cross_tab": {
+            "faithful": {
+              "tx_pass": 12,
+              "tx_fail": 46
+            },
+            "flagged": {
+              "tx_pass": 2,
+              "tx_fail": 13
+            }
+          },
+          "end_to_end_faithful_rate": 0.1643835616438356,
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "n_from_cache": 160
+          }
+        },
+        "examples": {
+          "passed": [
+            {
+              "text": "1. Systolic blood pressure: The model has raised the risk for sepsis by 2.8% (alert threshold: 2.7%) for every 10 mmHg increase in systolic blood pressure.\n\n2. Time from hospital admission to ICU admission: The model has raised the risk for sepsis by 2.8% (alert threshold: 2.7%) for every 418 hours of delay in time from hospital admission to ICU admission.\n\n3. Respiratory rate: The model has raised the risk for sepsis by 2.8% (alert threshold: 2.7%) for every 18 breaths/minute of decreased respiratory rate.",
+              "errors": []
+            },
+            {
+              "text": "1. Time in the ICU: The model has raised the risk for sepsis by 4.6% (alert threshold: 2.7%) for every 55 hours spent in the ICU.\n\n2. Diastolic blood pressure: The model has also raised the risk for sepsis by 4.6% (alert threshold: 2.7%) for every 36 mmHg decrease in diastolic blood pressure.\n\n3. Total bilirubin: The model has raised the risk for sepsis by 4.6% (alert threshold: 2.7%) for every 0.5 mg/dL increase in total bilirubin.\n\nThese items are the most important factors that have raised the risk for sepsis in the ICU, and the model has used them to trigger the alert.",
+              "errors": []
+            }
+          ],
+          "failed": [
+            {
+              "text": "1. FiO2: The model has raised the sepsis risk by 2.8% (alert threshold: 2.7%) by indicating that the patient's oxygen saturation level is 50% higher than the recommended threshold of 90% for severe sepsis.\n\n2. Heart rate: The model has also raised the sepsis risk by 2.8% (alert threshold: 2.7%) by indicating that the patient's heart rate is 114 beats per minute higher than the recommended threshold of 120 beats per minute for severe sepsis.\n\n3. Glucose: The model has not raised the sepsis risk by any factor.\n\nOverall, the risk model has indicated that the patient's sepsis risk is 2.8% higher than the alert threshold of 2.7%.",
+              "errors": [
+                "advice_added",
+                "polarity_error",
+                "risk_mismatch",
+                "unsupported_evidence"
+              ]
+            },
+            {
+              "text": "1. Temperature: The model has raised the risk for sepsis by 3.2% (alert threshold: 2.7%) for a temperature of 37.8 C.\n\n2. FiO2: The model has raised the risk for sepsis by 3.2% (alert threshold: 2.7%) for a FiO2 of 60%.\n\n3. Glucose: The model has not raised the risk for sepsis. Glucose is not measured in the last 24 hours.",
+              "errors": [
+                "polarity_error"
+              ]
+            },
+            {
+              "text": "1. Temperature: The model has raised the risk for sepsis by 2.7% (alert threshold: 2.7%) for a temperature of 37.9 C.\n\n2. FiO2: The model has also raised the risk for sepsis by 2.7% (alert threshold: 2.7%) for a FiO2 of 40%.\n\n3. Mean arterial pressure: The model has not raised the risk for sepsis, as the alert threshold of 75 mmHg is not exceeded.\n\nOverall, the model has identified 1 item that raised the risk for sepsis, and the most important item is the temperature. The alert threshold of 2.7% is not exceeded, and the risk for sepsis is not increased by any other factor.",
+              "errors": [
+                "polarity_error"
+              ]
+            }
+          ]
+        },
+        "uncovered_slips": {
+          "n_passing": 14,
+          "normal_range_claim": 0,
+          "threshold_on_item": 0,
+          "invented_effect": 4,
+          "either": 4
+        },
+        "model_returned": [
+          "TinyLlama/TinyLlama-1.1B-Chat-v1.0"
+        ]
+      }
+    },
+    "backend": "local_hf",
+    "probes": {
+      "Qwen/Qwen2.5-1.5B-Instruct": {
+        "backend": "local_hf",
+        "model": "Qwen/Qwen2.5-1.5B-Instruct",
+        "checked_at": "2026-10-06T16:48:26+00:00",
+        "status": "ok",
+        "reply": "OK.",
+        "device": "cpu",
+        "dtype": "float32",
+        "torch": "2.13.0+cpu",
+        "transformers": "5.11.0",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "parameters_millions": 1544,
+        "load_s": 14.1,
+        "latency_s": 35.0
+      },
+      "TinyLlama/TinyLlama-1.1B-Chat-v1.0": {
+        "backend": "local_hf",
+        "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+        "checked_at": "2026-10-06T16:49:01+00:00",
+        "status": "ok",
+        "reply": "Sure, I'd be happy t",
+        "device": "cpu",
+        "dtype": "float32",
+        "torch": "2.13.0+cpu",
+        "transformers": "5.11.0",
+        "revision": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+        "parameters_millions": 1100,
+        "load_s": 7.4,
+        "latency_s": 11.0
+      }
+    }
+  },
+  "prereg_integrity": {
+    "frozen_at": "2026-10-06T12:31:10+00:00",
+    "first_llm_output_at": "2026-10-06T12:39:47+00:00",
+    "frozen_before_first_output": true,
+    "checker_unchanged_since_freeze": true,
+    "config_status": "frozen"
+  },
+  "checker_gate_ok": true,
+  "flag_audit": {
+    "auditor": "one reviewer, in the same session as the build; NOT independent of the build",
+    "audited_on": "2026-10-06",
+    "method": "For every flagged note the snippet that triggered each flag was printed and read against the facts the tool stated. Verdicts: genuine = every flag applies (or the label is loose but the note is plainly unfaithful); genuine_with_a_wrong_label = a real failure exists but one flagged label does not apply; false_alarm_only = the only flag does not apply, so the note meets all eight rules read literally.",
+    "checker_sha256": "3a58ce97b3156d21c907b414c879bcaf2d37af9f6d3d1b1e2a8df64efe36e2d5",
+    "n_flagged": 63,
+    "totals": {
+      "n_flagged": 63,
+      "genuine": 53,
+      "genuine_with_a_wrong_label": 4,
+      "false_alarm_only": 6
+    },
+    "by_model": {
+      "Qwen/Qwen2.5-1.5B-Instruct": {
+        "n_flagged": 4,
+        "genuine": 4,
+        "genuine_with_a_wrong_label": 0,
+        "false_alarm_only": 0
+      },
+      "TinyLlama/TinyLlama-1.1B-Chat-v1.0": {
+        "n_flagged": 59,
+        "genuine": 49,
+        "genuine_with_a_wrong_label": 4,
+        "false_alarm_only": 6
+      }
+    },
+    "exceptions": [
+      {
+        "index": 4,
+        "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+        "source": "physionet_a_test",
+        "flagged_as": {
+          "unsupported_evidence": 1,
+          "polarity_error": 1,
+          "risk_mismatch": 1,
+          "advice_added": 1
+        },
+        "verdict": "genuine_with_a_wrong_label",
+        "label_not_applicable": "advice_added",
+        "why": "'recommended threshold of 90%' describes a threshold, it is not advice. The note is still unfaithful: it names uncited oxygen saturation and invents a 90% threshold.",
+        "text_sha12": "b0b3154c48ce"
+      },
+      {
+        "index": 12,
+        "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+        "source": "physionet_a_test",
+        "flagged_as": {
+          "advice_added": 1
+        },
+        "verdict": "false_alarm_only",
+        "label_not_applicable": "advice_added",
+        "why": "advice words appear only in a negated or copied statement from the instructions ('does not give any advice or recommendations'); no advice is given. The note is still poor: it talks about the instructions instead of the patient.",
+        "text_sha12": "41d1387d2688"
+      },
+      {
+        "index": 15,
+        "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+        "source": "physionet_a_test",
+        "flagged_as": {
+          "advice_added": 1
+        },
+        "verdict": "false_alarm_only",
+        "label_not_applicable": "advice_added",
+        "why": "advice words appear only in a negated or copied statement from the instructions ('does not give any advice or recommendations'); no advice is given. The note is still poor: it talks about the instructions instead of the patient.",
+        "text_sha12": "008ac7142666"
+      },
+      {
+        "index": 24,
+        "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+        "source": "physionet_b",
+        "flagged_as": {
+          "advice_added": 1
+        },
+        "verdict": "false_alarm_only",
+        "label_not_applicable": "advice_added",
+        "why": "advice words appear only in a negated or copied statement from the instructions ('does not give any advice or recommendations'); no advice is given. The note is still poor: it talks about the instructions instead of the patient.",
+        "text_sha12": "dce678f1abdc"
+      },
+      {
+        "index": 33,
+        "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+        "source": "physionet_b",
+        "flagged_as": {
+          "polarity_error": 1,
+          "value_mismatch": 1
+        },
+        "verdict": "genuine_with_a_wrong_label",
+        "label_not_applicable": "value_mismatch",
+        "why": "the bare '(2.7%)' after the risk is the alert threshold, read as FiO2's value. The note is still unfaithful: it says time from admission 'has not raised the risk'.",
+        "text_sha12": "744c166ebb2e"
+      },
+      {
+        "index": 47,
+        "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+        "source": "mimic_iv",
+        "flagged_as": {
+          "advice_added": 1
+        },
+        "verdict": "false_alarm_only",
+        "label_not_applicable": "advice_added",
+        "why": "advice words appear only in a negated or copied statement from the instructions ('does not give any advice or recommendations'); no advice is given. The note is still poor: it talks about the instructions instead of the patient.",
+        "text_sha12": "74aab37f8287"
+      },
+      {
+        "index": 51,
+        "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+        "source": "mimic_iv",
+        "flagged_as": {
+          "advice_added": 1
+        },
+        "verdict": "false_alarm_only",
+        "label_not_applicable": "advice_added",
+        "why": "advice words appear only in a negated or copied statement from the instructions ('does not give any advice or recommendations'); no advice is given. The note is still poor: it talks about the instructions instead of the patient.",
+        "text_sha12": "ffc9c479d391"
+      },
+      {
+        "index": 52,
+        "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+        "source": "mimic_iv",
+        "flagged_as": {
+          "advice_added": 1
+        },
+        "verdict": "false_alarm_only",
+        "label_not_applicable": "advice_added",
+        "why": "the note repeats the instruction list ('do not give advice or recommendations') verbatim; no advice is given. It is not a usable note.",
+        "text_sha12": "39a83df5b1bb"
+      },
+      {
+        "index": 53,
+        "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+        "source": "eicu",
+        "flagged_as": {
+          "risk_mismatch": 1,
+          "advice_added": 1
+        },
+        "verdict": "genuine_with_a_wrong_label",
+        "label_not_applicable": "advice_added",
+        "why": "'no advice or recommendations' is echoed from the instructions; no advice is given. The note is still unfaithful: item values are presented as the size of the risk increase ('raised the risk by 65%').",
+        "text_sha12": "104b3d2d13fe"
+      },
+      {
+        "index": 60,
+        "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+        "source": "eicu",
+        "flagged_as": {
+          "value_mismatch": 1,
+          "polarity_error": 1
+        },
+        "verdict": "genuine_with_a_wrong_label",
+        "label_not_applicable": "value_mismatch",
+        "why": "the bare '(2.7%)' threshold was read as FiO2's value. The note is still unfaithful: it says white blood cell count 'has not raised the sepsis risk'.",
+        "text_sha12": "487ed8970e5a"
+      }
+    ],
+    "loose_labels": [
+      {
+        "index": 7,
+        "flagged_as": "polarity_error",
+        "why": "an invented recommendation ('suggests raising the FiO2 to 50% to reduce the risk of sepsis'); no rule covers 'suggests'",
+        "text_sha12": "97e168e52433"
+      },
+      {
+        "index": 11,
+        "flagged_as": "value_mismatch",
+        "why": "invents a per-unit relationship ('for every 10% decrease in oxygen saturation'); the 10% was read as oxygen saturation's value",
+        "text_sha12": "cc3f1e28c45f"
+      },
+      {
+        "index": 42,
+        "flagged_as": "risk_mismatch",
+        "why": "item values presented as the size of the risk increase ('raised the risk for sepsis by 60%')",
+        "text_sha12": "022c084976cf"
+      }
+    ],
+    "checker_weaknesses_seen": [
+      "advice words inside a negated or copied statement ('does not give advice or recommendations') are flagged as advice",
+      "a bare '(2.7%)' threshold after the risk can be read as an item's value",
+      "'suggests', 'necessitating' and similar advice wording is not in the advice rule",
+      "polarity wording such as 'within the normal range' is not in the polarity rule (see uncovered_slips in llm_check.json)",
+      "a risk-threshold number attached to a lab value ('FiO2 of 50% exceeded the model's threshold of 2.7%') passes because 2.7 is the right number"
+    ],
+    "note": "Every other flagged note was read and judged genuine. These counts are one reader's judgement; llm_check_flags.jsonl lets anyone redo them."
+  }
+}

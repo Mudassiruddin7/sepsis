@@ -1,0 +1,8 @@
+{
+  "file": "preregistration.yaml",
+  "sha256": "4beba2e378a77609ed5a1ef54cce00a29e35704081c85c74cd494444b6a2e033",
+  "frozen_yaml_sha256": "8198c983ef7be9b964f08c5f15bd3f05f0b2648b0a6802c7e17ba49358eb9f12",
+  "frozen_at": "2026-11-15T11:26:33Z",
+  "git_tag": "prereg-v1",
+  "note": "Frozen before any model was applied to full MIMIC-IV 3.1 or eICU-CRD 2.0. Any later change is logged by name in the README changelog with before/after numbers."
+}

@@ -1,0 +1,35 @@
+[16:49:38] preparing training data (PhysioNet A train/val patients)
+[16:52:40] trained: xgb_full thr=0.0266 (5.6s), xgb_nomeas thr=0.0242 (4.4s), xgb_measonly thr=0.0284 (2.6s), lr_coef thr=0.0270 (5.2s), gru_ig thr=0.0280 (150.5s)
+[16:52:41] physionet_a_val: 3050 stays -> 3013 after cohort rules, 115167 hourly rows
+[16:52:46]   xgb_full     physionet_a_val  alerts=300 (5s)
+[16:52:46]   xgb_nomeas   physionet_a_val  alerts=300 (6s)
+[16:52:46]   xgb_measonly physionet_a_val  alerts=300 (6s)
+[16:52:46]   lr_coef      physionet_a_val  alerts=300 (6s)
+[16:52:47]   gru_ig       physionet_a_val  alerts=300 (7s)
+[16:52:47]   sirs         physionet_a_val  alerts=300 (7s)
+[16:52:47]   organ_rule   physionet_a_val  alerts=300 (7s)
+[16:52:48] mimic_iv_demo: 140 stays -> 111 after cohort rules, 6865 hourly rows
+[16:52:49]   xgb_full     mimic_iv_demo    alerts=55 (2s)
+[16:52:50]   xgb_nomeas   mimic_iv_demo    alerts=61 (3s)
+[16:52:50]   xgb_measonly mimic_iv_demo    alerts=51 (3s)
+[16:52:50]   lr_coef      mimic_iv_demo    alerts=57 (3s)
+[16:52:50]   gru_ig       mimic_iv_demo    alerts=59 (3s)
+[16:52:50]   sirs         mimic_iv_demo    alerts=99 (3s)
+[16:52:51]   organ_rule   mimic_iv_demo    alerts=47 (3s)
+[16:52:58] eicu_demo: 2508 stays -> 433 after cohort rules, 24454 hourly rows
+[16:53:00]   xgb_full     eicu_demo        alerts=183 (8s)
+[16:53:00]   xgb_nomeas   eicu_demo        alerts=201 (8s)
+[16:53:00]   xgb_measonly eicu_demo        alerts=172 (8s)
+[16:53:00]   lr_coef      eicu_demo        alerts=136 (8s)
+[16:53:01]   gru_ig       eicu_demo        alerts=233 (9s)
+[16:53:01]   sirs         eicu_demo        alerts=269 (9s)
+[16:53:01]   organ_rule   eicu_demo        alerts=133 (9s)
+[16:53:07] controls: known-answer model edits, dose-response
+[16:53:13]   E4 xgb_full retrain 1/2 (4s)
+[16:53:17]   E4 xgb_full retrain 2/2 (8s)
+[16:53:20]   E4 lr_coef retrain 1/2 (3s)
+[16:53:25]   E4 lr_coef retrain 2/2 (8s)
+[16:54:30]   E4 gru_ig retrain 1/2 (65s)
+[16:55:35]   E4 gru_ig retrain 2/2 (130s)
+[16:55:35] done in 357.2s -> .\outputs\study_dryrun\run_info.json
+exit=0

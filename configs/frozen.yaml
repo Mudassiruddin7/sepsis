@@ -1,0 +1,108 @@
+# glassbox FROZEN protocol thresholds (see src/glassbox/frozen.py and README "Changes made after seeing results").
+#
+# Scope of the freeze (also written into configs/frozen.lock.json, the report and the README):
+#   - llm.* and transcription.*: PRE-REGISTERED - fixed before any LLM-generated explanation on patient-derived facts existed.
+#     Narrators: two FREE open-weight models run locally (backend local_hf), at exact pinned Hugging Face revisions.
+#     (A smoke test of both on four synthetic cases preceded this freeze; it is logged in the README.)
+#   - verify.*, tool.*, sepsis3.*, report.* : FROZEN at the values already used in the 2026-09-30 report. They were NOT strictly
+#     pre-registered: three were corrected after results were seen (logged in the README).
+#   - paths are environment, not protocol, and are not frozen.
+# Self-attested (local SHA-256 + timestamp in frozen.lock.json, which also records the checker's code hash and the lock it superseded);
+# there is no external registry entry.
+# Editing this file breaks the lock: `python -m glassbox all` will refuse to run until you restore it or `freeze --force` and log the change.
+sepsis3:
+  label_hours_before_onset: 6
+  sofa_window_before_h: 24
+  sofa_window_after_h: 12
+  abx_first_culture_within_h: 24
+  culture_first_abx_within_h: 72
+  pre_icu_lookback_h: 24
+  abx_routes:
+  - IV
+  - IV DRIP
+  culture_types: blood
+  eicu_infection_rule: abx_only
+  baseline_sofa: 0
+  rule: ricu
+  ricu_sofa_before_h: 48
+  ricu_sofa_after_h: 24
+tool:
+  window_hours: 24
+  train_frac: 0.7
+  val_frac: 0.15
+  neg_subsample: 1.0
+  n_estimators: 400
+  max_depth: 5
+  learning_rate: 0.05
+  use_context_features: true
+  device: cpu
+verify:
+  k_claims: 3
+  min_effect_abs: 0.001
+  min_effect_rel: 0.05
+  scope: window
+  dose_fractions:
+  - 0.25
+  - 0.5
+  - 0.75
+  - 1.0
+  first_alert_only: true
+  min_hours_before_alert: 6
+  max_cases_per_dataset: 20000
+  n_retrain_models: 20
+report:
+  tool_name: xgb_shap
+  intended_use: unspecified
+  min_top1_verified: 0.9
+  max_wrong_direction: 0.02
+  min_scored_share: 0.9
+  n_boot: 2000
+llm:
+  tool: xgb_shap
+  backend: local_hf
+  models:
+  - Qwen/Qwen2.5-1.5B-Instruct
+  - TinyLlama/TinyLlama-1.1B-Chat-v1.0
+  revisions:
+    Qwen/Qwen2.5-1.5B-Instruct: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+    TinyLlama/TinyLlama-1.1B-Chat-v1.0: fe8a4ea1ffedaf415f4da2f062534de366a451e6
+  max_new_tokens: 200
+  batch_size: 16
+  device: auto
+  effort: low
+  max_tokens: 1500
+  n_per_source: 40
+  sample_seed: 7
+  workers: 4
+  probe_timeout_s: 30.0
+  request_timeout_s: 120.0
+  allow_credentialed_data: false
+transcription:
+  value_match: exact_at_displayed_precision
+  require_top1_mentioned: true
+  failure_types:
+  - unsupported_evidence
+  - value_mismatch
+  - unit_mismatch
+  - polarity_error
+  - risk_mismatch
+  - unsupported_claim
+  - advice_added
+  - top1_omitted
+  template_styles:
+  - sentence
+  - narrative
+  - terse
+  corruption_kinds:
+  - value_swap
+  - omit_top1
+  - polarity_flip
+  - extra_evidence
+  - risk_swap
+  - diagnosis
+  - unit_swap
+  - advice
+  checker_min_sensitivity: 0.95
+  checker_min_specificity: 0.95
+  min_pass_rate: 0.95
+seed: 2026

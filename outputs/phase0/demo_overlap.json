@@ -1,0 +1,31 @@
+{
+ "mimic_iv": {
+  "patients": {
+   "demo_n": 100,
+   "full_n": 364627,
+   "demo_also_in_full": 100,
+   "demo_not_in_full": 0
+  },
+  "icu_stays": {
+   "demo_n": 140,
+   "full_n": 94458,
+   "demo_also_in_full": 138,
+   "demo_not_in_full": 2
+  }
+ },
+ "eicu": {
+  "patients": {
+   "demo_n": 1841,
+   "full_n": 139367,
+   "demo_also_in_full": 1841,
+   "demo_not_in_full": 0
+  },
+  "icu_stays": {
+   "demo_n": 2520,
+   "full_n": 200859,
+   "demo_also_in_full": 2520,
+   "demo_not_in_full": 0
+  }
+ },
+ "policy": "Demos are unit-test fixtures only and never enter any reported result, so no patient is counted twice. Overlap is computed on salted SHA-256 hashes of ids inside this process; neither ids nor hashes are stored."
+}

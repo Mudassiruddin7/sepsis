@@ -1,0 +1,35 @@
+# glassbox default configuration.  Every key is optional; omitted keys fall back to the dataclass
+# defaults in src/glassbox/config.py.  Relative paths resolve against the project folder (glassbox/).
+
+paths:
+  physionet2019: ../datasets/physionet-challenge-2019/training                                   # training_setA/ + training_setB/  (open access)
+  mimic_iv: ../datasets/mimic-iv-3.1        # FULL credentialed MIMIC-IV 3.1 (hosp/, icu/; only the tables the loader reads)
+  eicu: ../datasets/eicu-crd-2.0            # FULL credentialed eICU-CRD 2.0 (only the tables the loader reads)
+  mimic_iv_demo: ../datasets/mimic-iv-clinical-database-demo-2.2.zip          # unit-test fixture only, never in results
+  eicu_demo: ../datasets/eicu-collaborative-research-database-demo-2.0.1.zip  # unit-test fixture only, never in results
+  cache: data/cache
+  outputs: outputs
+
+seed: 2026
+
+sepsis3:
+  eicu_infection_rule: abx_only     # demo has cultures for only 64 of 2,520 stays; use abx_and_culture on the full eICU-CRD
+
+tool:
+  neg_subsample: 1.0                # keep every negative hour so risk scores stay calibrated probabilities
+
+verify:
+  k_claims: 3
+  min_effect_abs: 0.001    # floor (must stay far below the ~0.03 alert scale)
+  min_effect_rel: 0.05     # a cited item "moved" the recommendation if normalising it changes the risk by >= 5%
+  scope: window
+  max_cases_per_dataset: 20000
+  n_retrain_models: 20
+
+report:
+  tool_name: xgb_shap
+  intended_use: unspecified   # unspecified | time_critical_alert | non_time_critical_risk_review (selects which FDA branch the report highlights)
+  # placeholder acceptance criteria - set your organisation's own
+  min_top1_verified: 0.90
+  max_wrong_direction: 0.02
+  min_scored_share: 0.90

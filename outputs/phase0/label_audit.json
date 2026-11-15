@@ -1,0 +1,365 @@
+{
+ "min_cell": 10,
+ "datasets": {
+  "physionet_a": {
+   "stays": 20336,
+   "patients": 20336,
+   "septic_stays": 1790,
+   "prevalence_stays": 0.088,
+   "prevalence_ci95": [
+    0.0842,
+    0.092
+   ],
+   "septic_patients_share": 0.088,
+   "icu_hours_q": {
+    "p10": 18.0,
+    "p25": 25.0,
+    "p50": 39.0,
+    "p75": 47.0,
+    "p90": 55.0
+   },
+   "onset_hour_q": {
+    "p10": 6.0,
+    "p25": 13.0,
+    "p50": 34.0,
+    "p75": 77.0,
+    "p90": 137.0
+   },
+   "onset_share_by_hour": {
+    "<= 0 h": 0.0,
+    "<= 6 h": 0.113,
+    "<= 12 h": 0.244,
+    "<= 24 h": 0.416,
+    "<= 48 h": 0.606
+   },
+   "hourly_label_prevalence": 0.0217,
+   "labelled_from_hour_0_share_of_septic": 0.113,
+   "label_rule": "Challenge SepsisLabel (Sepsis-3, as distributed)"
+  },
+  "physionet_b": {
+   "stays": 20000,
+   "patients": 20000,
+   "septic_stays": 1142,
+   "prevalence_stays": 0.0571,
+   "prevalence_ci95": [
+    0.054,
+    0.0604
+   ],
+   "septic_patients_share": 0.0571,
+   "icu_hours_q": {
+    "p10": 17.0,
+    "p25": 23.0,
+    "p50": 38.0,
+    "p75": 47.0,
+    "p90": 54.0
+   },
+   "onset_hour_q": {
+    "p10": 6.0,
+    "p25": 9.0,
+    "p50": 33.5,
+    "p75": 79.0,
+    "p90": 141.0
+   },
+   "onset_share_by_hour": {
+    "<= 0 h": 0.0,
+    "<= 6 h": 0.195,
+    "<= 12 h": 0.299,
+    "<= 24 h": 0.43,
+    "<= 48 h": 0.609
+   },
+   "hourly_label_prevalence": 0.0141,
+   "labelled_from_hour_0_share_of_septic": 0.195,
+   "label_rule": "Challenge SepsisLabel (Sepsis-3, as distributed)"
+  },
+  "mimic_iv": {
+   "stays": 94444,
+   "patients": 65355,
+   "septic_stays": 23574,
+   "prevalence_stays": 0.2496,
+   "prevalence_ci95": [
+    0.2469,
+    0.2524
+   ],
+   "septic_patients_share": 0.2895,
+   "icu_hours_q": {
+    "p10": 18.0,
+    "p25": 27.0,
+    "p50": 48.0,
+    "p75": 93.0,
+    "p90": 191.0
+   },
+   "onset_hour_q": {
+    "p10": -4.5,
+    "p25": 0.0,
+    "p50": 0.6,
+    "p75": 6.0,
+    "p90": 49.8
+   },
+   "onset_share_by_hour": {
+    "<= 0 h": 0.482,
+    "<= 6 h": 0.756,
+    "<= 12 h": 0.796,
+    "<= 24 h": 0.843,
+    "<= 48 h": 0.898
+   },
+   "suspected_infection_share": 0.2813,
+   "hourly_label_prevalence": 0.4147,
+   "rockenschaub_comparable": {
+    "cohort_steps": {
+     "all stays": 94444,
+     "adult": 94444,
+     ">= 6 ICU hours": 93502,
+     ">= 4 measured hourly bins": 93249,
+     "no gap > 12 h": 93005,
+     "onset before hour 6 excluded": 75472
+    },
+    "septic_stays": 5528,
+    "prevalence": 0.0732,
+    "ci95": [
+     0.0714,
+     0.0751
+    ],
+    "early_onset_share_of_all_septic": 0.747
+   },
+   "by_era": {
+    "2008 - 2010": {
+     "stays": 30001,
+     "patients": 17803,
+     "septic_stays": 7765,
+     "prevalence_stays": 0.2588,
+     "prevalence_ci95": [
+      0.2539,
+      0.2638
+     ],
+     "septic_patients_share": 0.3213,
+     "icu_hours_q": {
+      "p10": 17.0,
+      "p25": 26.0,
+      "p50": 46.0,
+      "p75": 86.0,
+      "p90": 176.0
+     },
+     "onset_hour_q": {
+      "p10": -5.1,
+      "p25": 0.0,
+      "p50": 0.3,
+      "p75": 4.0,
+      "p90": 40.0
+     },
+     "onset_share_by_hour": {
+      "<= 0 h": 0.49,
+      "<= 6 h": 0.781,
+      "<= 12 h": 0.823,
+      "<= 24 h": 0.868,
+      "<= 48 h": 0.914
+     },
+     "suspected_infection_share": 0.2911
+    },
+    "2011 - 2013": {
+     "stays": 19475,
+     "patients": 13484,
+     "septic_stays": 4727,
+     "prevalence_stays": 0.2427,
+     "prevalence_ci95": [
+      0.2368,
+      0.2488
+     ],
+     "septic_patients_share": 0.2851,
+     "icu_hours_q": {
+      "p10": 18.0,
+      "p25": 26.0,
+      "p50": 46.0,
+      "p75": 87.0,
+      "p90": 172.0
+     },
+     "onset_hour_q": {
+      "p10": -4.6,
+      "p25": 0.0,
+      "p50": 1.0,
+      "p75": 6.0,
+      "p90": 46.0
+     },
+     "onset_share_by_hour": {
+      "<= 0 h": 0.464,
+      "<= 6 h": 0.753,
+      "<= 12 h": 0.793,
+      "<= 24 h": 0.847,
+      "<= 48 h": 0.905
+     },
+     "suspected_infection_share": 0.2756
+    },
+    "2014 - 2016": {
+     "stays": 18135,
+     "patients": 13181,
+     "septic_stays": 4503,
+     "prevalence_stays": 0.2483,
+     "prevalence_ci95": [
+      0.2421,
+      0.2546
+     ],
+     "septic_patients_share": 0.2834,
+     "icu_hours_q": {
+      "p10": 18.0,
+      "p25": 27.0,
+      "p50": 48.0,
+      "p75": 93.0,
+      "p90": 189.0
+     },
+     "onset_hour_q": {
+      "p10": -3.9,
+      "p25": 0.0,
+      "p50": 0.7,
+      "p75": 6.7,
+      "p90": 49.0
+     },
+     "onset_share_by_hour": {
+      "<= 0 h": 0.479,
+      "<= 6 h": 0.748,
+      "<= 12 h": 0.793,
+      "<= 24 h": 0.836,
+      "<= 48 h": 0.898
+     },
+     "suspected_infection_share": 0.2778
+    },
+    "2017 - 2019": {
+     "stays": 16046,
+     "patients": 12181,
+     "septic_stays": 3915,
+     "prevalence_stays": 0.244,
+     "prevalence_ci95": [
+      0.2374,
+      0.2507
+     ],
+     "septic_patients_share": 0.2687,
+     "icu_hours_q": {
+      "p10": 18.0,
+      "p25": 28.0,
+      "p50": 50.0,
+      "p75": 99.0,
+      "p90": 207.0
+     },
+     "onset_hour_q": {
+      "p10": -4.3,
+      "p25": 0.0,
+      "p50": 0.2,
+      "p75": 7.0,
+      "p90": 59.6
+     },
+     "onset_share_by_hour": {
+      "<= 0 h": 0.498,
+      "<= 6 h": 0.742,
+      "<= 12 h": 0.781,
+      "<= 24 h": 0.828,
+      "<= 48 h": 0.885
+     },
+     "suspected_infection_share": 0.2767
+    },
+    "2020 - 2022": {
+     "stays": 10787,
+     "patients": 8706,
+     "septic_stays": 2664,
+     "prevalence_stays": 0.247,
+     "prevalence_ci95": [
+      0.2389,
+      0.2552
+     ],
+     "septic_patients_share": 0.2697,
+     "icu_hours_q": {
+      "p10": 19.0,
+      "p25": 29.0,
+      "p50": 55.0,
+      "p75": 117.0,
+      "p90": 244.0
+     },
+     "onset_hour_q": {
+      "p10": -4.2,
+      "p25": 0.0,
+      "p50": 1.0,
+      "p75": 11.0,
+      "p90": 72.0
+     },
+     "onset_share_by_hour": {
+      "<= 0 h": 0.472,
+      "<= 6 h": 0.724,
+      "<= 12 h": 0.756,
+      "<= 24 h": 0.802,
+      "<= 48 h": 0.86
+     },
+     "suspected_infection_share": 0.2769
+    }
+   },
+   "label_rule": "rebuilt Sepsis-3: IV antibiotic + blood culture in Sepsis-3 windows, SOFA >= 2"
+  },
+  "eicu": {
+   "stays": 199646,
+   "patients": 139306,
+   "septic_stays": 33588,
+   "prevalence_stays": 0.1682,
+   "prevalence_ci95": [
+    0.1666,
+    0.1699
+   ],
+   "septic_patients_share": 0.2065,
+   "icu_hours_q": {
+    "p10": 9.0,
+    "p25": 20.0,
+    "p50": 39.0,
+    "p75": 72.0,
+    "p90": 141.0
+   },
+   "onset_hour_q": {
+    "p10": -5.2,
+    "p25": -2.2,
+    "p50": 0.0,
+    "p75": 2.0,
+    "p90": 25.0
+   },
+   "onset_share_by_hour": {
+    "<= 0 h": 0.668,
+    "<= 6 h": 0.819,
+    "<= 12 h": 0.851,
+    "<= 24 h": 0.898,
+    "<= 48 h": 0.939
+   },
+   "suspected_infection_share": 0.244,
+   "hourly_label_prevalence": 0.2578,
+   "rockenschaub_comparable": {
+    "cohort_steps": {
+     "all stays": 199646,
+     "adult": 199028,
+     ">= 6 ICU hours": 185961,
+     ">= 4 measured hourly bins": 183124,
+     "no gap > 12 h": 181553,
+     "onset before hour 6 excluded": 154891,
+     "hospitals with >= 1 case": 105219
+    },
+    "septic_stays": 5928,
+    "prevalence": 0.0563,
+    "ci95": [
+     0.055,
+     0.0577
+    ],
+    "early_onset_share_of_all_septic": 0.813
+   },
+   "hospitals": {
+    "total": 208,
+    "with_n_ge_10": 205,
+    "suppressed_lt_10": 3,
+    "with_n_ge_100": 175,
+    "prevalence_across_hospitals_q": {
+     "p10": 0.0,
+     "p25": 0.0,
+     "p50": 0.082,
+     "p75": 0.233,
+     "p90": 0.309
+    }
+   },
+   "culture_coverage": {
+    "stays_with_any_culture": 0.0146,
+    "stays_with_blood_culture": 0.0053,
+    "hospitals_with_any_culture_row": 22
+   },
+   "label_rule": "rebuilt Sepsis-3, infection rule = abx_only"
+  }
+ }
+}

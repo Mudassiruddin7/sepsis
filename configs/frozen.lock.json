@@ -1,0 +1,22 @@
+{
+  "file": "frozen.yaml",
+  "sha256": "8198c983ef7be9b964f08c5f15bd3f05f0b2648b0a6802c7e17ba49358eb9f12",
+  "frozen_at": "2026-11-15T11:26:33+00:00",
+  "glassbox_version": "0.1.0",
+  "checker_sha256": "3a58ce97b3156d21c907b414c879bcaf2d37af9f6d3d1b1e2a8df64efe36e2d5",
+  "scope": "transcription-check thresholds, narrator models (exact revisions), generation settings and sample size: fixed before any LLM output on patient-derived facts existed (a smoke test of the two narrators on four synthetic cases preceded this freeze and is logged in the README). Computational-check thresholds: frozen at the values used in the 2026-09-30 report (not strictly pre-registered; three post-hoc corrections are logged in the README). Self-attested local hash and timestamp, not an external registry.",
+  "note": "prereg-v1: ricu label rule, alert cap 20000, 20 retrains, n_boot 2000 (README items 19-20)",
+  "supersedes": {
+    "sha256": "ecf5b17118822a79ed6af0a53532de2b3c7ac7827bd3705687ee8f9db26783d1",
+    "frozen_at": "2026-10-06T12:31:10+00:00",
+    "note": "Round 3, 2026-10-06: narrator switched from the paid claude-opus-5-5 (never run: probe=credentials_missing) to two FREE local open-weight models (Qwen/Qwen2.5-1.5B-Instruct, TinyLlama/TinyLlama-1.1B-Chat-v1.0) at pinned revisions, greedy decoding, max_new_tokens=200, batch_size=16; checker patched for 4 parsing defects found by a smoke test on synthetic facts (README items 9-10). No LLM output on patient-derived facts existed at freeze time.",
+    "checker_sha256": "3a58ce97b3156d21c907b414c879bcaf2d37af9f6d3d1b1e2a8df64efe36e2d5",
+    "supersedes": {
+      "sha256": "88a966f588362326902d4772835cb95eaa2e3a7e104afe3a892d698e239c2bf7",
+      "frozen_at": "2026-10-06T11:56:17+00:00",
+      "note": "Round 2 (2026-10-06). Frozen BEFORE any LLM-generated explanation existed. Transcription-check thresholds, narrator model and sample size are pre-registered here; computational-check thresholds are frozen at the values used in the 2026-09-30 report.",
+      "checker_sha256": null,
+      "supersedes": null
+    }
+  }
+}

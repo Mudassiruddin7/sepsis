@@ -1,0 +1,147 @@
+{
+ "mimic_iv": {
+  "delta_rule_raw_prevalence": 0.1881,
+  "delta_rule_comparable": {
+   "cohort_steps": {
+    "all stays": 94444,
+    "adult": 94444,
+    ">= 6 ICU hours": 93502,
+    ">= 4 measured hourly bins": 93249,
+    "no gap > 12 h": 93005,
+    "onset before hour 6 excluded": 81430
+   },
+   "septic_stays": 5741,
+   "prevalence": 0.0705,
+   "ci95": [
+    0.0688,
+    0.0723
+   ],
+   "early_onset_share_of_all_septic": 0.654
+  },
+  "delta24_rule_comparable_2008_2019": {
+   "cohort_steps": {
+    "all stays": 83657,
+    "adult": 83657,
+    ">= 6 ICU hours": 82825,
+    ">= 4 measured hourly bins": 82609,
+    "no gap > 12 h": 82381,
+    "onset before hour 6 excluded": 71971
+   },
+   "septic_stays": 4971,
+   "prevalence": 0.0691,
+   "ci95": [
+    0.0672,
+    0.0709
+   ],
+   "early_onset_share_of_all_septic": 0.663
+  },
+  "delta24_rule_onset_at_sofa_comparable_2008_2019": {
+   "cohort_steps": {
+    "all stays": 83657,
+    "adult": 83657,
+    ">= 6 ICU hours": 82825,
+    ">= 4 measured hourly bins": 82609,
+    "no gap > 12 h": 82381,
+    "onset before hour 6 excluded": 74215
+   },
+   "septic_stays": 7214,
+   "prevalence": 0.0972,
+   "ci95": [
+    0.0951,
+    0.0994
+   ],
+   "early_onset_share_of_all_septic": 0.52
+  },
+  "delta_rule_comparable_2008_2019": {
+   "cohort_steps": {
+    "all stays": 83657,
+    "adult": 83657,
+    ">= 6 ICU hours": 82825,
+    ">= 4 measured hourly bins": 82609,
+    "no gap > 12 h": 82381,
+    "onset before hour 6 excluded": 71971
+   },
+   "septic_stays": 5001,
+   "prevalence": 0.0695,
+   "ci95": [
+    0.0677,
+    0.0714
+   ],
+   "early_onset_share_of_all_septic": 0.662
+  },
+  "absolute_rule_comparable_2008_2019": {
+   "cohort_steps": {
+    "all stays": 83657,
+    "adult": 83657,
+    ">= 6 ICU hours": 82825,
+    ">= 4 measured hourly bins": 82609,
+    "no gap > 12 h": 82381,
+    "onset before hour 6 excluded": 66736
+   },
+   "septic_stays": 4832,
+   "prevalence": 0.0724,
+   "ci95": [
+    0.0705,
+    0.0744
+   ],
+   "early_onset_share_of_all_septic": 0.752
+  }
+ },
+ "eicu": {
+  "delta_rule_raw_prevalence": 0.1012,
+  "delta_rule_comparable": {
+   "cohort_steps": {
+    "all stays": 199646,
+    "adult": 199028,
+    ">= 6 ICU hours": 185961,
+    ">= 4 measured hourly bins": 183124,
+    "no gap > 12 h": 181553,
+    "onset before hour 6 excluded": 167936,
+    "hospitals with >= 1 case": 118399
+   },
+   "septic_stays": 6108,
+   "prevalence": 0.0516,
+   "ci95": [
+    0.0503,
+    0.0529
+   ],
+   "early_onset_share_of_all_septic": 0.682
+  },
+  "delta24_rule_comparable": {
+   "cohort_steps": {
+    "all stays": 199646,
+    "adult": 199028,
+    ">= 6 ICU hours": 185961,
+    ">= 4 measured hourly bins": 183124,
+    "no gap > 12 h": 181553,
+    "onset before hour 6 excluded": 167936,
+    "hospitals with >= 1 case": 118399
+   },
+   "septic_stays": 6012,
+   "prevalence": 0.0508,
+   "ci95": [
+    0.0495,
+    0.052
+   ],
+   "early_onset_share_of_all_septic": 0.686
+  },
+  "delta24_rule_onset_at_sofa_comparable": {
+   "cohort_steps": {
+    "all stays": 199646,
+    "adult": 199028,
+    ">= 6 ICU hours": 185961,
+    ">= 4 measured hourly bins": 183124,
+    "no gap > 12 h": 181553,
+    "onset before hour 6 excluded": 170647,
+    "hospitals with >= 1 case": 122005
+   },
+   "septic_stays": 8723,
+   "prevalence": 0.0715,
+   "ci95": [
+    0.0701,
+    0.073
+   ],
+   "early_onset_share_of_all_septic": 0.55
+  }
+ }
+}

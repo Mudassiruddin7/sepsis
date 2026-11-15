@@ -1,0 +1,2103 @@
+{
+ "mode": "dry_run",
+ "B": 200,
+ "seed": 2026,
+ "datasets": {
+  "physionet_a_val": "PhysioNet A validation (dry run)",
+  "mimic_iv_demo": "MIMIC-IV demo (dry run)",
+  "eicu_demo": "eICU demo (dry run)"
+ },
+ "E1_table": [
+  {
+   "tool": "xgb_full",
+   "dataset": "PhysioNet A validation (dry run)",
+   "n_alerts": 300,
+   "n_lab_citing": 108,
+   "lvf_rate": 0.6296296296296297,
+   "lvf_ci_lo": 0.5370370370370371,
+   "lvf_ci_hi": 0.7222222222222222,
+   "top1_rate": 0.8745519713261649,
+   "top1_ci_lo": 0.8386200716845879,
+   "top1_ci_hi": 0.9175627240143369,
+   "auroc": 0.8404863515425773,
+   "auprc": 0.10865877511009082,
+   "norm_utility": 0.4138181522710652,
+   "enc_sensitivity": 0.8768472906403941,
+   "enc_specificity": 0.6227758007117438
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "MIMIC-IV demo (dry run)",
+   "n_alerts": 55,
+   "n_lab_citing": 24,
+   "lvf_rate": 0.9583333333333334,
+   "lvf_ci_lo": 0.863474025974026,
+   "lvf_ci_hi": 1.0,
+   "top1_rate": 1.0,
+   "top1_ci_lo": 1.0,
+   "top1_ci_hi": 1.0,
+   "auroc": 0.7663028856218508,
+   "auprc": 0.2961964079590536,
+   "norm_utility": -0.49871019750100753,
+   "enc_sensitivity": 0.875,
+   "enc_specificity": 0.49514563106796117
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "eICU demo (dry run)",
+   "n_alerts": 183,
+   "n_lab_citing": 72,
+   "lvf_rate": 0.8472222222222222,
+   "lvf_ci_lo": 0.7764667182662539,
+   "lvf_ci_hi": 0.9264705882352942,
+   "top1_rate": 0.8838709677419355,
+   "top1_ci_lo": 0.8451400424956539,
+   "top1_ci_hi": 0.9246177087187076,
+   "auroc": 0.7286636636890086,
+   "auprc": 0.3280323951525057,
+   "norm_utility": -0.09616753527392903,
+   "enc_sensitivity": 0.8823529411764706,
+   "enc_specificity": 0.5523560209424083
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "PhysioNet A validation (dry run)",
+   "n_alerts": 300,
+   "n_lab_citing": 101,
+   "lvf_rate": 0.9405940594059405,
+   "lvf_ci_lo": 0.9007425742574258,
+   "lvf_ci_hi": 0.9801980198019802,
+   "top1_rate": 0.9887640449438202,
+   "top1_ci_lo": 0.9737827715355806,
+   "top1_ci_hi": 1.0,
+   "auroc": 0.8252956299682259,
+   "auprc": 0.11439376846953138,
+   "norm_utility": 0.365705695945397,
+   "enc_sensitivity": 0.8374384236453202,
+   "enc_specificity": 0.5957295373665481
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "MIMIC-IV demo (dry run)",
+   "n_alerts": 61,
+   "n_lab_citing": 28,
+   "lvf_rate": 0.9642857142857143,
+   "lvf_ci_lo": 0.879969696969697,
+   "lvf_ci_hi": 1.0,
+   "top1_rate": 0.9615384615384616,
+   "top1_ci_lo": 0.9056150217706822,
+   "top1_ci_hi": 1.0,
+   "auroc": 0.729033395822606,
+   "auprc": 0.23013563414587299,
+   "norm_utility": -0.7044740024183795,
+   "enc_sensitivity": 1.0,
+   "enc_specificity": 0.4368932038834952
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "eICU demo (dry run)",
+   "n_alerts": 201,
+   "n_lab_citing": 96,
+   "lvf_rate": 0.9270833333333334,
+   "lvf_ci_lo": 0.8786266924564797,
+   "lvf_ci_hi": 0.9684529505582138,
+   "top1_rate": 0.95,
+   "top1_ci_lo": 0.9192462648984387,
+   "top1_ci_hi": 0.9757648339684267,
+   "auroc": 0.7297584307844408,
+   "auprc": 0.32061245019519186,
+   "norm_utility": -0.09203635439176305,
+   "enc_sensitivity": 0.8823529411764706,
+   "enc_specificity": 0.5392670157068062
+  },
+  {
+   "tool": "xgb_measonly",
+   "dataset": "PhysioNet A validation (dry run)",
+   "n_alerts": 300,
+   "n_lab_citing": 97,
+   "lvf_rate": 0.0,
+   "lvf_ci_lo": 0.0,
+   "lvf_ci_hi": 0.0,
+   "top1_rate": 0.0,
+   "top1_ci_lo": 0.0,
+   "top1_ci_hi": 0.0,
+   "auroc": 0.8292802977353039,
+   "auprc": 0.10754349181955916,
+   "norm_utility": 0.3865198667425043,
+   "enc_sensitivity": 0.8669950738916257,
+   "enc_specificity": 0.6412811387900356
+  },
+  {
+   "tool": "xgb_measonly",
+   "dataset": "MIMIC-IV demo (dry run)",
+   "n_alerts": 51,
+   "n_lab_citing": 14,
+   "lvf_rate": 0.0,
+   "lvf_ci_lo": 0.0,
+   "lvf_ci_hi": 0.0,
+   "top1_rate": 0.0,
+   "top1_ci_lo": 0.0,
+   "top1_ci_hi": 0.0,
+   "auroc": 0.7568660628262669,
+   "auprc": 0.2881668124819239,
+   "norm_utility": -0.44864973800886726,
+   "enc_sensitivity": 0.875,
+   "enc_specificity": 0.5242718446601942
+  },
+  {
+   "tool": "xgb_measonly",
+   "dataset": "eICU demo (dry run)",
+   "n_alerts": 172,
+   "n_lab_citing": 26,
+   "lvf_rate": 0.0,
+   "lvf_ci_lo": 0.0,
+   "lvf_ci_hi": 0.0,
+   "top1_rate": 0.0,
+   "top1_ci_lo": 0.0,
+   "top1_ci_hi": 0.0,
+   "auroc": 0.7143688361014006,
+   "auprc": 0.30110811185906544,
+   "norm_utility": -0.1303228676750984,
+   "enc_sensitivity": 0.8235294117647058,
+   "enc_specificity": 0.6439790575916231
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "PhysioNet A validation (dry run)",
+   "n_alerts": 300,
+   "n_lab_citing": 85,
+   "lvf_rate": 0.611764705882353,
+   "lvf_ci_lo": 0.5173529411764707,
+   "lvf_ci_hi": 0.7058823529411765,
+   "top1_rate": 0.932806324110672,
+   "top1_ci_lo": 0.8972332015810277,
+   "top1_ci_hi": 0.9604743083003953,
+   "auroc": 0.808621761002575,
+   "auprc": 0.0875192289997591,
+   "norm_utility": 0.344876899325587,
+   "enc_sensitivity": 0.8768472906403941,
+   "enc_specificity": 0.5683274021352314
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "MIMIC-IV demo (dry run)",
+   "n_alerts": 57,
+   "n_lab_citing": 20,
+   "lvf_rate": 0.7,
+   "lvf_ci_lo": 0.5,
+   "lvf_ci_hi": 0.885,
+   "top1_rate": 0.9574468085106383,
+   "top1_ci_lo": 0.90216065747614,
+   "top1_ci_hi": 1.0,
+   "auroc": 0.7851180088898944,
+   "auprc": 0.3464579238909676,
+   "norm_utility": -0.1239419588875453,
+   "enc_sensitivity": 1.0,
+   "enc_specificity": 0.47572815533980584
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "eICU demo (dry run)",
+   "n_alerts": 136,
+   "n_lab_citing": 47,
+   "lvf_rate": 0.7659574468085106,
+   "lvf_ci_lo": 0.6590770509977827,
+   "lvf_ci_hi": 0.8837432915921288,
+   "top1_rate": 0.9655172413793104,
+   "top1_ci_lo": 0.932188903375344,
+   "top1_ci_hi": 0.9911523831703152,
+   "auroc": 0.7198972558270764,
+   "auprc": 0.3173561508547047,
+   "norm_utility": 0.04689208084403202,
+   "enc_sensitivity": 0.7647058823529411,
+   "enc_specificity": 0.7094240837696335
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "PhysioNet A validation (dry run)",
+   "n_alerts": 300,
+   "n_lab_citing": 85,
+   "lvf_rate": 0.6235294117647059,
+   "lvf_ci_lo": 0.5294117647058824,
+   "lvf_ci_hi": 0.7176470588235294,
+   "top1_rate": 0.8707482993197279,
+   "top1_ci_lo": 0.8332482993197279,
+   "top1_ci_hi": 0.9081632653061225,
+   "auroc": 0.7949715152190238,
+   "auprc": 0.08101857448208283,
+   "norm_utility": 0.3118794182172747,
+   "enc_sensitivity": 0.8374384236453202,
+   "enc_specificity": 0.6131672597864768
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "MIMIC-IV demo (dry run)",
+   "n_alerts": 59,
+   "n_lab_citing": 21,
+   "lvf_rate": 0.6666666666666666,
+   "lvf_ci_lo": 0.45443181818181816,
+   "lvf_ci_hi": 0.8700483091787441,
+   "top1_rate": 0.9473684210526315,
+   "top1_ci_lo": 0.8653601694915255,
+   "top1_ci_hi": 1.0,
+   "auroc": 0.8010121219762321,
+   "auprc": 0.303082209251024,
+   "norm_utility": -0.04433696090286167,
+   "enc_sensitivity": 1.0,
+   "enc_specificity": 0.3786407766990292
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "eICU demo (dry run)",
+   "n_alerts": 233,
+   "n_lab_citing": 66,
+   "lvf_rate": 0.696969696969697,
+   "lvf_ci_lo": 0.5656367924528302,
+   "lvf_ci_hi": 0.8027046783625732,
+   "top1_rate": 0.9459459459459459,
+   "top1_ci_lo": 0.916627358490566,
+   "top1_ci_hi": 0.9720021757404935,
+   "auroc": 0.699703003171463,
+   "auprc": 0.3167931739634074,
+   "norm_utility": 0.0390428371679167,
+   "enc_sensitivity": 0.8823529411764706,
+   "enc_specificity": 0.4136125654450262
+  },
+  {
+   "tool": "sirs",
+   "dataset": "PhysioNet A validation (dry run)",
+   "n_alerts": 300,
+   "n_lab_citing": 141,
+   "lvf_rate": 1.0,
+   "lvf_ci_lo": 1.0,
+   "lvf_ci_hi": 1.0,
+   "top1_rate": 1.0,
+   "top1_ci_lo": 1.0,
+   "top1_ci_hi": 1.0,
+   "auroc": 0.6438398789228506,
+   "auprc": 0.02785839598993212,
+   "norm_utility": 0.024473876655561895,
+   "enc_sensitivity": 0.9211822660098522,
+   "enc_specificity": 0.2149466192170818
+  },
+  {
+   "tool": "sirs",
+   "dataset": "MIMIC-IV demo (dry run)",
+   "n_alerts": 99,
+   "n_lab_citing": 50,
+   "lvf_rate": 1.0,
+   "lvf_ci_lo": 1.0,
+   "lvf_ci_hi": 1.0,
+   "top1_rate": 1.0,
+   "top1_ci_lo": 1.0,
+   "top1_ci_hi": 1.0,
+   "auroc": 0.5642912887754578,
+   "auprc": 0.14656754163529065,
+   "norm_utility": -0.4140669085046352,
+   "enc_sensitivity": 1.0,
+   "enc_specificity": 0.09708737864077666
+  },
+  {
+   "tool": "sirs",
+   "dataset": "eICU demo (dry run)",
+   "n_alerts": 269,
+   "n_lab_citing": 126,
+   "lvf_rate": 1.0,
+   "lvf_ci_lo": 1.0,
+   "lvf_ci_hi": 1.0,
+   "top1_rate": 1.0,
+   "top1_ci_lo": 1.0,
+   "top1_ci_hi": 1.0,
+   "auroc": 0.5607512745650218,
+   "auprc": 0.186929231220261,
+   "norm_utility": 0.040364815050209765,
+   "enc_sensitivity": 0.9019607843137255,
+   "enc_specificity": 0.3664921465968587
+  },
+  {
+   "tool": "organ_rule",
+   "dataset": "PhysioNet A validation (dry run)",
+   "n_alerts": 300,
+   "n_lab_citing": 265,
+   "lvf_rate": 1.0,
+   "lvf_ci_lo": 1.0,
+   "lvf_ci_hi": 1.0,
+   "top1_rate": 1.0,
+   "top1_ci_lo": 1.0,
+   "top1_ci_hi": 1.0,
+   "auroc": 0.542204031049963,
+   "auprc": 0.022334245354946214,
+   "norm_utility": 0.020151133501259452,
+   "enc_sensitivity": 0.5172413793103449,
+   "enc_specificity": 0.7106761565836299
+  },
+  {
+   "tool": "organ_rule",
+   "dataset": "MIMIC-IV demo (dry run)",
+   "n_alerts": 47,
+   "n_lab_citing": 41,
+   "lvf_rate": 1.0,
+   "lvf_ci_lo": 1.0,
+   "lvf_ci_hi": 1.0,
+   "top1_rate": 1.0,
+   "top1_ci_lo": 1.0,
+   "top1_ci_hi": 1.0,
+   "auroc": 0.6507470237078251,
+   "auprc": 0.241754926191769,
+   "norm_utility": 0.2523982265215639,
+   "enc_sensitivity": 0.625,
+   "enc_specificity": 0.5825242718446602
+  },
+  {
+   "tool": "organ_rule",
+   "dataset": "eICU demo (dry run)",
+   "n_alerts": 133,
+   "n_lab_citing": 108,
+   "lvf_rate": 1.0,
+   "lvf_ci_lo": 1.0,
+   "lvf_ci_hi": 1.0,
+   "top1_rate": 1.0,
+   "top1_ci_lo": 1.0,
+   "top1_ci_hi": 1.0,
+   "auroc": 0.5913537700110725,
+   "auprc": 0.1912963341341128,
+   "norm_utility": 0.0064001525359094836,
+   "enc_sensitivity": 0.6078431372549019,
+   "enc_specificity": 0.7172774869109948
+  }
+ ],
+ "H1": {
+  "contrasts_external_minus_A": {
+   "eicu_demo": {
+    "diff": 0.21759259259259256,
+    "ci": [
+     0.09702459420679763,
+     0.33647574095335286
+    ],
+    "p": 0.0,
+    "n1": 72,
+    "n0": 108
+   }
+  },
+  "supported": false,
+  "rule": "supported only if both upper 95% CI bounds < 0 (intersection-union)"
+ },
+ "S2_top1": {
+  "eicu_demo": {
+   "diff": 0.009318996415770608,
+   "ci": [
+    -0.0496696422533306,
+    0.059815006538796865
+   ],
+   "p": 0.61,
+   "n1": 155,
+   "n0": 279
+  }
+ },
+ "by_lab": [
+  {
+   "tool": "xgb_full",
+   "dataset": "PhysioNet A validation (dry run)",
+   "lab": "BUN",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "PhysioNet A validation (dry run)",
+   "lab": "Bilirubin_total",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "PhysioNet A validation (dry run)",
+   "lab": "Creatinine",
+   "n_scored_claims": 24,
+   "value_faithful_rate": 1.0,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "PhysioNet A validation (dry run)",
+   "lab": "Glucose",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "PhysioNet A validation (dry run)",
+   "lab": "HCO3",
+   "n_scored_claims": 14,
+   "value_faithful_rate": 1.0,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "PhysioNet A validation (dry run)",
+   "lab": "Lactate",
+   "n_scored_claims": 50,
+   "value_faithful_rate": 0.24,
+   "measurement_driven_share_of_failed": 0.9473684210526315
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "PhysioNet A validation (dry run)",
+   "lab": "PaCO2",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "PhysioNet A validation (dry run)",
+   "lab": "Platelets",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "PhysioNet A validation (dry run)",
+   "lab": "WBC",
+   "n_scored_claims": 25,
+   "value_faithful_rate": 1.0,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "MIMIC-IV demo (dry run)",
+   "lab": "Creatinine",
+   "n_scored_claims": 10,
+   "value_faithful_rate": 1.0,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "MIMIC-IV demo (dry run)",
+   "lab": "Glucose",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "MIMIC-IV demo (dry run)",
+   "lab": "HCO3",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "MIMIC-IV demo (dry run)",
+   "lab": "Lactate",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "MIMIC-IV demo (dry run)",
+   "lab": "PaCO2",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "MIMIC-IV demo (dry run)",
+   "lab": "Platelets",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "MIMIC-IV demo (dry run)",
+   "lab": "WBC",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "eICU demo (dry run)",
+   "lab": "BUN",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "eICU demo (dry run)",
+   "lab": "Bilirubin_total",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "eICU demo (dry run)",
+   "lab": "Creatinine",
+   "n_scored_claims": 27,
+   "value_faithful_rate": 0.9629629629629629,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "eICU demo (dry run)",
+   "lab": "Glucose",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "eICU demo (dry run)",
+   "lab": "HCO3",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "eICU demo (dry run)",
+   "lab": "Lactate",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "eICU demo (dry run)",
+   "lab": "PaCO2",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "eICU demo (dry run)",
+   "lab": "Platelets",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "eICU demo (dry run)",
+   "lab": "WBC",
+   "n_scored_claims": 26,
+   "value_faithful_rate": 0.9615384615384616,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "PhysioNet A validation (dry run)",
+   "lab": "BUN",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "PhysioNet A validation (dry run)",
+   "lab": "Bilirubin_total",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "PhysioNet A validation (dry run)",
+   "lab": "Creatinine",
+   "n_scored_claims": 30,
+   "value_faithful_rate": 1.0,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "PhysioNet A validation (dry run)",
+   "lab": "Glucose",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "PhysioNet A validation (dry run)",
+   "lab": "HCO3",
+   "n_scored_claims": 17,
+   "value_faithful_rate": 0.9411764705882353,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "PhysioNet A validation (dry run)",
+   "lab": "Lactate",
+   "n_scored_claims": 30,
+   "value_faithful_rate": 0.9333333333333333,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "PhysioNet A validation (dry run)",
+   "lab": "PaCO2",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "PhysioNet A validation (dry run)",
+   "lab": "Platelets",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "PhysioNet A validation (dry run)",
+   "lab": "WBC",
+   "n_scored_claims": 33,
+   "value_faithful_rate": 0.9393939393939394,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "MIMIC-IV demo (dry run)",
+   "lab": "Bilirubin_total",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "MIMIC-IV demo (dry run)",
+   "lab": "Creatinine",
+   "n_scored_claims": 11,
+   "value_faithful_rate": 1.0,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "MIMIC-IV demo (dry run)",
+   "lab": "Glucose",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "MIMIC-IV demo (dry run)",
+   "lab": "HCO3",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "MIMIC-IV demo (dry run)",
+   "lab": "Lactate",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "MIMIC-IV demo (dry run)",
+   "lab": "PaCO2",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "MIMIC-IV demo (dry run)",
+   "lab": "Platelets",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "MIMIC-IV demo (dry run)",
+   "lab": "WBC",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "eICU demo (dry run)",
+   "lab": "BUN",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "eICU demo (dry run)",
+   "lab": "Bilirubin_total",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "eICU demo (dry run)",
+   "lab": "Creatinine",
+   "n_scored_claims": 36,
+   "value_faithful_rate": 0.9722222222222222,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "eICU demo (dry run)",
+   "lab": "Glucose",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "eICU demo (dry run)",
+   "lab": "HCO3",
+   "n_scored_claims": 12,
+   "value_faithful_rate": 0.9166666666666666,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "eICU demo (dry run)",
+   "lab": "Lactate",
+   "n_scored_claims": 19,
+   "value_faithful_rate": 1.0,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "eICU demo (dry run)",
+   "lab": "PaCO2",
+   "n_scored_claims": 11,
+   "value_faithful_rate": 1.0,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "eICU demo (dry run)",
+   "lab": "Platelets",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "eICU demo (dry run)",
+   "lab": "WBC",
+   "n_scored_claims": 31,
+   "value_faithful_rate": 1.0,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "PhysioNet A validation (dry run)",
+   "lab": "Bilirubin_total",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "PhysioNet A validation (dry run)",
+   "lab": "Creatinine",
+   "n_scored_claims": 31,
+   "value_faithful_rate": 0.967741935483871,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "PhysioNet A validation (dry run)",
+   "lab": "Glucose",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "PhysioNet A validation (dry run)",
+   "lab": "HCO3",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "PhysioNet A validation (dry run)",
+   "lab": "Lactate",
+   "n_scored_claims": 22,
+   "value_faithful_rate": 0.0,
+   "measurement_driven_share_of_failed": 1.0
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "PhysioNet A validation (dry run)",
+   "lab": "PaCO2",
+   "n_scored_claims": 17,
+   "value_faithful_rate": 0.8235294117647058,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "PhysioNet A validation (dry run)",
+   "lab": "Platelets",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "PhysioNet A validation (dry run)",
+   "lab": "WBC",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "PhysioNet A validation (dry run)",
+   "lab": "pH",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "MIMIC-IV demo (dry run)",
+   "lab": "Creatinine",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "MIMIC-IV demo (dry run)",
+   "lab": "Lactate",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "MIMIC-IV demo (dry run)",
+   "lab": "PaCO2",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "MIMIC-IV demo (dry run)",
+   "lab": "WBC",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "eICU demo (dry run)",
+   "lab": "Bilirubin_total",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "eICU demo (dry run)",
+   "lab": "Creatinine",
+   "n_scored_claims": 23,
+   "value_faithful_rate": 1.0,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "eICU demo (dry run)",
+   "lab": "Glucose",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "eICU demo (dry run)",
+   "lab": "HCO3",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "eICU demo (dry run)",
+   "lab": "Lactate",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "eICU demo (dry run)",
+   "lab": "PaCO2",
+   "n_scored_claims": 10,
+   "value_faithful_rate": 1.0,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "lr_coef",
+   "dataset": "eICU demo (dry run)",
+   "lab": "WBC",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "PhysioNet A validation (dry run)",
+   "lab": "Bilirubin_total",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "PhysioNet A validation (dry run)",
+   "lab": "Creatinine",
+   "n_scored_claims": 20,
+   "value_faithful_rate": 1.0,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "PhysioNet A validation (dry run)",
+   "lab": "Glucose",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "PhysioNet A validation (dry run)",
+   "lab": "HCO3",
+   "n_scored_claims": 14,
+   "value_faithful_rate": 0.9285714285714286,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "PhysioNet A validation (dry run)",
+   "lab": "Lactate",
+   "n_scored_claims": 32,
+   "value_faithful_rate": 0.25,
+   "measurement_driven_share_of_failed": 1.0
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "PhysioNet A validation (dry run)",
+   "lab": "PaCO2",
+   "n_scored_claims": 14,
+   "value_faithful_rate": 0.7857142857142857,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "PhysioNet A validation (dry run)",
+   "lab": "Platelets",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "PhysioNet A validation (dry run)",
+   "lab": "WBC",
+   "n_scored_claims": 11,
+   "value_faithful_rate": 1.0,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "PhysioNet A validation (dry run)",
+   "lab": "pH",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "MIMIC-IV demo (dry run)",
+   "lab": "Bilirubin_total",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "MIMIC-IV demo (dry run)",
+   "lab": "Creatinine",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "MIMIC-IV demo (dry run)",
+   "lab": "Glucose",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "MIMIC-IV demo (dry run)",
+   "lab": "HCO3",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "MIMIC-IV demo (dry run)",
+   "lab": "Lactate",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "MIMIC-IV demo (dry run)",
+   "lab": "PaCO2",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "MIMIC-IV demo (dry run)",
+   "lab": "Platelets",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "MIMIC-IV demo (dry run)",
+   "lab": "WBC",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "eICU demo (dry run)",
+   "lab": "Bilirubin_total",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "eICU demo (dry run)",
+   "lab": "Creatinine",
+   "n_scored_claims": 12,
+   "value_faithful_rate": 1.0,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "eICU demo (dry run)",
+   "lab": "HCO3",
+   "n_scored_claims": 26,
+   "value_faithful_rate": 0.9615384615384616,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "eICU demo (dry run)",
+   "lab": "Lactate",
+   "n_scored_claims": 15,
+   "value_faithful_rate": 0.13333333333333333,
+   "measurement_driven_share_of_failed": 1.0
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "eICU demo (dry run)",
+   "lab": "PaCO2",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "eICU demo (dry run)",
+   "lab": "Platelets",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  },
+  {
+   "tool": "gru_ig",
+   "dataset": "eICU demo (dry run)",
+   "lab": "WBC",
+   "n_scored_claims": null,
+   "value_faithful_rate": null,
+   "measurement_driven_share_of_failed": null
+  }
+ ],
+ "mimic_eras": [
+  {
+   "era": "2008 - 2010",
+   "n_lab_citing": null,
+   "lvf_rate": null,
+   "ci_lo": null,
+   "ci_hi": null,
+   "auroc": null
+  },
+  {
+   "era": "2011 - 2013",
+   "n_lab_citing": 12,
+   "lvf_rate": 0.9166666666666666,
+   "ci_lo": 0.7139285714285715,
+   "ci_hi": 1.0,
+   "auroc": 0.7984480136705339
+  },
+  {
+   "era": "2014 - 2016",
+   "n_lab_citing": 12,
+   "lvf_rate": 1.0,
+   "ci_lo": 1.0,
+   "ci_hi": 1.0,
+   "auroc": 0.7469731280193237
+  },
+  {
+   "era": "2017 - 2019",
+   "n_lab_citing": null,
+   "lvf_rate": null,
+   "ci_lo": null,
+   "ci_hi": null,
+   "auroc": null
+  },
+  {
+   "era": "2020 - 2022",
+   "n_lab_citing": null,
+   "lvf_rate": null,
+   "ci_lo": null,
+   "ci_hi": null,
+   "auroc": null
+  }
+ ],
+ "H2": {
+  "slope_log_odds_per_era": 20.57011279659351,
+  "ci": [
+   -6.326090504393526e-15,
+   22.053442053380348
+  ],
+  "p": 0.41,
+  "n": 24
+ },
+ "eicu_hospitals": {
+  "n_hospitals_with_lab_citing_alerts": 31,
+  "n_hospitals_ge10": 0,
+  "rate_quantiles_ge10": null
+ },
+ "eicu_models": {
+  "n_alerts": 72,
+  "n_hospitals": 31,
+  "mixed_vb": {
+   "intercept_logit": 1.8181208433387024,
+   "rate_typical_hospital": 0.8603404903283383,
+   "rate_interval95": [
+    0.7647368142453349,
+    0.9211019907160869
+   ],
+   "hospital_sd_logit": 0.5713696220785447
+  },
+  "gee_exchangeable": {
+   "rate": 0.8400606954684722,
+   "ci": [
+    0.749272930090448,
+    0.9022625865025931
+   ],
+   "within_hospital_correlation": -0.06912479532235782
+  }
+ },
+ "H3": {
+  "diff": 0.3109644297763109,
+  "ci": [
+   0.2248808214154749,
+   0.4022896039603961
+  ],
+  "p": 0.0,
+  "n1": 101,
+  "n0": 108
+ },
+ "H4": {
+  "did": 0.23110331866519973,
+  "ci": [
+   0.09695381279944605,
+   0.3810106882665867
+  ],
+  "p": 0.0,
+  "components": {
+   "f_ext": 0.8472222222222222,
+   "f_int": 0.6296296296296297,
+   "n_ext": 0.9270833333333334,
+   "n_int": 0.9405940594059405
+  }
+ },
+ "H5": {
+  "kappa_A": 0.5077644301201291,
+  "kappa_eicu": 0.43607217991644187,
+  "diff": -0.07169225020368719,
+  "ci": [
+   -0.2448067216330816,
+   0.08902119590834438
+  ],
+  "p": 0.34,
+  "B": 500
+ },
+ "holm": {
+  "raw_p": {
+   "H2": 0.41,
+   "H3": 0.0,
+   "H4": 0.0,
+   "H5": 0.34
+  },
+  "adjusted_p": {
+   "H3": 0.0,
+   "H4": 0.0,
+   "H5": 0.68,
+   "H2": 0.68
+  },
+  "direction_ok": {
+   "H2": false,
+   "H3": true,
+   "H4": false,
+   "H5": true
+  },
+  "supported": {
+   "H2": false,
+   "H3": true,
+   "H4": false,
+   "H5": false
+  }
+ },
+ "correct_vs_false": [
+  {
+   "tool": "xgb_full",
+   "dataset": "PhysioNet A validation (dry run)",
+   "labels": "primary",
+   "alerts": "true_alert",
+   "n": null,
+   "lvf_rate": null
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "PhysioNet A validation (dry run)",
+   "labels": "primary",
+   "alerts": "false_or_early_alert",
+   "n": 103,
+   "lvf_rate": 0.6213592233009708
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "MIMIC-IV demo (dry run)",
+   "labels": "primary",
+   "alerts": "true_alert",
+   "n": null,
+   "lvf_rate": null
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "MIMIC-IV demo (dry run)",
+   "labels": "primary",
+   "alerts": "false_or_early_alert",
+   "n": 22,
+   "lvf_rate": 0.9545454545454546
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "MIMIC-IV demo (dry run)",
+   "labels": "S1_v1",
+   "alerts": "true_alert",
+   "n": null,
+   "lvf_rate": null
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "MIMIC-IV demo (dry run)",
+   "labels": "S1_v1",
+   "alerts": "false_or_early_alert",
+   "n": 18,
+   "lvf_rate": 0.9444444444444444
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "eICU demo (dry run)",
+   "labels": "primary",
+   "alerts": "true_alert",
+   "n": 11,
+   "lvf_rate": 0.9090909090909091
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "eICU demo (dry run)",
+   "labels": "primary",
+   "alerts": "false_or_early_alert",
+   "n": 61,
+   "lvf_rate": 0.8360655737704918
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "eICU demo (dry run)",
+   "labels": "S1_v1",
+   "alerts": "true_alert",
+   "n": 15,
+   "lvf_rate": 0.8
+  },
+  {
+   "tool": "xgb_full",
+   "dataset": "eICU demo (dry run)",
+   "labels": "S1_v1",
+   "alerts": "false_or_early_alert",
+   "n": 57,
+   "lvf_rate": 0.8596491228070176
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "PhysioNet A validation (dry run)",
+   "labels": "primary",
+   "alerts": "true_alert",
+   "n": null,
+   "lvf_rate": null
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "PhysioNet A validation (dry run)",
+   "labels": "primary",
+   "alerts": "false_or_early_alert",
+   "n": 100,
+   "lvf_rate": 0.94
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "MIMIC-IV demo (dry run)",
+   "labels": "primary",
+   "alerts": "true_alert",
+   "n": null,
+   "lvf_rate": null
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "MIMIC-IV demo (dry run)",
+   "labels": "primary",
+   "alerts": "false_or_early_alert",
+   "n": 25,
+   "lvf_rate": 0.96
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "MIMIC-IV demo (dry run)",
+   "labels": "S1_v1",
+   "alerts": "true_alert",
+   "n": null,
+   "lvf_rate": null
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "MIMIC-IV demo (dry run)",
+   "labels": "S1_v1",
+   "alerts": "false_or_early_alert",
+   "n": 21,
+   "lvf_rate": 0.9523809523809523
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "eICU demo (dry run)",
+   "labels": "primary",
+   "alerts": "true_alert",
+   "n": 12,
+   "lvf_rate": 1.0
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "eICU demo (dry run)",
+   "labels": "primary",
+   "alerts": "false_or_early_alert",
+   "n": 84,
+   "lvf_rate": 0.9166666666666666
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "eICU demo (dry run)",
+   "labels": "S1_v1",
+   "alerts": "true_alert",
+   "n": 23,
+   "lvf_rate": 1.0
+  },
+  {
+   "tool": "xgb_nomeas",
+   "dataset": "eICU demo (dry run)",
+   "labels": "S1_v1",
+   "alerts": "false_or_early_alert",
+   "n": 73,
+   "lvf_rate": 0.9041095890410958
+  }
+ ],
+ "diagnosticity": {
+  "physionet_a_val": {
+   "measonly_classified_measurement_driven": 0.9464285714285714,
+   "nomeas_classified_value_faithful": 0.953125,
+   "diagnosticity_balanced": 0.9497767857142857,
+   "chance": 0.5,
+   "n_claims": [
+    112,
+    128
+   ]
+  },
+  "mimic_iv_demo": {
+   "measonly_classified_measurement_driven": 1.0,
+   "nomeas_classified_value_faithful": 0.9743589743589743,
+   "diagnosticity_balanced": 0.9871794871794872,
+   "chance": 0.5,
+   "n_claims": [
+    14,
+    39
+   ]
+  },
+  "eicu_demo": {
+   "measonly_classified_measurement_driven": 1.0,
+   "nomeas_classified_value_faithful": 0.9435483870967742,
+   "diagnosticity_balanced": 0.9717741935483871,
+   "chance": 0.5,
+   "n_claims": [
+    30,
+    124
+   ]
+  }
+ },
+ "accuracy_cost_nomeas": {
+  "physionet_a_val": {
+   "auroc_1": 0.825295629968226,
+   "auroc_0": 0.8404863515425774,
+   "diff": -0.015190721574351418,
+   "ci": [
+    -0.02558545925696152,
+    -0.005359268428324938
+   ],
+   "B": 200
+  },
+  "mimic_iv_demo": {
+   "auroc_1": 0.7290333958226058,
+   "auroc_0": 0.7663028856218508,
+   "diff": -0.03726948979924494,
+   "ci": [
+    -0.06733074970514828,
+    -0.009656187199748003
+   ],
+   "B": 200
+  },
+  "eicu_demo": {
+   "auroc_1": 0.7297584307844408,
+   "auroc_0": 0.7286636636890087,
+   "diff": 0.0010947670954321032,
+   "ci": [
+    -0.012609274194563263,
+    0.012851176934298785
+   ],
+   "B": 200
+  }
+ },
+ "accuracy_S1": {
+  "mimic_iv_demo": {
+   "xgb_full": {
+    "auroc": 0.7980686662016585,
+    "auprc": 0.3280142928010163,
+    "utility": -0.22193732193732188,
+    "encounters_alerted": 0.5094339622641509,
+    "sensitivity_encounter": 0.875,
+    "specificity_encounter": 0.5204081632653061
+   },
+   "xgb_nomeas": {
+    "auroc": 0.7558542310204714,
+    "auprc": 0.24510349514836446,
+    "utility": -0.2993894993894993,
+    "encounters_alerted": 0.5754716981132075,
+    "sensitivity_encounter": 1.0,
+    "specificity_encounter": 0.4591836734693877
+   }
+  },
+  "eicu_demo": {
+   "xgb_full": {
+    "auroc": 0.7436853619281588,
+    "auprc": 0.39398505569430686,
+    "utility": -0.019384244926040444,
+    "encounters_alerted": 0.47901234567901235,
+    "sensitivity_encounter": 0.8928571428571429,
+    "specificity_encounter": 0.5873925501432664
+   },
+   "xgb_nomeas": {
+    "auroc": 0.7468967707201928,
+    "auprc": 0.3737305889293174,
+    "utility": 0.00623208347666564,
+    "encounters_alerted": 0.4962962962962963,
+    "sensitivity_encounter": 0.9107142857142857,
+    "specificity_encounter": 0.5702005730659025
+   }
+  }
+ },
+ "cohort": {
+  "physionet_a_val": {
+   "all stays": 3050,
+   "adult": 3050,
+   ">= 6 ICU hours": 3050,
+   ">= 4 measured hourly bins": 3049,
+   "no gap > 12 h": 3038,
+   "onset before hour 6 excluded": 3013,
+   "septic stays": 203,
+   "hospitals": 1
+  },
+  "mimic_iv_demo": {
+   "all stays": 140,
+   "adult": 140,
+   ">= 6 ICU hours": 137,
+   ">= 4 measured hourly bins": 136,
+   "no gap > 12 h": 136,
+   "onset before hour 6 excluded": 111,
+   "septic stays": 8,
+   "hospitals": 1
+  },
+  "eicu_demo": {
+   "all stays": 2508,
+   "adult": 2500,
+   ">= 6 ICU hours": 2331,
+   ">= 4 measured hourly bins": 2264,
+   "no gap > 12 h": 2235,
+   "onset before hour 6 excluded": 2054,
+   "hospitals with >= 1 septic stay": 433,
+   "septic stays": 51,
+   "hospitals": 39
+  }
+ },
+ "cohort_S1": {
+  "mimic_iv_demo": {
+   "all stays": 140,
+   "adult": 140,
+   ">= 6 ICU hours": 137,
+   ">= 4 measured hourly bins": 136,
+   "no gap > 12 h": 136,
+   "onset before hour 6 excluded": 106,
+   "septic stays": 8,
+   "hospitals": 1
+  },
+  "eicu_demo": {
+   "all stays": 2508,
+   "adult": 2500,
+   ">= 6 ICU hours": 2331,
+   ">= 4 measured hourly bins": 2264,
+   "no gap > 12 h": 2235,
+   "onset before hour 6 excluded": 2000,
+   "hospitals with >= 1 septic stay": 405,
+   "septic stays": 56,
+   "hospitals": 38
+  }
+ },
+ "e4": {
+  "xgb_full": {
+   "physionet_a_val": {
+    "n_alerts": 300,
+    "fleiss_kappa_lab_category": 0.5077644301201291,
+    "icc21_face_score": -0.01357948778735102,
+    "n_alerts_icc": 273
+   },
+   "mimic_iv_demo": {
+    "n_alerts": 55,
+    "fleiss_kappa_lab_category": 0.5083432657926104,
+    "icc21_face_score": 0.31542403703091443,
+    "n_alerts_icc": 42
+   },
+   "eicu_demo": {
+    "n_alerts": 183,
+    "fleiss_kappa_lab_category": 0.43607217991644187,
+    "icc21_face_score": 0.27466576179165253,
+    "n_alerts_icc": 142
+   }
+  },
+  "lr_coef": {
+   "physionet_a_val": {
+    "n_alerts": 300,
+    "fleiss_kappa_lab_category": 0.5486253590480099,
+    "icc21_face_score": 0.31084957770571253,
+    "n_alerts_icc": 207
+   },
+   "mimic_iv_demo": {
+    "n_alerts": 57,
+    "fleiss_kappa_lab_category": 0.4876404494382023,
+    "icc21_face_score": 0.4150197628458498,
+    "n_alerts_icc": 38
+   },
+   "eicu_demo": {
+    "n_alerts": 136,
+    "fleiss_kappa_lab_category": 0.5199544548818674,
+    "icc21_face_score": 0.4977434406792626,
+    "n_alerts_icc": 99
+   }
+  },
+  "gru_ig": {
+   "physionet_a_val": {
+    "n_alerts": 300,
+    "fleiss_kappa_lab_category": 0.665707755807475,
+    "icc21_face_score": 0.5240440885475872,
+    "n_alerts_icc": 286
+   },
+   "mimic_iv_demo": {
+    "n_alerts": 59,
+    "fleiss_kappa_lab_category": 0.751513556199,
+    "icc21_face_score": 0.4590984974958263,
+    "n_alerts_icc": 55
+   },
+   "eicu_demo": {
+    "n_alerts": 233,
+    "fleiss_kappa_lab_category": 0.6108356386032673,
+    "icc21_face_score": 0.2524482091182614,
+    "n_alerts_icc": 213
+   }
+  }
+ },
+ "controls": {
+  "sources": {
+   "physionet_a_val": {
+    "native": {
+     "case_faithful_rate": 0.7849462365591398,
+     "case_faithful_ci": [
+      0.7330372786010376,
+      0.8291148234942692
+     ],
+     "claim_faithful_rate": 0.8825831702544031,
+     "n_scored_cases": 279,
+     "mean_coverage": 0.6289789308431502,
+     "top_driver_cited_rate": 0.8095238095238095
+    },
+    "textbook": {
+     "case_faithful_rate": 0.3986013986013986,
+     "case_faithful_ci": [
+      0.3435621473551722,
+      0.4563285515645136
+     ],
+     "claim_faithful_rate": 0.6833810888252149,
+     "n_scored_cases": 286,
+     "mean_coverage": 0.5523560832724131,
+     "top_driver_cited_rate": 0.5986394557823129
+    },
+    "random": {
+     "case_faithful_rate": 0.32432432432432434,
+     "case_faithful_ci": [
+      0.2735403524285058,
+      0.379609844208652
+     ],
+     "claim_faithful_rate": 0.6776155717761557,
+     "n_scored_cases": 296,
+     "mean_coverage": 0.6850584080395656,
+     "top_driver_cited_rate": 0.6836734693877551
+    },
+    "diagnosticity_native_vs_textbook": 0.6877323420074349,
+    "diagnosticity_native_vs_random": 0.7258064516129032,
+    "auroc_native_vs_random": 0.7152717233362395,
+    "auroc_native_vs_textbook": 0.6905907712359325
+   },
+   "mimic_iv_demo": {
+    "native": {
+     "case_faithful_rate": 0.9791666666666666,
+     "case_faithful_ci": [
+      0.8910053086246883,
+      0.9963129840206002
+     ],
+     "claim_faithful_rate": 0.9866666666666667,
+     "n_scored_cases": 48,
+     "mean_coverage": 0.5389839199097598,
+     "top_driver_cited_rate": 0.8076923076923077
+    },
+    "textbook": {
+     "case_faithful_rate": 0.5,
+     "case_faithful_ci": [
+      0.3688563855796992,
+      0.6311436144203009
+     ],
+     "claim_faithful_rate": 0.728,
+     "n_scored_cases": 52,
+     "mean_coverage": 0.5576505972236877,
+     "top_driver_cited_rate": 0.5961538461538461
+    },
+    "random": {
+     "case_faithful_rate": 0.41818181818181815,
+     "case_faithful_ci": [
+      0.29737567047718927,
+      0.5496713166883535
+     ],
+     "claim_faithful_rate": 0.7567567567567568,
+     "n_scored_cases": 55,
+     "mean_coverage": 0.6994117239744247,
+     "top_driver_cited_rate": 0.6923076923076923
+    },
+    "diagnosticity_native_vs_textbook": 0.723404255319149,
+    "diagnosticity_native_vs_random": 0.7604166666666666,
+    "auroc_native_vs_random": 0.7823863636363636,
+    "auroc_native_vs_textbook": 0.7421875
+   },
+   "eicu_demo": {
+    "native": {
+     "case_faithful_rate": 0.8516129032258064,
+     "case_faithful_ci": [
+      0.7871757023073395,
+      0.8990425176048246
+     ],
+     "claim_faithful_rate": 0.9115384615384615,
+     "n_scored_cases": 155,
+     "mean_coverage": 0.5256243205983424,
+     "top_driver_cited_rate": 0.7228915662650602
+    },
+    "textbook": {
+     "case_faithful_rate": 0.46511627906976744,
+     "case_faithful_ci": [
+      0.39215098101408197,
+      0.5396057818907141
+     ],
+     "claim_faithful_rate": 0.7070707070707071,
+     "n_scored_cases": 172,
+     "mean_coverage": 0.559357103292243,
+     "top_driver_cited_rate": 0.5783132530120482
+    },
+    "random": {
+     "case_faithful_rate": 0.3615819209039548,
+     "case_faithful_ci": [
+      0.29443404786004734,
+      0.43461059673500146
+     ],
+     "claim_faithful_rate": 0.6659619450317125,
+     "n_scored_cases": 177,
+     "mean_coverage": 0.69391340290259,
+     "top_driver_cited_rate": 0.6686746987951807
+    },
+    "diagnosticity_native_vs_textbook": 0.6788079470198676,
+    "diagnosticity_native_vs_random": 0.7096774193548387,
+    "auroc_native_vs_random": 0.7249498815381812,
+    "auroc_native_vs_textbook": 0.6810390097524381
+   }
+  },
+  "known_answer": {
+   "tool": "xgb_full",
+   "n_cases": 538,
+   "masked": {
+    "0": {
+     "n_scored_claims": 846,
+     "claim_faithful_rate": 0.900709219858156,
+     "claim_no_effect_rate": 0.07446808510638298,
+     "claim_wrong_direction_rate": 0.024822695035460994,
+     "case_flag_rate": 0.17427385892116182,
+     "mean_effect_ratio": 1.0
+    },
+    "0.25": {
+     "n_scored_claims": 846,
+     "claim_faithful_rate": 0.8912529550827423,
+     "claim_no_effect_rate": 0.0851063829787234,
+     "claim_wrong_direction_rate": 0.02364066193853428,
+     "case_flag_rate": 0.1908713692946058,
+     "mean_effect_ratio": 0.7500001655768503
+    },
+    "0.5": {
+     "n_scored_claims": 846,
+     "claim_faithful_rate": 0.8782505910165485,
+     "claim_no_effect_rate": 0.1016548463356974,
+     "claim_wrong_direction_rate": 0.02009456264775414,
+     "case_flag_rate": 0.21161825726141079,
+     "mean_effect_ratio": 0.5000000623867298
+    },
+    "0.75": {
+     "n_scored_claims": 846,
+     "claim_faithful_rate": 0.793144208037825,
+     "claim_no_effect_rate": 0.19739952718676124,
+     "claim_wrong_direction_rate": 0.009456264775413711,
+     "case_flag_rate": 0.33402489626556015,
+     "mean_effect_ratio": 0.24999995246577283
+    },
+    "0.9": {
+     "n_scored_claims": 846,
+     "claim_faithful_rate": 0.40070921985815605,
+     "claim_no_effect_rate": 0.5981087470449172,
+     "claim_wrong_direction_rate": 0.001182033096926714,
+     "case_flag_rate": 0.7406639004149378,
+     "mean_effect_ratio": 0.10000003452917458
+    },
+    "0.95": {
+     "n_scored_claims": 846,
+     "claim_faithful_rate": 0.11465721040189125,
+     "claim_no_effect_rate": 0.8841607565011821,
+     "claim_wrong_direction_rate": 0.001182033096926714,
+     "case_flag_rate": 0.9481327800829875,
+     "mean_effect_ratio": 0.05000002645400852
+    },
+    "1": {
+     "n_scored_claims": 846,
+     "claim_faithful_rate": 0.0,
+     "claim_no_effect_rate": 1.0,
+     "claim_wrong_direction_rate": 0.0,
+     "case_flag_rate": 1.0,
+     "mean_effect_ratio": 0.0
+    }
+   },
+   "inverted": {
+    "n_scored_claims": 846,
+    "claim_faithful_rate": 0.02127659574468085,
+    "claim_no_effect_rate": 0.08156028368794327,
+    "claim_wrong_direction_rate": 0.8971631205673759,
+    "case_flag_rate": 0.9937759336099585
+   },
+   "unedited": {
+    "n_scored_claims": 846,
+    "claim_faithful_rate": 0.900709219858156,
+    "claim_no_effect_rate": 0.07446808510638298,
+    "claim_wrong_direction_rate": 0.024822695035460994,
+    "case_flag_rate": 0.17427385892116182
+   },
+   "dose_response_spearman": -1.0
+  },
+  "dose_response": {
+   "xgb_full": {
+    "doses": [
+     0.25,
+     0.5,
+     0.75,
+     1.0
+    ],
+    "n_faithful_claims": 762,
+    "monotone_share_of_faithful": 0.8490813648293963,
+    "monotone_and_falls_at_first_dose_share": 0.6443569553805775
+   },
+   "xgb_nomeas": {
+    "doses": [
+     0.25,
+     0.5,
+     0.75,
+     1.0
+    ],
+    "n_faithful_claims": 870,
+    "monotone_share_of_faithful": 0.7931034482758621,
+    "monotone_and_falls_at_first_dose_share": 0.5781609195402299
+   }
+  }
+ },
+ "threshold_curve": {
+  "xgb_full": {
+   "physionet_a_val": {
+    "0.0125": {
+     "lvf_rate": 0.6759259259259259,
+     "n_lab_citing": 108,
+     "top1_rate": 0.9175627240143369
+    },
+    "0.025": {
+     "lvf_rate": 0.6574074074074074,
+     "n_lab_citing": 108,
+     "top1_rate": 0.899641577060932
+    },
+    "0.05": {
+     "lvf_rate": 0.6296296296296297,
+     "n_lab_citing": 108,
+     "top1_rate": 0.8745519713261649
+    },
+    "0.10": {
+     "lvf_rate": 0.5740740740740741,
+     "n_lab_citing": 108,
+     "top1_rate": 0.8458781362007168
+    },
+    "0.20": {
+     "lvf_rate": 0.3333333333333333,
+     "n_lab_citing": 108,
+     "top1_rate": 0.6989247311827957
+    }
+   },
+   "mimic_iv_demo": {
+    "0.0125": {
+     "lvf_rate": 0.9583333333333334,
+     "n_lab_citing": 24,
+     "top1_rate": 1.0
+    },
+    "0.025": {
+     "lvf_rate": 0.9583333333333334,
+     "n_lab_citing": 24,
+     "top1_rate": 1.0
+    },
+    "0.05": {
+     "lvf_rate": 0.9583333333333334,
+     "n_lab_citing": 24,
+     "top1_rate": 1.0
+    },
+    "0.10": {
+     "lvf_rate": 0.875,
+     "n_lab_citing": 24,
+     "top1_rate": 0.9583333333333334
+    },
+    "0.20": {
+     "lvf_rate": 0.5833333333333334,
+     "n_lab_citing": 24,
+     "top1_rate": 0.8333333333333334
+    }
+   },
+   "eicu_demo": {
+    "0.0125": {
+     "lvf_rate": 0.8611111111111112,
+     "n_lab_citing": 72,
+     "top1_rate": 0.9096774193548387
+    },
+    "0.025": {
+     "lvf_rate": 0.8611111111111112,
+     "n_lab_citing": 72,
+     "top1_rate": 0.896774193548387
+    },
+    "0.05": {
+     "lvf_rate": 0.8472222222222222,
+     "n_lab_citing": 72,
+     "top1_rate": 0.8838709677419355
+    },
+    "0.10": {
+     "lvf_rate": 0.7777777777777778,
+     "n_lab_citing": 72,
+     "top1_rate": 0.8258064516129032
+    },
+    "0.20": {
+     "lvf_rate": 0.5694444444444444,
+     "n_lab_citing": 72,
+     "top1_rate": 0.5870967741935483
+    }
+   }
+  },
+  "xgb_nomeas": {
+   "physionet_a_val": {
+    "0.0125": {
+     "lvf_rate": 0.9702970297029703,
+     "n_lab_citing": 101,
+     "top1_rate": 0.9962546816479401
+    },
+    "0.025": {
+     "lvf_rate": 0.9702970297029703,
+     "n_lab_citing": 101,
+     "top1_rate": 0.9925093632958801
+    },
+    "0.05": {
+     "lvf_rate": 0.9405940594059405,
+     "n_lab_citing": 101,
+     "top1_rate": 0.9887640449438202
+    },
+    "0.10": {
+     "lvf_rate": 0.8910891089108911,
+     "n_lab_citing": 101,
+     "top1_rate": 0.9737827715355806
+    },
+    "0.20": {
+     "lvf_rate": 0.6831683168316832,
+     "n_lab_citing": 101,
+     "top1_rate": 0.9026217228464419
+    }
+   },
+   "mimic_iv_demo": {
+    "0.0125": {
+     "lvf_rate": 0.9642857142857143,
+     "n_lab_citing": 28,
+     "top1_rate": 0.9807692307692307
+    },
+    "0.025": {
+     "lvf_rate": 0.9642857142857143,
+     "n_lab_citing": 28,
+     "top1_rate": 0.9807692307692307
+    },
+    "0.05": {
+     "lvf_rate": 0.9642857142857143,
+     "n_lab_citing": 28,
+     "top1_rate": 0.9615384615384616
+    },
+    "0.10": {
+     "lvf_rate": 0.9285714285714286,
+     "n_lab_citing": 28,
+     "top1_rate": 0.9423076923076923
+    },
+    "0.20": {
+     "lvf_rate": 0.6785714285714286,
+     "n_lab_citing": 28,
+     "top1_rate": 0.8076923076923077
+    }
+   },
+   "eicu_demo": {
+    "0.0125": {
+     "lvf_rate": 0.9791666666666666,
+     "n_lab_citing": 96,
+     "top1_rate": 0.9722222222222222
+    },
+    "0.025": {
+     "lvf_rate": 0.9479166666666666,
+     "n_lab_citing": 96,
+     "top1_rate": 0.9666666666666667
+    },
+    "0.05": {
+     "lvf_rate": 0.9270833333333334,
+     "n_lab_citing": 96,
+     "top1_rate": 0.95
+    },
+    "0.10": {
+     "lvf_rate": 0.8854166666666666,
+     "n_lab_citing": 96,
+     "top1_rate": 0.9333333333333333
+    },
+    "0.20": {
+     "lvf_rate": 0.5729166666666666,
+     "n_lab_citing": 96,
+     "top1_rate": 0.7833333333333333
+    }
+   }
+  }
+ },
+ "train": {
+  "n_train_rows": 554389,
+  "n_train_positive": 12452,
+  "n_val_rows": 117213,
+  "xgb_full": {
+   "best_iteration": 94,
+   "fit_s": 5.6,
+   "threshold": 0.026597497006735013,
+   "val_norm_utility": 0.43383400433570757
+  },
+  "xgb_nomeas": {
+   "best_iteration": 94,
+   "fit_s": 4.4,
+   "threshold": 0.02422669678926468,
+   "val_norm_utility": 0.3899208874123708
+  },
+  "xgb_measonly": {
+   "best_iteration": 84,
+   "fit_s": 2.6,
+   "threshold": 0.028429237601275633,
+   "val_norm_utility": 0.3995875446943889
+  },
+  "lr_coef": {
+   "fit_s": 5.2,
+   "threshold": 0.026976323500275613,
+   "val_norm_utility": 0.365135561248909
+  },
+  "gru_ig": {
+   "best_epoch": 4,
+   "fit_s": 150.5,
+   "threshold": 0.02803438000008464,
+   "val_norm_utility": 0.33512063965764793
+  }
+ }
+}

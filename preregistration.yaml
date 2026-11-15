@@ -1,0 +1,158 @@
+# Pre-registration: lab-value faithfulness of sepsis-alert explanations under transport
+# Status: FROZEN 2026-11-15 (git tag prereg-v1; configs/prereg.lock.json). Freezing = git commit + tag prereg-v1 + SHA-256 lock (configs/prereg.lock.json) + re-freeze of
+# configs/frozen.yaml so the code protocol matches this file. Any change after freezing is logged by name in the README
+# changelog with before and after numbers.
+id: glassbox-prereg-v1
+version: 1
+drafted: 2026-11-15
+status: frozen
+frozen: 2026-11-15
+
+prior_exposure: >
+  Exploratory results exist on PhysioNet A (test patients), PhysioNet B, the MIMIC-IV demo and the eICU demo (README,
+  2026-09-30 to 2026-10-06), under the v1 label rule and without the cohort rules below. They motivated this study and are
+  not confirmatory. On the FULL MIMIC-IV 3.1 and eICU-CRD 2.0 releases only labels, cohort counts and prevalences have been
+  computed (Phase 0: outputs/phase0/); no model has been applied to them. PhysioNet A test and PhysioNet B have been seen
+  before, so their contrast is a replication under new cohort rules, not a first look.
+  Before freezing, the full pipeline was dry-run on PhysioNet A VALIDATION patients and the two demos (unit-test fixtures)
+  to test the code (outputs/study_dryrun/); only counts, timings and the presence of each analysis section were inspected.
+
+novelty_claim: >
+  Not claimed: that a lab's measurement can carry more signal than its value in a sepsis model (reported by Moor et al.,
+  eClinicalMedicine 2023). Not claimed: that attribution rankings change across hospitals (Aaron et al. 2026 preprint; Song
+  et al. 2020 for AKI). Claimed: a per-alert test of whether an explanation that cites a lab is true to that lab's value
+  (setting the value to normal lowers the risk), separated from the effect of the lab having been measured, and how the
+  share of value-faithful citations changes at new hospitals and in later eras of the same hospital.
+
+questions:
+  RQ1: >
+    For a sepsis alert model trained on PhysioNet A only, are explanations that cite a lab true to the lab's value, and
+    does the share that is value-faithful fall at new hospitals (PhysioNet B; eICU, by hospital) and in later eras of the
+    same hospital (MIMIC-IV, by anchor_year_group)?
+  RQ2: >
+    Does removing measurement-process information (count, time since last measurement, and visible missingness) restore
+    value-faithful lab citations, at what accuracy cost, and does it shrink the transport drop of RQ1?
+  RQ3: >
+    Are the verdicts stable across bootstrap retrains and across tool and explainer families?
+  order: "E1 and E2 (RQ1, RQ2) run first; E3 and E4 (RQ3) are a robustness section and must not delay them."
+
+terms:
+  lab: [Lactate, Creatinine, Bilirubin_total, Platelets, WBC, BUN, Glucose, pH, PaCO2, HCO3]   # testable labs; FiO2 is a setting
+  value_edit: "verify.perturb 'ablate': every observation of the cited lab on its abnormal side in the 24 h window set to the Sepsis-3 reference value"
+  measurement_edit: "verify.perturb 'missing': every observation of the cited lab in the window deleted"
+  materiality: "risk change >= max(0.001, 0.05 x baseline risk) (frozen verify.min_effect_abs / min_effect_rel)"
+  value_faithful_claim: "a scored lab claim (cited in the top 3, observed, abnormal) whose value edit lowers risk by at least the materiality threshold"
+  measurement_driven_claim: "a scored lab claim that is not value-faithful and whose measurement edit changes risk by at least the threshold"
+  lab_citing_alert: "an alert with at least one scored lab claim among its top 3 cited items"
+  LVF_alert: "1 if every scored lab claim of a lab-citing alert is value-faithful, else 0"
+
+datasets:
+  physionet_a: {role: "training (70% of patients), validation (15%, threshold choice), internal test (15%)", split_seed: 2026, labels: "Challenge SepsisLabel as distributed"}
+  physionet_b: {role: "new hospital (Emory); never used for training or tuning", labels: "Challenge SepsisLabel as distributed"}
+  mimic_iv: {release: "3.1 (full, credentialed)", role: "SAME HOSPITAL as physionet_a (Beth Israel Deaconess), LATER ERAS; era = anchor_year_group; never described as a new hospital", labels: "ricu rule (below)"}
+  eicu: {release: "2.0 (full, credentialed)", role: "new hospitals; hospital-level analysis", labels: "ricu rule with antibiotic-only suspicion (proxy); every eICU result is labelled proxy-based"}
+  not_used: {mimic_iv_demo: "unit-test fixture only", eicu_demo: "unit-test fixture only", hirid: "not available", amsterdamumcdb: "not available"}
+  overlap_note: >
+    The collection years of set A are not documented in the sources read, so set A patients may also appear in MIMIC-IV
+    eras up to 2017-2019 (limitation). Set A was released for the 2019 Challenge, so the 2020-2022 era cannot contain them;
+    sensitivity S3 uses that era alone.
+
+labels:
+  primary: >
+    ricu sep3 defaults (verified 2026-11-15 on the ricu reference pages): suspected infection = IV antibiotic and blood
+    culture (antibiotic first: culture within 24 h; culture first: antibiotic within 72 h; SI time = the earlier); only the
+    FIRST suspected-infection time; SOFA increase >= 2 over its running minimum since ICU admission, from 48 h before to 24 h
+    after SI; onset = earlier of SI and SOFA time. eICU: first IV antibiotic only (cultures exist for 1.46% of stays).
+    Culture scope fixed to blood before any model output on the full data (Phase 0 gave 5.96% blood vs 4.98% any culture
+    against the published 5.6%).
+  secondary_sensitivity_S1: "the v1 rule of the exploratory runs (all suspicion episodes, absolute SOFA >= 2 from 24 h before to 12 h after), named in advance so it cannot serve as a post-hoc rescue"
+  physionet: "Challenge labels for A and B under both rules (onset = first labelled hour + 6)"
+  label_role: >
+    The verifier does not use labels. The label rule affects only accuracy metrics, the cohort (onset-before-hour-6 exclusion;
+    eICU hospitals without a case) and the correct-versus-wrong alert comparison. The paper says so.
+
+cohort_rules:   # applied to every evaluation set (A test, B, MIMIC-IV, eICU); after Rockenschaub et al., Crit Care Med 2024
+  - "age >= 18"
+  - "ICU stay >= 6 h"
+  - "measurements (any of the 20 variables) in >= 4 hourly bins"
+  - "no gap > 12 h without any measurement"
+  - "exclude septic stays with onset before ICU hour 6 (PhysioNet: labelled from hour 0, i.e. onset <= 6 h)"
+  - "follow-up limited to the first 168 ICU hours (rows after hour 168 dropped; later onsets count as negative)"
+  - "eICU: drop hospitals with no septic stay under the primary labels"
+  - "stays with invalid ICU times dropped (MIMIC-IV 14, eICU 1,213; Phase 0)"
+
+alerts:
+  definition: "first hour with risk >= the tool's threshold, at ICU hour >= 6, one alert per stay (frozen)"
+  cap_per_dataset: 20000   # random sample (seed 2026) if more; raised from 5000 so MIMIC-IV eras and eICU hospitals have enough alerts
+  threshold: "per tool, maximiser of the normalised Challenge utility on PhysioNet A validation patients, then fixed"
+
+tools:   # all trained on PhysioNet A train patients only, frozen hyperparameters, seed 2026
+  xgb_full: "existing XGBoost on 24 h window features (last, hours since, min, max, mean, count per variable; NaN visible to the trees) + exact TreeSHAP summed per variable. Primary tool for E1."
+  xgb_nomeas: "same, without 'hours since' and 'count', and every missing window value imputed with the variable's reference value, so measurement status is invisible. E2."
+  xgb_measonly: "control only: 'hours since' and 'count' features alone (no values). Used in the diagnosticity control."
+  lr_coef: "E3: L2 logistic regression on standardised window features (missing values imputed with the training median plus missing indicators); explanation = coefficient x (x - training mean), summed per variable"
+  gru_ig: "E3: one-layer GRU (hidden 32) on the hourly window (standardised values, missing = 0, plus a measured mask) and static context; explanation = integrated gradients (32 steps, baseline = training mean and mask 0), value and mask attributions summed per variable. Attempted; if not completed, the limitation says two tool families."
+
+experiments:
+  E1: "xgb_full verified on A test, B, MIMIC-IV (by era), eICU (by hospital). Accuracy reported beside every faithfulness number."
+  E2: "xgb_full vs xgb_nomeas on the same datasets; per-lab rates; dose-response (0.25, 0.5, 0.75, 1.0 of the value edit); diagnosticity control."
+  E3: "lr_coef and gru_ig through the same verifier and datasets."
+  E4: "20 bootstrap retrains (patient resampling, seeds 2026+101..120) per tool; each re-verifies a fixed alert set per dataset (the main model's alerts, up to 2000 per dataset, seed 2026)."
+  E5: "not part of this registration (optional; the LLM wording check of round 3 exists on open data only)."
+
+primary_hypothesis:
+  H1: >
+    LVF rate (share of lab-citing alerts with LVF_alert = 1) of xgb_full is lower on PhysioNet B than on PhysioNet A test,
+    AND lower on eICU than on PhysioNet A test.
+  primary_metric: "LVF rate per dataset"
+  test: >
+    Each difference (external minus A test) with a 95% percentile bootstrap CI, B = 2000; resampling unit: patients for A test
+    and B, hospitals for eICU. Intersection-union test: H1 is supported only if both upper CI bounds are below 0 (no
+    multiplicity correction needed).
+  falsified_if: "either CI includes 0, or either difference is positive"
+
+secondary_hypotheses:   # Holm correction across H2-H5, family alpha 0.05; p-values from the bootstrap (two-sided)
+  H2: "Same hospital, later eras: within MIMIC-IV, LVF_alert of xgb_full declines with era (logistic slope on era index 0-4 < 0; patient-cluster bootstrap)."
+  H3: "Mechanism, level: LVF rate of xgb_nomeas is higher than that of xgb_full on PhysioNet A test (difference > 0)."
+  H4: "Mechanism, transport: the drop from A test to eICU is smaller for xgb_nomeas than for xgb_full (difference in differences < 0)."
+  H5: "Robustness: Fleiss kappa across the 20 xgb_full retrains of the 3-category lab verdict per alert (0 no scored lab claim, 1 all scored lab claims value-faithful, 2 otherwise) is lower on eICU than on PhysioNet A test; bootstrap of alerts by cluster (patients; hospitals for eICU), B = 500."
+
+descriptive_not_tested:
+  - "accuracy per tool and dataset: AUROC, AUPRC, normalised utility, encounter sensitivity and specificity (primary and v1 labels)"
+  - "accuracy cost of xgb_nomeas (hourly AUROC difference vs xgb_full, paired cluster bootstrap on the same rows, B = 200)"
+  - "per-lab value-faithful rates (lactate, bilirubin, ...); share of failed lab claims that are measurement-driven"
+  - "LVF for correct (true) vs false alerts"
+  - "eICU: mixed-effects logistic of LVF_alert with a hospital random intercept (statsmodels BinomialBayesMixedGLM, variational Bayes; posterior mean and 95% interval) and GEE with exchangeable hospital clusters as a frequentist check; per-hospital rates for hospitals with >= 10 lab-citing alerts"
+  - "MIMIC-IV per-era rates; top-1 verification (all evidence types) per dataset"
+  - "E3 tools: LVF and top-1 rates per dataset; E4: ICC(2,1) of the per-alert face score"
+
+sensitivity:
+  S1: "v1 label rule (accuracy, cohort, correct vs false alerts)"
+  S2: "H1 contrasts on the top-1 cited item verification rate (all evidence types)"
+  S3: "MIMIC-IV 2020-2022 alone vs PhysioNet A test (the era that cannot contain set A patients)"
+  S4: "materiality threshold curve: relative 0.0125, 0.025, 0.05, 0.10, 0.20"
+
+controls:
+  - "positive: SIRS and Sepsis-3 organ rule tools (explanations faithful by construction; expected 100%)"
+  - "negative: model edited to ignore the evidence (expected 0%); response inverted (expected wrong direction)"
+  - "plausible textbook story and random abnormal evidence (expected below the native explanation)"
+  - "diagnosticity (Zaman and Srivastava, EMNLP 2025): lab claims of xgb_measonly should be classified measurement-driven and those of xgb_nomeas value-faithful; diagnosticity = share classified correctly, chance 0.5"
+
+power_note: >
+  In the exploratory run PhysioNet A test gave 1,168 alerts and 468 scored lab claims; the cohort rules will reduce this.
+  With about 400 lab-citing alerts on A test and 2,000 or more on B and eICU, the 95% CI half-width of a difference near
+  p = 0.5 is about 0.054, so differences below about 8 percentage points may be missed at 80% power (more for eICU after
+  hospital clustering). A null result does not show equivalence.
+
+reporting:
+  - "accuracy next to faithfulness in every table"
+  - "MIMIC-IV labelled 'same hospital, later eras' in every table, figure and sentence; new-hospital claims rest on PhysioNet B and eICU only"
+  - "eICU results labelled proxy-based"
+  - "null and contradicting results reported as found; a result contradicting the thesis is stated first"
+  - "no FDA exemption claim (sepsis alerts are time-critical and fail Criterion 4 in the January 2026 CDS guidance); faithfulness framed as a transparency measure"
+  - "no cross-country claim"
+  - "aggregates only; any stratified cell with n < 10 suppressed"
+
+reproducibility:
+  seeds: {main: 2026, retrains: "2026+101 .. 2026+120", alert_sample: 2026, bootstrap: 2026}
+  rerun: "a cache-cleared full re-run must reproduce every reported number; all tests pass"

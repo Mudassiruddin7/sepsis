@@ -1,0 +1,21 @@
+tool,dataset,labels,alerts,n,lvf_rate
+xgb_full,PhysioNet A validation (dry run),primary,true_alert,,
+xgb_full,PhysioNet A validation (dry run),primary,false_or_early_alert,103.0,0.6213592233009708
+xgb_full,MIMIC-IV demo (dry run),primary,true_alert,,
+xgb_full,MIMIC-IV demo (dry run),primary,false_or_early_alert,22.0,0.9545454545454546
+xgb_full,MIMIC-IV demo (dry run),S1_v1,true_alert,,
+xgb_full,MIMIC-IV demo (dry run),S1_v1,false_or_early_alert,18.0,0.9444444444444444
+xgb_full,eICU demo (dry run),primary,true_alert,11.0,0.9090909090909091
+xgb_full,eICU demo (dry run),primary,false_or_early_alert,61.0,0.8360655737704918
+xgb_full,eICU demo (dry run),S1_v1,true_alert,15.0,0.8
+xgb_full,eICU demo (dry run),S1_v1,false_or_early_alert,57.0,0.8596491228070176
+xgb_nomeas,PhysioNet A validation (dry run),primary,true_alert,,
+xgb_nomeas,PhysioNet A validation (dry run),primary,false_or_early_alert,100.0,0.94
+xgb_nomeas,MIMIC-IV demo (dry run),primary,true_alert,,
+xgb_nomeas,MIMIC-IV demo (dry run),primary,false_or_early_alert,25.0,0.96
+xgb_nomeas,MIMIC-IV demo (dry run),S1_v1,true_alert,,
+xgb_nomeas,MIMIC-IV demo (dry run),S1_v1,false_or_early_alert,21.0,0.9523809523809523
+xgb_nomeas,eICU demo (dry run),primary,true_alert,12.0,1.0
+xgb_nomeas,eICU demo (dry run),primary,false_or_early_alert,84.0,0.9166666666666666
+xgb_nomeas,eICU demo (dry run),S1_v1,true_alert,23.0,1.0
+xgb_nomeas,eICU demo (dry run),S1_v1,false_or_early_alert,73.0,0.9041095890410958
