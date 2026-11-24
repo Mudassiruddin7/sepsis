@@ -106,7 +106,7 @@ A verifier that flags everything, or nothing, would be useless, so its behaviour
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig2_design.pdf}
-  \caption{Study design: train at one hospital, audit unchanged in three settings.}
+  \caption{Study design with training at one hospital and unchanged audits in three settings.}
   \label{fig:design}
 \end{figure*}
 
@@ -226,7 +226,7 @@ Validation of the checker & none reported & \textbf{diagnosticity 92.7--97.2\% (
 The primary explanation names a laboratory variable once and adds up its value and measurement features, as clinical reason panels do. A natural objection is that this grouping manufactures the result. An exploratory analysis, run after the pre-registration and reported as such, split the same model's TreeSHAP contributions into two items per variable, ``lactate value'' and ``lactate draws'', and re-verified the same alerts; the grouped explanation reproduced the confirmatory verdicts exactly on all four datasets. Under the split explanation, 97.8\% to 99.5\% of lactate citations became draws items, so the model's reliance on order history is visible regardless of presentation (Table~\ref{tab:split}). Value items then passed their test in 95.1\% to 98.1\% of cases. Draws items, tested by removing the draws, passed in only 36.5\% to 40.5\%, because the model also reads a never-measured lab as a risk signal; deleting the record is therefore not a neutral baseline for a claim about ordering. Honest labelling makes value claims trustworthy but does not, by itself, make order-history claims verifiable.
 
 \begin{table}[t]
-\caption{Exploratory split explanations: value items versus draws items.}
+\caption{Exploratory split explanations with value items and draws items reported separately.}
 \label{tab:split}
 \small
 \begin{tabular}{lrrr}
