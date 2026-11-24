@@ -1,0 +1,6 @@
+physionet_a_test {"grouped_reproduces_confirmatory": true, "share_lab_items_that_are_draws": 0.5421511627906976} grouped 0.631 split 0.583 (14s)
+physionet_b {"grouped_reproduces_confirmatory": true, "share_lab_items_that_are_draws": 0.5588673621460507} grouped 0.626 split 0.582 (16s)
+mimic_iv {"grouped_reproduces_confirmatory": true, "share_lab_items_that_are_draws": 0.4415832749059851} grouped 0.725 split 0.588 (28s)
+eicu {"grouped_reproduces_confirmatory": true, "share_lab_items_that_are_draws": 0.21394121394121393} grouped 0.831 split 0.785 (41s)
+wrote outputs/study/split_explanations.json
+exit=0
