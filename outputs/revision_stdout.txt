@@ -1,0 +1,11 @@
+physionet_a_test: reproduces=True (21s)
+physionet_b: reproduces=True (33s)
+mimic_iv: reproduces=True (115s)
+eicu: reproduces=True (226s)
+mixed r=0.0: {'n_lactate_citations': 935, 'value_faithful': 0.008556149732620321, 'measurement_driven_of_failed': 1.0, 'estimated_value_share_median': 0.0, 'true_value_share_median': 0.0, 'spearman_est_vs_true': None}
+mixed r=0.25: {'n_lactate_citations': 940, 'value_faithful': 0.9042553191489362, 'measurement_driven_of_failed': 1.0, 'estimated_value_share_median': 0.23080860142475879, 'true_value_share_median': 0.21755817532539368, 'spearman_est_vs_true': 0.9648368705556539}
+mixed r=0.5: {'n_lactate_citations': 938, 'value_faithful': 0.9115138592750534, 'measurement_driven_of_failed': 1.0, 'estimated_value_share_median': 0.4883036412264104, 'true_value_share_median': 0.4561542868614197, 'spearman_est_vs_true': 0.9765070605041}
+mixed r=0.75: {'n_lactate_citations': 861, 'value_faithful': 0.983739837398374, 'measurement_driven_of_failed': 1.0, 'estimated_value_share_median': 0.7541543598565268, 'true_value_share_median': 0.7516223192214966, 'spearman_est_vs_true': 0.9749859981605258}
+mixed r=1.0: {'n_lactate_citations': 767, 'value_faithful': 1.0, 'measurement_driven_of_failed': None, 'estimated_value_share_median': 0.9795593618984269, 'true_value_share_median': 1.0, 'spearman_est_vs_true': None}
+wrote outputs/study/revision.json (271s)
+exit=0

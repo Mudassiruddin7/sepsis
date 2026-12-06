@@ -102,28 +102,29 @@ def fig_verifier():
     b.append(lines(796, 136, ["lactate set to normal (1.0),", "draws kept"], 19, INK2))
     b.append(text(742, 214, "risk 31% \u2192 30%", 25, INK, 700))
     b.append(icon("circle-x", 742, 228, 34, ORANGE, 2))
-    b.append(text(784, 252, "the value did not drive the alert", 19, ORANGE, 700))
+    b.append(text(784, 252, "the level barely moved the risk", 19, ORANGE, 700))
     b.append(card(722, 300, 368, 220, BLUE_L, "#b9d3f4"))
     b.append(icon("eraser", 740, 318, 44, BLUE))
     b.append(text(796, 340, "Test B \u00b7 remove the draws", 23, INK, 700))
     b.append(lines(796, 372, ["lactate never measured,", "everything else unchanged"], 19, INK2))
     b.append(text(742, 452, "risk 31% \u2192 19%", 25, INK, 700))
     b.append(icon("circle-check", 742, 466, 34, BLUE, 2))
-    b.append(text(784, 490, "the draws drove the alert", 19, BLUE, 700))
+    b.append(text(784, 490, "the alert followed the draws", 19, BLUE, 700))
     b.append(arrow(1094, 170, 1128, 250))
     b.append(arrow(1094, 410, 1128, 330))
     # 4 verdict
     b.append(card(1134, 20, 250, 500, GOLD_L, "#efd391"))
     b.append(step(4, 1152, 64, "Verdict"))
     b.append(icon("zoom-check", 1152, 88, 52, INK))
-    b.append(lines(1152, 186, ["Explanation said:"], 19, MUTED))
-    b.append(text(1152, 216, "lactate level", 25, INK, 700))
-    b.append(lines(1152, 264, ["Model actually used:"], 19, MUTED))
-    b.append(text(1152, 294, "lactate orders", 25, BLUE, 700))
+    b.append(lines(1152, 186, ["Label shown:"], 19, MUTED))
+    b.append(text(1152, 216, "Lactate", 25, INK, 700))
+    b.append(lines(1152, 264, ["Model responded to:"], 19, MUTED))
+    b.append(text(1152, 294, "lactate being drawn", 23, BLUE, 700))
     b.append(f'<line x1="1152" y1="330" x2="1364" y2="330" stroke="#efd391" stroke-width="1.5"/>')
-    b.append(lines(1152, 372, ["Citation is", "NOT true to", "the value"], 27, ORANGE, 1.12, weight=700))
-    b.append(text(16, 566, "Illustrative case. Across 45,246 audited alerts, lactate citations were true to the value in only 20\u201342% of alerts;"
-                  " 98\u201399% of the failures were driven by the draws.", 19, MUTED))
+    b.append(lines(1152, 368, ["Draw-driven", "citation"], 27, ORANGE, 1.12, weight=700))
+    b.append(lines(1152, 448, ["one label bundled", "value and draws"], 18, INK2))
+    b.append(text(16, 566, "Illustrative case. Across four datasets, lactate citations were value-faithful in 20\u201342% of alerts;"
+                  " in 98\u201399% of the rest, removing the draws moved the risk.", 19, MUTED))
     return svg(W, H, "".join(b)), W, H
 
 

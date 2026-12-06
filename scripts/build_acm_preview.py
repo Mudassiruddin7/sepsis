@@ -90,7 +90,7 @@ class Doc:
 
     def math(self, m: str) -> str:
         rep = [(r"\tau", "τ"), (r"\geq", "≥"), (r"\leq", "≤"), (r"\max", "max"), (r"\kappa", "κ"), (r"\Delta", "Δ"),
-               (r"\rightarrow", "→"), (r"\cdot", "·"), (r"\,", "&thinsp;"), (r"\_", "_")]
+               (r"\rightarrow", "→"), (r"\cdot", "·"), (r"\,", "&thinsp;"), (r"\_", "_"), (r"\rho", "ρ"), (r"\mu", "μ")]
         for a, b in rep:
             m = m.replace(a, b)
         m = re.sub(r"_\{([^}]*)\}", r"<sub>\1</sub>", m)
@@ -120,7 +120,7 @@ class Doc:
             return "[" + ", ".join(str(n) for n in sorted(nums)) + "]"
         s = re.sub(r"\\cite\{([^}]*)\}", cite, s)
         s = re.sub(r"\\ref\{([^}]*)\}", lambda m: self.labels.get(m.group(1), "?"), s)
-        s = s.replace(r"\\", "<br>")
+        s = s.replace(r"\\", "<br>").replace(r"\quad", "&emsp;")
         return s
 
     def fig_src(self, path: str) -> str:
@@ -163,7 +163,11 @@ class Doc:
                    f'<p class="ccs"><b>CCS Concepts:</b> ' + "; ".join("• " + c.replace("~", " → ") for c in ccs) + "</p>"
                    f'<p class="ccs"><b>Keywords:</b> {kw}</p></div>')
         out.append(self.body(body))
-        out.append('<h1 class="sec">References</h1><div class="refs">' + self.references() + "</div></div>")
+        app = t.split(r"\appendix", 1)[1].split(r"\end{document}", 1)[0] if r"\appendix" in t else ""
+        out.append('<h1 class="sec">References</h1><div class="refs">' + self.references() + "</div>")
+        if app:
+            out.append(self.body(app, letters=True))
+        out.append("</div>")
         return f'<!doctype html><html><head><meta charset="utf-8"><title>{H.escape(title)}</title><style>{CSS}</style></head><body>{"".join(out)}</body></html>'
 
     def figure(self, block: str, kind: str) -> str:
@@ -190,12 +194,16 @@ class Doc:
         h = ['<tr class="top">' + "".join(f"<td>{self.inline(c)}</td>" for c in cells(hdr)) + "</tr>"]
         for k, r in enumerate(lines):
             cls = ' class="last"' if k == len(lines) - 1 else ""
+            mc = re.match(r"\s*\\multicolumn\{(\d+)\}\{[^}]*\}\{(.*)\}\s*$", r.strip(), re.S)
+            if mc:
+                h.append(f'<tr{cls}><td colspan="{mc.group(1)}">{self.inline(mc.group(2))}</td></tr>')
+                continue
             h.append(f"<tr{cls}>" + "".join(f'<td class="{"r" if j < len(al) and al[j] == "r" else ""}">{self.inline(c)}</td>'
                                              for j, c in enumerate(cells(r))) + "</tr>")
         return (f'<div class="{"wide" if wide else "tbl1"}"><div class="tcap"><b>Table {n}:</b> {self.inline(cap)}</div>'
                 f'<table>{"".join(h)}</table></div>')
 
-    def body(self, b: str) -> str:
+    def body(self, b: str, letters: bool = False) -> str:
         blocks = []
         def stash(html):
             blocks.append(html)
@@ -227,7 +235,8 @@ class Doc:
             if m:
                 sec += 1
                 sub = 0
-                out.append(f'<h1 class="sec">{sec} {self.inline(m.group(1))}</h1>')
+                num = chr(64 + sec) if letters else str(sec)
+                out.append(f'<h1 class="sec">{num} {self.inline(m.group(1))}</h1>')
                 p = m.group(2).strip()
                 if not p:
                     continue
@@ -251,15 +260,37 @@ class Doc:
                     out.append(f"<p>{self.inline(part.strip())}</p>")
         return "".join(out)
 
+    @staticmethod
+    def detex(t: str) -> str:
+        t = re.sub(r"\{\\v\{(\w)\}\}", lambda m: {"c": "č", "s": "š", "z": "ž"}.get(m.group(1), m.group(1)), t)
+        t = t.replace("\\&", "&").replace("``", "“").replace("''", "”").replace("--", "–")
+        return t.replace("{", "").replace("}", "")
+
+    def authors(self, a: str) -> str:
+        """'Last, F. and Last2, G. and others' -> 'F. Last, G. Last2, et al.' (ACM style)."""
+        names, etal = [], False
+        for part in [p.strip() for p in self.detex(a).split(" and ")]:
+            if part == "others":
+                etal = True
+                continue
+            if "," in part:
+                last, first = [x.strip() for x in part.split(",", 1)]
+                names.append(f"{first} {last}")
+            else:
+                names.append(part)
+        if etal:
+            return ", ".join(names) + ", et al."
+        return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
+
     def references(self) -> str:
         res = []
         for i, k in enumerate(self.cites, 1):
             typ, f = self.bib[k]
-            auth = f.get("author", "").replace(" and others", ", et al.").replace(" and ", ", ")
-            title = f.get("title", "").replace("{", "").replace("}", "")
+            auth = self.authors(f.get("author", ""))
+            title = self.detex(f.get("title", ""))
             venue = f.get("journal") or f.get("booktitle") or f.get("howpublished", "")
-            venue = re.sub(r"\\url\{([^}]*)\}", r"\1", venue).replace("{", "").replace("}", "")
-            bits = [f"{auth}. {f.get('year', '')}. {title}. <i>{venue}</i>"]
+            venue = self.detex(re.sub(r"\\url\{([^}]*)\}", r"\1", venue))
+            bits = [f"{auth}{'' if auth.endswith('.') else '.'} {f.get('year', '')}. {title}. <i>{venue}</i>"]
             if f.get("volume"):
                 bits.append(f" {f['volume']}" + (f", {f['number']}" if f.get("number") else ""))
             if f.get("pages"):

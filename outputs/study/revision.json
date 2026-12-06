@@ -1,0 +1,631 @@
+{
+ "note": "EXPLORATORY analyses requested in review, after prereg-v1 (README item 32). Aggregates only.",
+ "reference_values": {
+  "Lactate": 1.0,
+  "Creatinine": 0.9,
+  "Bilirubin_total": 0.6,
+  "Platelets": 250,
+  "WBC": 8.0,
+  "BUN": 14,
+  "Glucose": 100,
+  "pH": 7.4,
+  "PaCO2": 40,
+  "HCO3": 24
+ },
+ "datasets": {
+  "physionet_a_test": {
+   "grouped_reproduces_confirmatory": true,
+   "denominators": {
+    "alerts": 1133,
+    "lab_citing_alerts": 374,
+    "lab_citations": 1152,
+    "lab_citations_scored": 458,
+    "lab_citations_normal_value": 457,
+    "lab_citations_not_measured": 237,
+    "all_citations": 3399,
+    "all_citations_scored": 1956,
+    "claim_faithfulness_all_items": 0.9003067484662577,
+    "fully_verified_alerts": 0.8272980501392758
+   },
+   "thin_count_all_labs": {
+    "n_scored": 458,
+    "value_faithful": 0.6965065502183406,
+    "failed_n": 139,
+    "failed_thin_lowers": 0.06474820143884892,
+    "failed_count_lowers": 0.03597122302158273,
+    "failed_delete_moves": 0.9712230215827338,
+    "all_thin_lowers": 0.056768558951965066,
+    "all_count_lowers": 0.028384279475982533
+   },
+   "thin_count_lactate": {
+    "n_scored": 159,
+    "value_faithful": 0.20125786163522014,
+    "failed_n": 127,
+    "failed_thin_lowers": 0.07086614173228346,
+    "failed_count_lowers": 0.03937007874015748,
+    "failed_delete_moves": 0.9763779527559056,
+    "all_thin_lowers": 0.06918238993710692,
+    "all_count_lowers": 0.03773584905660377
+   },
+   "per_lab": {
+    "BUN": {
+     "n": 12,
+     "value_faithful": 1.0
+    },
+    "Creatinine": {
+     "n": 119,
+     "value_faithful": 0.9915966386554622
+    },
+    "Glucose": {
+     "n": 20,
+     "value_faithful": 0.85
+    },
+    "HCO3": {
+     "n": 38,
+     "value_faithful": 1.0
+    },
+    "Lactate": {
+     "n": 159,
+     "value_faithful": 0.20125786163522014
+    },
+    "WBC": {
+     "n": 90,
+     "value_faithful": 1.0
+    }
+   },
+   "calibration": {
+    "full": {
+     "brier": 0.01566969068638771,
+     "mean_predicted": 0.02112019449646735,
+     "observed_rate": 0.016894388588124087,
+     "calibration_intercept": 0.1285271745933351,
+     "calibration_slope": 1.119433862547393
+    },
+    "nomeas": {
+     "brier": 0.015750785137553538,
+     "mean_predicted": 0.021192996704122127,
+     "observed_rate": 0.016894388588124087,
+     "calibration_intercept": 0.1189870607189672,
+     "calibration_slope": 1.1150185985611152
+    }
+   },
+   "alerting": {
+    "full": {
+     "auroc": 0.8463005387592712,
+     "utility": 0.40384496225153677,
+     "encounters_alerted": 0.41311584553928093,
+     "sensitivity_encounter": 0.8916256157635468,
+     "specificity_encounter": 0.6215637272402713
+    },
+    "nomeas": {
+     "auroc": 0.8333256498013875,
+     "utility": 0.3789733722503954,
+     "encounters_alerted": 0.44507323568575236,
+     "sensitivity_encounter": 0.8768472906403941,
+     "specificity_encounter": 0.5862192074259194
+    }
+   }
+  },
+  "physionet_b": {
+   "grouped_reproduces_confirmatory": true,
+   "denominators": {
+    "alerts": 4113,
+    "lab_citing_alerts": 1528,
+    "lab_citations": 4253,
+    "lab_citations_scored": 1811,
+    "lab_citations_normal_value": 1648,
+    "lab_citations_not_measured": 794,
+    "all_citations": 12338,
+    "all_citations_scored": 6122,
+    "claim_faithfulness_all_items": 0.8810846128716106,
+    "fully_verified_alerts": 0.8071389042612064
+   },
+   "thin_count_all_labs": {
+    "n_scored": 1811,
+    "value_faithful": 0.6802871341800111,
+    "failed_n": 579,
+    "failed_thin_lowers": 0.05181347150259067,
+    "failed_count_lowers": 0.039723661485319514,
+    "failed_delete_moves": 0.9706390328151986,
+    "all_thin_lowers": 0.05080066261733849,
+    "all_count_lowers": 0.027056874654886803
+   },
+   "thin_count_lactate": {
+    "n_scored": 634,
+    "value_faithful": 0.20347003154574134,
+    "failed_n": 505,
+    "failed_thin_lowers": 0.053465346534653464,
+    "failed_count_lowers": 0.04356435643564356,
+    "failed_delete_moves": 0.9881188118811881,
+    "all_thin_lowers": 0.055205047318611984,
+    "all_count_lowers": 0.03943217665615142
+   },
+   "per_lab": {
+    "BUN": {
+     "n": 93,
+     "value_faithful": 1.0
+    },
+    "Bilirubin_total": {
+     "n": 48,
+     "value_faithful": 0.125
+    },
+    "Creatinine": {
+     "n": 536,
+     "value_faithful": 0.9682835820895522
+    },
+    "Glucose": {
+     "n": 79,
+     "value_faithful": 0.9113924050632911
+    },
+    "Lactate": {
+     "n": 634,
+     "value_faithful": 0.20347003154574134
+    },
+    "PaCO2": {
+     "n": 48,
+     "value_faithful": 0.9791666666666666
+    },
+    "Platelets": {
+     "n": 86,
+     "value_faithful": 0.9651162790697675
+    },
+    "WBC": {
+     "n": 280,
+     "value_faithful": 0.9857142857142858
+    }
+   },
+   "calibration": {
+    "full": {
+     "brier": 0.010576598399843097,
+     "mean_predicted": 0.01457302858301692,
+     "observed_rate": 0.010861312777787414,
+     "calibration_intercept": -0.47395027712243165,
+     "calibration_slope": 0.954618380023227
+    },
+    "nomeas": {
+     "brier": 0.010683462462767341,
+     "mean_predicted": 0.015781538828550434,
+     "observed_rate": 0.010861312777787414,
+     "calibration_intercept": -0.6836545882928332,
+     "calibration_slope": 0.9179445982432595
+    }
+   },
+   "alerting": {
+    "full": {
+     "auroc": 0.7941100792113325,
+     "utility": 0.26174742707592447,
+     "encounters_alerted": 0.2522265764161026,
+     "sensitivity_encounter": 0.7120669056152927,
+     "specificity_encounter": 0.7682330427386774
+    },
+    "nomeas": {
+     "auroc": 0.7835100775136914,
+     "utility": 0.23258683495954463,
+     "encounters_alerted": 0.2900402056084279,
+     "sensitivity_encounter": 0.7264038231780168,
+     "specificity_encounter": 0.7293748671061024
+    }
+   }
+  },
+  "mimic_iv": {
+   "grouped_reproduces_confirmatory": true,
+   "denominators": {
+    "alerts": 20000,
+    "lab_citing_alerts": 8673,
+    "lab_citations": 23384,
+    "lab_citations_scored": 11329,
+    "lab_citations_normal_value": 9527,
+    "lab_citations_not_measured": 2528,
+    "all_citations": 59968,
+    "all_citations_scored": 29937,
+    "claim_faithfulness_all_items": 0.8840899221698901,
+    "fully_verified_alerts": 0.8079161816065192
+   },
+   "thin_count_all_labs": {
+    "n_scored": 11329,
+    "value_faithful": 0.785417953923559,
+    "failed_n": 2431,
+    "failed_thin_lowers": 0.04607157548334019,
+    "failed_count_lowers": 0.024681201151789386,
+    "failed_delete_moves": 0.9370629370629371,
+    "all_thin_lowers": 0.06399505693353341,
+    "all_count_lowers": 0.021449377703239472
+   },
+   "thin_count_lactate": {
+    "n_scored": 2776,
+    "value_faithful": 0.3123198847262248,
+    "failed_n": 1909,
+    "failed_thin_lowers": 0.03404924044002095,
+    "failed_count_lowers": 0.014143530644316397,
+    "failed_delete_moves": 0.9884756416972237,
+    "all_thin_lowers": 0.06195965417867435,
+    "all_count_lowers": 0.01440922190201729
+   },
+   "per_lab": {
+    "BUN": {
+     "n": 889,
+     "value_faithful": 0.9921259842519685
+    },
+    "Bilirubin_total": {
+     "n": 224,
+     "value_faithful": 0.07589285714285714
+    },
+    "Creatinine": {
+     "n": 2830,
+     "value_faithful": 0.9773851590106007
+    },
+    "Glucose": {
+     "n": 662,
+     "value_faithful": 0.8293051359516617
+    },
+    "HCO3": {
+     "n": 1377,
+     "value_faithful": 0.9694989106753813
+    },
+    "Lactate": {
+     "n": 2776,
+     "value_faithful": 0.3123198847262248
+    },
+    "PaCO2": {
+     "n": 380,
+     "value_faithful": 0.95
+    },
+    "Platelets": {
+     "n": 262,
+     "value_faithful": 0.8778625954198473
+    },
+    "WBC": {
+     "n": 1928,
+     "value_faithful": 0.9808091286307054
+    }
+   },
+   "calibration": {
+    "full": {
+     "brier": 0.08938978498090344,
+     "mean_predicted": 0.05062440418328496,
+     "observed_rate": 0.10744136876091609,
+     "calibration_intercept": 0.5859683497438577,
+     "calibration_slope": 0.8637419656733728
+    },
+    "nomeas": {
+     "brier": 0.0898688451798022,
+     "mean_predicted": 0.05239861780023024,
+     "observed_rate": 0.10744136876091609,
+     "calibration_intercept": 0.412394099008293,
+     "calibration_slope": 0.8101319343036499
+    }
+   },
+   "alerting": {
+    "full": {
+     "auroc": 0.7964584492352409,
+     "utility": -0.4888882410849341,
+     "encounters_alerted": 0.5510067283856933,
+     "sensitivity_encounter": 0.9813741721854304,
+     "specificity_encounter": 0.4770057653968425
+    },
+    "nomeas": {
+     "auroc": 0.7837955095022738,
+     "utility": -0.519985846600471,
+     "encounters_alerted": 0.559771336065159,
+     "sensitivity_encounter": 0.9826158940397351,
+     "specificity_encounter": 0.4677514952314241
+    }
+   }
+  },
+  "eicu": {
+   "grouped_reproduces_confirmatory": true,
+   "denominators": {
+    "alerts": 20000,
+    "lab_citing_alerts": 7767,
+    "lab_citations": 21193,
+    "lab_citations_scored": 9827,
+    "lab_citations_normal_value": 8222,
+    "lab_citations_not_measured": 3144,
+    "all_citations": 59994,
+    "all_citations_scored": 27228,
+    "claim_faithfulness_all_items": 0.9029308065226972,
+    "fully_verified_alerts": 0.8459990241522323
+   },
+   "thin_count_all_labs": {
+    "n_scored": 9827,
+    "value_faithful": 0.865065635494047,
+    "failed_n": 1326,
+    "failed_thin_lowers": 0.0641025641025641,
+    "failed_count_lowers": 0.049773755656108594,
+    "failed_delete_moves": 0.8951734539969834,
+    "all_thin_lowers": 0.06909534954716597,
+    "all_count_lowers": 0.03398799226620535
+   },
+   "thin_count_lactate": {
+    "n_scored": 1263,
+    "value_faithful": 0.4164687252573238,
+    "failed_n": 737,
+    "failed_thin_lowers": 0.021709633649932156,
+    "failed_count_lowers": 0.009497964721845319,
+    "failed_delete_moves": 0.9864314789687924,
+    "all_thin_lowers": 0.04196357878068092,
+    "all_count_lowers": 0.00791765637371338
+   },
+   "per_lab": {
+    "BUN": {
+     "n": 875,
+     "value_faithful": 0.9874285714285714
+    },
+    "Bilirubin_total": {
+     "n": 222,
+     "value_faithful": 0.03153153153153153
+    },
+    "Creatinine": {
+     "n": 2940,
+     "value_faithful": 0.9666666666666667
+    },
+    "Glucose": {
+     "n": 631,
+     "value_faithful": 0.8240887480190174
+    },
+    "HCO3": {
+     "n": 1069,
+     "value_faithful": 0.9747427502338635
+    },
+    "Lactate": {
+     "n": 1263,
+     "value_faithful": 0.4164687252573238
+    },
+    "PaCO2": {
+     "n": 253,
+     "value_faithful": 0.9169960474308301
+    },
+    "Platelets": {
+     "n": 263,
+     "value_faithful": 0.9467680608365019
+    },
+    "WBC": {
+     "n": 2310,
+     "value_faithful": 0.9606060606060606
+    }
+   },
+   "calibration": {
+    "full": {
+     "brier": 0.07591364739131926,
+     "mean_predicted": 0.036796266996212516,
+     "observed_rate": 0.08437640286463946,
+     "calibration_intercept": -0.04352018700512052,
+     "calibration_slope": 0.6564435973171963
+    },
+    "nomeas": {
+     "brier": 0.07541123396187713,
+     "mean_predicted": 0.04124663831870912,
+     "observed_rate": 0.08437640286463946,
+     "calibration_intercept": -0.22751873331635708,
+     "calibration_slope": 0.6186263984435136
+    }
+   },
+   "alerting": {
+    "full": {
+     "auroc": 0.7320142726143358,
+     "utility": -0.5395623579703,
+     "encounters_alerted": 0.4505145715110128,
+     "sensitivity_encounter": 0.8641374837872893,
+     "specificity_encounter": 0.5730644460669692
+    },
+    "nomeas": {
+     "auroc": 0.7277265203734995,
+     "utility": -0.5584711598559867,
+     "encounters_alerted": 0.4633766733410862,
+     "sensitivity_encounter": 0.8711089494163424,
+     "specificity_encounter": 0.5598665422046414
+    }
+   }
+  }
+ },
+ "fair": {
+  "common_labs": [
+   "Lactate",
+   "Creatinine",
+   "WBC",
+   "BUN",
+   "Glucose"
+  ],
+  "weights": {
+   "Lactate": 0.25264038481648016,
+   "Creatinine": 0.33593014744327093,
+   "WBC": 0.2409285788978354,
+   "BUN": 0.09772038063369236,
+   "Glucose": 0.07278050820872112
+  },
+  "datasets": {
+   "physionet_a_test": {
+    "per_alert_lvf": 0.6310160427807486,
+    "per_citation_all_labs": 0.6965065502183406,
+    "n_citations": 458,
+    "standardised_per_citation": 0.7844654601475859,
+    "standardised_ci": [
+     0.7650784975374926,
+     0.804338971305736
+    ]
+   },
+   "physionet_b": {
+    "per_alert_lvf": 0.6256544502617801,
+    "per_citation_all_labs": 0.6802871341800111,
+    "n_citations": 1811,
+    "standardised_per_citation": 0.7782191186747842,
+    "standardised_ci": [
+     0.7668963733049595,
+     0.7888288037266105
+    ],
+    "standardised_minus_A": -0.006246341472801675,
+    "standardised_minus_A_ci": [
+     -0.02871252673788026,
+     0.014519822487480787
+    ]
+   },
+   "mimic_iv": {
+    "per_alert_lvf": 0.7250086475268074,
+    "per_citation_all_labs": 0.785417953923559,
+    "n_citations": 11329,
+    "standardised_per_citation": 0.8008508840417317,
+    "standardised_ci": [
+     0.7951525412634036,
+     0.8063804188435681
+    ],
+    "standardised_minus_A": 0.016385423894145767,
+    "standardised_minus_A_ci": [
+     -0.0037265941304626873,
+     0.03608441769318779
+    ]
+   },
+   "eicu": {
+    "per_alert_lvf": 0.8310802111497361,
+    "per_citation_all_labs": 0.865065635494047,
+    "n_citations": 9827,
+    "standardised_per_citation": 0.8178562416758297,
+    "standardised_ci": [
+     0.8081559098626107,
+     0.827765984930388
+    ],
+    "standardised_minus_A": 0.03339078152824382,
+    "standardised_minus_A_ci": [
+     0.011524197912765677,
+     0.054840530442281696
+    ]
+   }
+  }
+ },
+ "stability": {
+  "xgb_full": {
+   "physionet_a_test": {
+    "lvf_rate_min": 0.5810055865921788,
+    "lvf_rate_max": 0.8461538461538461,
+    "lvf_rate_sd": 0.07795581637591704,
+    "share_alerts_any_flip": 0.5357458075904677,
+    "n_alerts": 1133
+   },
+   "physionet_b": {
+    "lvf_rate_min": 0.5601783060921248,
+    "lvf_rate_max": 0.8205128205128205,
+    "lvf_rate_sd": 0.06882244694540328,
+    "share_alerts_any_flip": 0.5355,
+    "n_alerts": 2000
+   },
+   "mimic_iv": {
+    "lvf_rate_min": 0.617687074829932,
+    "lvf_rate_max": 0.8406658739595719,
+    "lvf_rate_sd": 0.06197641779604181,
+    "share_alerts_any_flip": 0.6445,
+    "n_alerts": 2000
+   },
+   "eicu": {
+    "lvf_rate_min": 0.7537414965986394,
+    "lvf_rate_max": 0.8911290322580645,
+    "lvf_rate_sd": 0.036389798719632264,
+    "share_alerts_any_flip": 0.649,
+    "n_alerts": 2000
+   }
+  },
+  "lr_coef": {
+   "physionet_a_test": {
+    "lvf_rate_min": 0.523121387283237,
+    "lvf_rate_max": 0.9099378881987578,
+    "lvf_rate_sd": 0.08637978178500874,
+    "share_alerts_any_flip": 0.4627450980392157,
+    "n_alerts": 1275
+   },
+   "physionet_b": {
+    "lvf_rate_min": 0.5308988764044944,
+    "lvf_rate_max": 0.9172821270310192,
+    "lvf_rate_sd": 0.08891031962600766,
+    "share_alerts_any_flip": 0.4585,
+    "n_alerts": 2000
+   },
+   "mimic_iv": {
+    "lvf_rate_min": 0.5481832543443917,
+    "lvf_rate_max": 0.9328571428571428,
+    "lvf_rate_sd": 0.08379209635328821,
+    "share_alerts_any_flip": 0.5505,
+    "n_alerts": 2000
+   },
+   "eicu": {
+    "lvf_rate_min": 0.641566265060241,
+    "lvf_rate_max": 0.9605978260869565,
+    "lvf_rate_sd": 0.07172585602997975,
+    "share_alerts_any_flip": 0.5175,
+    "n_alerts": 2000
+   }
+  },
+  "gru_ig": {
+   "physionet_a_test": {
+    "lvf_rate_min": 0.4939467312348668,
+    "lvf_rate_max": 0.721763085399449,
+    "lvf_rate_sd": 0.05960344036753052,
+    "share_alerts_any_flip": 0.47332768839966133,
+    "n_alerts": 1181
+   },
+   "physionet_b": {
+    "lvf_rate_min": 0.41765704584040747,
+    "lvf_rate_max": 0.7228525121555915,
+    "lvf_rate_sd": 0.08675579395211028,
+    "share_alerts_any_flip": 0.475,
+    "n_alerts": 2000
+   },
+   "mimic_iv": {
+    "lvf_rate_min": 0.4808454425363276,
+    "lvf_rate_max": 0.7297668038408779,
+    "lvf_rate_sd": 0.0720793470485659,
+    "share_alerts_any_flip": 0.563,
+    "n_alerts": 2000
+   },
+   "eicu": {
+    "lvf_rate_min": 0.5874799357945425,
+    "lvf_rate_max": 0.8206806282722513,
+    "lvf_rate_sd": 0.05582769384897501,
+    "share_alerts_any_flip": 0.52,
+    "n_alerts": 2000
+   }
+  }
+ },
+ "mixed_control": {
+  "design": "y ~ Bernoulli(sigmoid(-3.2 + 0.4*HR_z + 2.5*(r*g/E[g] + (1-r)*h/E[h]))), g = max(0, lactate-2), h = log(1+draws); same rule for training and validation labels",
+  "results": {
+   "0.0": {
+    "n_lactate_citations": 935,
+    "value_faithful": 0.008556149732620321,
+    "measurement_driven_of_failed": 1.0,
+    "estimated_value_share_median": 0.0,
+    "true_value_share_median": 0.0,
+    "spearman_est_vs_true": null
+   },
+   "0.25": {
+    "n_lactate_citations": 940,
+    "value_faithful": 0.9042553191489362,
+    "measurement_driven_of_failed": 1.0,
+    "estimated_value_share_median": 0.23080860142475879,
+    "true_value_share_median": 0.21755817532539368,
+    "spearman_est_vs_true": 0.9648368705556539
+   },
+   "0.5": {
+    "n_lactate_citations": 938,
+    "value_faithful": 0.9115138592750534,
+    "measurement_driven_of_failed": 1.0,
+    "estimated_value_share_median": 0.4883036412264104,
+    "true_value_share_median": 0.4561542868614197,
+    "spearman_est_vs_true": 0.9765070605041
+   },
+   "0.75": {
+    "n_lactate_citations": 861,
+    "value_faithful": 0.983739837398374,
+    "measurement_driven_of_failed": 1.0,
+    "estimated_value_share_median": 0.7541543598565268,
+    "true_value_share_median": 0.7516223192214966,
+    "spearman_est_vs_true": 0.9749859981605258
+   },
+   "1.0": {
+    "n_lactate_citations": 767,
+    "value_faithful": 1.0,
+    "measurement_driven_of_failed": null,
+    "estimated_value_share_median": 0.9795593618984269,
+    "true_value_share_median": 1.0,
+    "spearman_est_vs_true": null
+   }
+  }
+ }
+}

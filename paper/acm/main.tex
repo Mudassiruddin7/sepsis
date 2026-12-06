@@ -1,5 +1,5 @@
-% ACM sigconf (KDD Applied Data Science track style). Compile on Overleaf: upload this folder (main.tex, references.bib,
-% figures/) and choose pdfLaTeX. For a double-blind submission change the first line to
+% ACM sigconf (KDD Applied Data Science track style). Compile on Overleaf with pdfLaTeX: upload main.tex,
+% references.bib and figures/. For a double-blind submission change the first line to
 %   \documentclass[sigconf,review,anonymous]{acmart}
 \documentclass[sigconf,screen]{acmart}
 \settopmatter{printacmref=false}
@@ -27,7 +27,7 @@
 \email{aljamimi@kfupm.edu.sa}
 
 \begin{abstract}
-Sepsis alert systems increasingly show clinicians the findings behind each alert, yet evaluation remains centred on discrimination. A review of 91 sepsis prediction models reported a median utility score that fell from 0.381 on internal data to $-0.164$ on external data, and none of seven published explainable sepsis tools, three of them deployed or authorized for clinical use, tested whether the factors they display drive the score. The omission matters because a laboratory result carries two signals, the measured value and the clinical decision to order the test. This work proposes a per-alert verifier that intervenes on each cited laboratory input twice, once on its value and once on its measurement record, and counts a citation as faithful only when normalising the value lowers the predicted risk. Under a pre-registered protocol, the verifier audited 45,246 alerts from models trained at a single hospital and transported to 121 hospitals in PhysioNet 2019, MIMIC-IV and eICU-CRD. Lactate citations reflected the lactate value in only 20\% to 42\% of alerts, and 98\% to 99\% of the remaining citations were driven by the measurement record. Removing measurement features raised value-faithful citations from 63.1\% to 95.4\% at an AUROC cost of 0.013. Contrary to the pre-registered hypothesis, faithfulness did not decline at new hospitals (62.6\% and 83.1\%, against 63.1\%) even as AUROC fell from 0.846 to 0.732. With a diagnosticity of 92.7\% to 97.2\% against a chance level of 50\%, per-alert verification is a direct audit of explanation design that accuracy studies cannot replace.
+Sepsis alert tools increasingly show clinicians the reasons behind each alert, yet they are validated almost entirely on accuracy. A laboratory result carries two signals: the measured value and the decision to draw the test. An explanation that names lactate reports both signals under one label, which a clinician reads as the lactate level. This work introduces a per-alert checker that edits each cited lab twice, once on its value and once on its draws, and records which edit moves the predicted risk. Under a pre-registered protocol, the checker audited 45,246 alerts from models trained at one hospital and applied to 121 hospitals in PhysioNet 2019, MIMIC-IV and eICU-CRD. Lactate citations were supported by the lactate value in only 20\% to 42\% of alerts. For 98\% to 99\% of the rest, removing the draws moved the risk, whereas keeping a single draw or lowering the draw count rarely did. Removing measurement features raised value-faithful alerts from 63.1\% to 95.4\% at an AUROC cost of 0.013. Contrary to the pre-registered hypothesis, accuracy fell at new hospitals (AUROC 0.846 to 0.732) while explanation behavior did not: with the lab mix held equal, value-faithful citations ranged only from 77.8\% to 81.8\%. The checker recovered known value and draw mixes in synthetic controls (Spearman 0.96 to 0.98), but the verdict for a single alert changed across retrains in more than half of cases. None of the seven sepsis tools reviewed reported such a test. In these data, model design mattered more than the hospital.
 \end{abstract}
 
 \ccsdesc[500]{Applied computing~Health informatics}
@@ -37,7 +37,7 @@ Sepsis alert systems increasingly show clinicians the findings behind each alert
 \begin{teaserfigure}
   \centering
   \includegraphics[width=\textwidth]{figures/fig1_verifier.pdf}
-  \caption{Checking one lactate citation with a value test and a draws test.}
+  \caption{How one lactate citation is checked with a value test and a draws test.}
   \label{fig:verifier}
 \end{teaserfigure}
 
@@ -45,63 +45,67 @@ Sepsis alert systems increasingly show clinicians the findings behind each alert
 
 \section{Introduction}
 
-Early warning systems for sepsis have moved from research prototypes into routine hospital use, and most of them now show the clinician why an alert fired. TREWS marks the measurements that contributed most to its score \cite{adams2022trews,henry2022teaming}, COMPOSER lists its top reasons in the nursing workflow \cite{boussina2024composer}, Sepsis ImmunoScore displays SHAP bars for each parameter \cite{bhargava2024immunoscore,watson2026shap}, and the Epic Sepsis Model surfaces the data elements that contributed most \cite{cull2023epic}. These displays carry a promise that the stated reasons are the reasons the model used. Regulatory guidance treats that promise as part of transparency, since clinical decision support is expected to let the clinician review the basis of a recommendation \cite{fda2026cds}, and an audit of FDA-reviewed devices found that the basic characteristics needed for such review are often missing \cite{mehta2025fda}.
+Sepsis alert tools have moved from research into daily hospital care, and most now tell the clinician why an alert fired. TREWS stars the measurements that contributed most \cite{adams2022trews,henry2022teaming}, COMPOSER lists its top reasons \cite{boussina2024composer}, Sepsis ImmunoScore shows SHAP bars \cite{watson2026shap,fda2024denovo}, and the Epic Sepsis Model lists contributing data elements \cite{cull2023epic}. Clinicians act on these reasons, and regulators treat the ability to review the basis of a recommendation as part of transparency \cite{fda2026cds,mehta2025fda}.
 
-The evidence base does not test the promise. Validation of sepsis models concentrates on discrimination, and even on that axis performance degrades away from the development site: a review of 91 models reported a median external AUROC of 0.783 against 0.811 internally, while the median utility score fell from 0.381 to $-0.164$ \cite{wang2025review}. Explanations receive far less scrutiny. A second difficulty is specific to clinical data. A laboratory result encodes two different signals, the measured value and the decision to order the test, and the second is itself predictive. The timing of laboratory tests predicts survival, in some analyses better than their results \cite{agniel2018biases}; missingness indicators for lactate and bilirubin rank among the strongest predictors in ICU models \cite{sharafoddini2019missing}; and the updated Epic Sepsis Model withholds its score in the first hour whenever no complete blood count exists, which excluded 9.8\% to 30.1\% of sepsis cases depending on the site \cite{wong2026esm}. In a SHAP analysis across four databases, the number of lactate measurements carried more signal than the lactate value \cite{moor2023international}.
+Validation of these tools focuses on accuracy. A review of 91 sepsis models found a median AUROC of 0.811 on internal data and 0.783 on external data, with the median utility score falling from 0.381 to $-0.164$ \cite{wang2025review}. The reasons shown to clinicians are rarely checked, even though deployed models depend on clinical workflow: the updated Epic Sepsis Model withholds its score until a complete blood count exists, which excluded 9.8\% to 30.1\% of sepsis cases depending on the site \cite{wong2026esm}.
 
-When an explanation names lactate, a clinician reads a statement about the patient's lactate level. The model may instead be responding to the fact that lactate was ordered, a proxy for clinical suspicion that the clinician already holds. Existing work cannot distinguish the two readings. Comparisons of attribution rankings across hospitals show that rankings move \cite{aaron2026missingness,song2020transport}, and stability tests show that attributions are reproducible \cite{watson2026shap}, yet neither establishes that a displayed factor drives the score for the alert on screen. The question here is narrow and testable: for each alert whose explanation cites a laboratory value, does normalising that value lower the predicted risk, and does the answer change when the model moves to new hospitals or to later years of its own hospital?
+Laboratory data make this gap important. Every lab result carries two signals: the value, which describes the patient, and the decision to draw the test, which describes the clinician's suspicion. The second signal is strongly predictive. In two Boston hospitals, the timing of laboratory orders predicted three-year survival better than the results themselves for 118 of 174 tests \cite{agniel2018biases}. Missingness indicators for lactate and bilirubin rank among the top predictors of ICU mortality \cite{sharafoddini2019missing}, and across four ICU databases the number of lactate measurements carried more signal for sepsis than the lactate value \cite{moor2023international}.
 
-The contributions are fourfold.
+Attribution methods such as SHAP report this signal correctly. The problem lies in presentation. A typical explanation adds up every feature derived from a lab, both its values and its draw history, and shows the total under one name such as ``lactate''. A clinician reads that name as the lactate level. When the alert actually follows the draws, the label is accurate about the model but misleading about the patient. This paper calls such a label \emph{bundled} and asks a narrow question: for each alert that cites a lab, does the cited value support the alert, or do the draws?
+
+The paper makes four contributions.
 \begin{itemize}
-\item \textbf{A per-alert verifier} that intervenes on every cited laboratory input twice, once on the value and once on the measurement record, with validity established by known-answer controls.
-\item \textbf{A pre-registered transport study} of 45,246 alerts from models trained at one hospital and applied to 121 hospitals and five calendar eras, with hypotheses, thresholds and analysis locked before the external data were opened.
-\item \textbf{A mechanism result}: lactate citations are true to the value in only 20\% to 42\% of alerts, and removing measurement features raises value-faithful citations from 63.1\% to 95.4\% at an AUROC cost of 0.013.
-\item \textbf{A negative transport result and an explanation-design result}: faithfulness does not fall at new hospitals even as accuracy does, and reporting value and order history as separate items keeps value claims true but leaves order-history claims hard to verify.
+\item \textbf{A per-alert checker.} It edits each cited lab twice, once on its value and once on its draws, and is validated against controls whose true reasons are known, including models that use value and draws in known proportions.
+\item \textbf{A pre-registered audit at scale.} The checker audited 45,246 alerts from models trained at one hospital and applied, unchanged, to 121 hospitals and five calendar eras.
+\item \textbf{The mechanism.} Lactate citations follow whether lactate was drawn, not its level, and removing measurement features restores value-faithful citations at a small accuracy cost.
+\item \textbf{A transport result.} Accuracy fell at new hospitals, but explanation behavior did not once the mix of cited labs was held equal.
 \end{itemize}
 
 \section{Related Work}
 
-\paragraph{Validation and transport of sepsis models:} Sepsis prediction research relies heavily on public data; 65 of the 91 models in a recent review used the PhysioNet/CinC 2019 challenge data \cite{wang2025review,reyna2020challenge}. Models moved between MIMIC-IV, eICU and HiRID lose discrimination \cite{tranchellini2026shift}, a multi-institution study examined how pooling training sites affects generalisation \cite{rockenschaub2024multi}, and observation-process features have been linked to larger domain shift in sepsis mortality prediction \cite{yamamoto2026observation}. These studies evaluate accuracy and calibration; none evaluates the explanations that accompany predictions.
+\paragraph{Validation of sepsis models:} Most sepsis models are built and tested on public data, with 65 of 91 models in a recent review using the PhysioNet/CinC 2019 challenge \cite{wang2025review,reyna2020challenge}. Models moved between MIMIC-IV, eICU and HiRID lose discrimination \cite{tranchellini2026shift}, and multi-institution training has been studied as a remedy \cite{rockenschaub2024multi}. These studies measure accuracy and calibration, not explanations.
 
-\paragraph{Explanations in sepsis tools:} Table~\ref{tab:systems} summarises seven published sepsis tools that present explanations. Explanation quality was assessed, when at all, through clinician interviews \cite{henry2022teaming}, comprehension and human-factors studies, or stability of SHAP values under measurement noise \cite{watson2026shap}. None of the seven tested whether the displayed factors drive the score, and none examined explanations at a new site; entries marked not reported are absent from the papers read, and accuracy figures from different tasks are not directly comparable. The tools also differ on the point that matters here: COMPOSER scales each value by its time since measurement, folding value and order history into one input \cite{shashikumar2021composer}, whereas Sepsis ImmunoScore lists unavailable parameters separately from measured ones \cite{watson2026shap}.
+\paragraph{Explanations in deployed tools:} Table~\ref{tab:systems} lists the seven tools reviewed here that show explanations to clinicians. Their explanations were assessed, when at all, through clinician interviews \cite{henry2022teaming}, comprehension studies, or the stability of SHAP values under measurement noise \cite{watson2026shap}. None of the seven tested whether a displayed reason drives the score, and none examined explanations at a new site. The tools also differ on the point this paper isolates: COMPOSER scales each lab value by its time since measurement, merging value and draw history into one input \cite{shashikumar2021composer}, whereas Sepsis ImmunoScore lists unavailable labs separately from measured ones \cite{watson2026shap}.
 
-\paragraph{Faithfulness evaluation:} Faithfulness asks whether an explanation reflects the computation that produced the output. Work in natural language processing shows that faithfulness metrics must themselves be validated, for example with models whose true reasons are known by construction \cite{zaman2025causal}. Instance-level evaluation, in which every explanation receives its own verdict and verdicts are cross-tabulated against correctness, exposes failures that aggregate scores hide \cite{shen2026faithcot}. Both ideas shape the verifier.
+\paragraph{Faithfulness evaluation:} An explanation is faithful when it reflects the computation that produced the output. Faithfulness metrics must themselves be validated, for example on models whose true reasons are known \cite{zaman2025causal}, and judging each explanation separately reveals failures that averages hide \cite{shen2026faithcot}. Both ideas shape the checker.
 
-\paragraph{Measurement as a signal:} Informative missingness is well documented in critical care \cite{agniel2018biases,sharafoddini2019missing}, and a recent preprint showed that observation indicators alone identify the source hospital with an AUROC of 0.998, while removing them changes external AUROC by less than 0.01 \cite{aaron2026missingness}. The closest prior result, the lactate count finding of Moor et al. \cite{moor2023international}, is aggregate: it shows that measurement carries signal, not that a given explanation misstates it. The present work moves the question from the model to the alert.
+\paragraph{Measurement as a signal:} The closest work is Moor et al., who showed in aggregate SHAP values that lactate counts outweigh lactate values \cite{moor2023international}. Two recent preprints are also related. Aaron et al. compared SHAP rankings between the two PhysioNet hospitals and found that observation indicators identify the hospital \cite{aaron2026missingness}, extending earlier cross-site SHAP comparisons for kidney injury \cite{song2020transport}; Yamamoto et al. linked observation-process features to larger domain shift in sepsis mortality prediction \cite{yamamoto2026observation}. Neither preprint asks whether an individual explanation that names a lab is supported by the lab's value, and neither separates value from draws within a citation. The present work makes that per-alert test and repeats it at 121 hospitals.
 
 \begin{table*}[t]
-\caption{Published sepsis tools that display explanations, compared with this work.}
+\caption{Published sepsis tools that show explanations, compared with this work.}
 \label{tab:systems}
 \small
-\begin{tabular}{lllllll}
+\begin{tabular}{llllll}
 \toprule
-System & Status & Explanation displayed & Truth of explanation tested & At new sites & Value vs.\ order record & Reported accuracy \\
+System & Status & Explanation checked? & Checked at new sites? & Value and draws shown apart? & Reported accuracy \\
 \midrule
-TREWS \cite{adams2022trews,henry2022adoption,henry2022teaming} & Deployed, 5 hospitals & Starred top measurements & No (clinician interviews) & No & Not reported & Sensitivity 82\% \\
-COMPOSER \cite{shashikumar2021composer,boussina2024composer} & Deployed, EDs & Top reasons & No & No & Combined by design & AUROC 0.925--0.938 \\
-Sepsis ImmunoScore \cite{bhargava2024immunoscore,watson2026shap} & FDA authorized & SHAP bars & No (stability under noise) & No & Separated & AUROC 0.81 \\
-Epic Sepsis Model \cite{wong2021esm,cull2023epic} & Widely deployed & Contributing data elements & No & No & Not reported & AUROC 0.63 \\
-xAI-EWS \cite{lauritsen2020xaiews} & Research & Relevance timeline & No & No & Not reported & Internal only \\
-AISE \cite{nemati2018aise} & Research & Contributing factors & No & No & Not reported & AUROC 0.85 \\
-Yang et al. \cite{yang2020explainable} & Challenge entry & Feature impact & No & No & Not reported & Utility $-0.048$ unseen site \\
-\textbf{This work} & Audit method & Top 3 (SHAP, coef., IG) & \textbf{Yes, 45,246 alerts} & \textbf{121 hospitals, 5 eras} & \textbf{Separated by intervention} & AUROC 0.732--0.846 \\
+TREWS \cite{adams2022trews,henry2022adoption,henry2022teaming} & Deployed, 5 hospitals & No (clinician interviews) & No & Not reported & Sensitivity 82\% \\
+COMPOSER \cite{shashikumar2021composer,boussina2024composer} & Deployed & No & No & No, merged by design & AUROC 0.925 to 0.938 \\
+Sepsis ImmunoScore \cite{bhargava2024immunoscore,watson2026shap,fda2024denovo} & FDA authorized & No (stability under noise) & No & Yes & AUROC 0.81 \\
+Epic Sepsis Model \cite{wong2021esm,cull2023epic} & Widely deployed & No & No & Not reported & AUROC 0.63 \\
+xAI-EWS \cite{lauritsen2020xaiews} & Research & No & No & Not reported & Internal only \\
+AISE \cite{nemati2018aise} & Research & No & No & Not reported & AUROC 0.85 \\
+Yang et al. \cite{yang2020explainable} & Challenge entry & No & No & Not reported & Utility $-0.048$ at an unseen site \\
+\textbf{This work} & Audit method & \textbf{Yes, 45,246 alerts} & \textbf{Yes, 121 hospitals} & \textbf{Yes, by separate edits} & AUROC 0.732 to 0.846 \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
 \section{Method}
 
-\subsection{Problem setting}
-A sepsis tool receives a 24-hour window of hourly observations $x$ for 20 clinical variables, with gaps where nothing was recorded, together with age, sex, time since hospital admission and ICU day. The tool returns a risk $f(x)$ and an explanation, a ranked list of the $k=3$ variables with the largest positive contributions. Contributions are summed over every feature derived from a variable, which mirrors a clinician-facing panel that names lactate rather than maximum lactate or number of lactate draws. The verifier never inspects the model. It edits the raw window and observes the score, so any tool that maps observations to a risk and a ranked explanation can be audited.
+\subsection{Setting}
+A sepsis tool receives a 24-hour window of hourly observations $x$ for 20 clinical variables, with gaps where nothing was recorded, plus age, sex, time since hospital admission and ICU day. It returns a risk $f(x)$ and an explanation: the $k=3$ variables with the largest positive contributions. As in clinical reason panels, each variable's contribution is the sum over everything derived from it, including its values and its draw history. The checker never looks inside the model. It edits the raw window and reads the new score, so it can audit any tool that maps observations to a risk and a ranked list of reasons.
 
-\subsection{Value and measurement interventions}
-For a cited laboratory variable $j$ whose latest value is abnormal, two edits are applied. The value edit $V_j(x)$ moves every observation of $j$ on the abnormal side to its Sepsis-3 reference value and leaves the measurement record intact. The measurement edit $M_j(x)$ deletes every observation of $j$ in the window. A change in risk counts only if it exceeds a materiality threshold proportional to the baseline risk, $\tau(x)=\max(0.001,\,0.05\,f(x))$, so that small risks are not judged by an absolute scale they cannot reach. A citation is \textbf{value-faithful} when $f(x)-f(V_j(x))\geq\tau(x)$. A citation that fails this test is \textbf{measurement-driven} when $|f(x)-f(M_j(x))|\geq\tau(x)$, and otherwise driven by neither edit. Ten laboratory variables can be tested: lactate, creatinine, bilirubin, platelets, white cell count, urea nitrogen, glucose, pH, PaCO$_2$ and bicarbonate.
+\subsection{Two edits per cited lab}
+For a cited lab $j$ whose latest value is abnormal, the checker applies two edits. The \textbf{value edit} $V_j(x)$ moves every abnormal observation of $j$ to its normal reference value (Appendix~A) and keeps the draws. The \textbf{draws edit} $M_j(x)$ removes every observation of $j$ from the window. A change counts only if it exceeds a threshold that scales with the baseline risk, $\tau(x)=\max(0.001,\,0.05\,f(x))$, so that a small risk is not judged on an absolute scale it cannot reach.
 
-\subsection{Alert-level outcome}
-An alert is \textbf{lab-citing} when at least one of its top three items is a testable laboratory variable, and \textbf{lab-value faithful (LVF)} when every such citation is value-faithful. The LVF rate, the share of lab-citing alerts that are LVF, is the primary metric. Because the verifier never uses outcome labels, the metric measures whether the explanation is true to the model, not whether the alert is clinically correct; accuracy is therefore reported beside it throughout.
+A citation is \textbf{value-faithful} when $f(x)-f(V_j(x))\geq\tau(x)$: setting the value to normal lowers the risk. A citation that is not value-faithful is \textbf{draw-driven} when $|f(x)-f(M_j(x))|\geq\tau(x)$. Because removing every draw changes both the value and the draw history, two finer edits were added after pre-registration: \textbf{thinning} keeps only the most recent draw, with its value and time unchanged, and the \textbf{count edit} sets only the draw-count feature to one while every value feature stays fixed. The count edit needs access to the model's features, so it applies only to the models built here. Ten labs can be tested: lactate, creatinine, bilirubin, platelets, white cell count, urea nitrogen, glucose, pH, PaCO$_2$ and bicarbonate.
 
-\subsection{Validity of the verifier}
-A verifier that flags everything, or nothing, would be useless, so its behaviour was tested on cases with known answers. Two rule-based tools (SIRS and a Sepsis-3 organ rule) explain themselves faithfully by construction and should pass every citation. A copy of the main model edited to ignore its inputs should fail every citation, and a copy with inverted response should produce wrong-direction verdicts. Following the diagnosticity idea of \cite{zaman2025causal}, two further models were trained whose true reasons are known by design: one sees only measurement features (counts and hours since the last draw) and one sees only values with missingness hidden. The verifier should call the first model's lab citations measurement-driven and the second model's value-faithful; diagnosticity is the balanced share classified correctly, with 50\% as chance. Plausible textbook explanations and random abnormal findings served as negative references on the same alerts.
+\subsection{What is counted}
+An alert is \textbf{lab-citing} when at least one of its three reasons is a testable lab, and \textbf{lab-value faithful} when every testable lab it cites is value-faithful. The primary metric is the share of lab-citing alerts that are lab-value faithful. The paper also reports the share of individual lab citations that are value-faithful, \textbf{claim faithfulness} (the share of all testable reasons, labs and vital signs, whose value edit lowers the risk) and \textbf{fully verified alerts} (alerts whose every testable reason passes). A cited lab cannot be tested when its latest value is already normal or when it was not measured in the window. The checker never uses outcome labels, so these metrics describe the explanation, not whether the alert was correct.
+
+\subsection{Checking the checker}
+The checker was tested on cases with known answers. Two rule-based tools explain themselves correctly by construction and should pass every citation. A copy of the main model edited to ignore its inputs should fail every citation, and a copy with reversed response should give wrong-direction verdicts. Two models with known reasons were trained, one on values only and one on draw features only, and the checker should tell them apart. Because those two cases are easy, a harder control followed the review: boosted trees were trained on synthetic outcomes generated from the lactate value and the number of lactate draws in five known proportions (0\%, 25\%, 50\%, 75\% and 100\% value). The checker's estimate of the value's share, the ratio of the value edit to the draws edit on the log-odds scale, was compared with the true share.
 
 \begin{figure*}[t]
   \centering
@@ -112,94 +116,143 @@ A verifier that flags everything, or nothing, would be useless, so its behaviour
 
 \section{Study Design}
 
-\paragraph{Data and cohorts:} Models were trained on 70\% of patients from PhysioNet/CinC 2019 set A (Beth Israel Deaconess Medical Center; 554,389 hourly rows, 12,452 positive) \cite{reyna2020challenge}. Evaluation used the held-out 15\% of set A; set B (Emory University Hospital) as a new hospital; MIMIC-IV 3.1 \cite{johnson2023mimiciv} as the same hospital in five eras defined by \emph{anchor\_year\_group}; and eICU-CRD 2.0 \cite{pollard2018eicu} as 119 new hospitals (Figure~\ref{fig:design}). All cohorts followed the exclusion rules of Rockenschaub et al. \cite{rockenschaub2024multi}: adults, at least six ICU hours, measurements in at least four hourly bins, no gap longer than 12 hours, follow-up of 168 hours, exclusion of septic stays with onset before the sixth ICU hour, and, for eICU, exclusion of hospitals without a septic stay. The final cohorts held 3,004, 19,649, 79,068 and 114,367 stays (216,088 in total).
+\paragraph{Data and cohorts:} Models were trained on 70\% of patients from PhysioNet/CinC 2019 set A, from Beth Israel Deaconess Medical Center (554,389 hourly rows) \cite{reyna2020challenge}. Evaluation used the remaining 15\% of set A, set B from Emory University Hospital as a new hospital, MIMIC-IV 3.1 \cite{johnson2023mimiciv} as the same hospital in five later eras, and eICU-CRD 2.0 \cite{pollard2018eicu} as 119 new hospitals (Figure~\ref{fig:design}). MIMIC-IV and eICU were converted to the PhysioNet hourly format, with the same 20 variables and units (Appendix~B). All cohorts followed the rules of Rockenschaub et al. \cite{rockenschaub2024multi}: adults, at least six ICU hours, measurements in at least four hourly bins, no gap longer than 12 hours, 168 hours of follow-up, and no septic stays with onset before the sixth ICU hour. The final cohorts held 3,004, 19,649, 79,068 and 114,367 stays.
 
-\paragraph{Labels:} PhysioNet labels were used as distributed. MIMIC-IV and eICU were labelled with the default Sepsis-3 rule of the ricu toolkit \cite{ricu}: the first suspected-infection window, defined by an antibiotic and a blood culture, and a SOFA increase of at least two over its running minimum from 48 hours before to 24 hours after suspicion. Labels matched published figures: PhysioNet A and B 8.8\% and 5.7\% septic, as in the challenge paper; MIMIC-IV 5.96\% with blood cultures and 4.98\% with any culture, bracketing the published 5.6\% \cite{rockenschaub2024multi}. eICU records cultures for only 1.46\% of stays, so suspicion there rests on antibiotics alone and every eICU result is proxy-based.
+\paragraph{Labels:} PhysioNet labels were used as released. MIMIC-IV and eICU were labeled with the default Sepsis-3 rule of the ricu toolkit \cite{ricu}, which requires a suspected infection and a rise of at least two SOFA points. The labels matched published figures: 8.8\% and 5.7\% septic patients in PhysioNet sets A and B \cite{reyna2020challenge}, and 5.96\% in MIMIC-IV against a published 5.6\% \cite{rockenschaub2024multi}. Three differences between datasets affect the comparisons. The label rules differ between PhysioNet and the other two databases. eICU records cultures for only 1.46\% of stays, so suspected infection there rests on antibiotics alone and all eICU results use proxy labels. The 2020 to 2022 era of MIMIC-IV includes the COVID-19 pandemic, when ordering practices changed.
 
-\paragraph{Models and alerts:} The primary model is gradient-boosted trees on window features (last, minimum, maximum, mean, count and hours since last measurement, with missingness visible) explained by exact TreeSHAP. Variants removed the count and recency features and imputed missing values with reference values (no measurement features), or kept only those features (measurement only). Logistic regression with coefficient explanations and a one-layer GRU with integrated gradients tested other model families. Each model's alert threshold maximised the challenge utility on set A validation patients. The first alert of each stay at hour six or later was audited, up to 20,000 per dataset.
+\paragraph{Models and alerts:} The primary model is gradient-boosted trees on 24-hour summaries of each variable (last, minimum, maximum and mean value, number of draws and hours since the last draw), explained by exact TreeSHAP. Two variants used values only, with missing values set to normal, or draw features only. Logistic regression with coefficient explanations and a recurrent network with integrated gradients covered other model families. Settings appear in Appendix~C. Each model's alert threshold maximized the challenge utility score on set A validation patients, and the first alert of each stay at hour six or later was audited, up to 20,000 per dataset.
 
-\paragraph{Pre-registration and statistics:} Five hypotheses, the materiality threshold, the cohort rules and the analysis were frozen in a pre-registration file, committed and tagged, and locked by checksum before any model touched MIMIC-IV or eICU; the experiment runner refuses to start if the file changes. H1, the primary hypothesis, predicted lower LVF at both new-hospital datasets than at the training hospital and required both 95\% intervals to exclude zero. Secondary hypotheses H2 to H5 were Holm-corrected. Intervals come from cluster bootstrap with 2,000 resamples (patients, or hospitals for eICU), with a mixed-effects logistic model and GEE as checks for eICU. Agreement across 20 bootstrap retrains per model family used Fleiss' kappa. A cache-cleared re-run reproduced all 758 run-level values exactly and 2,095 of 2,099 analysis values; the remaining four differ after the eighth decimal.
+\paragraph{Pre-registration and statistics:} Five hypotheses, the threshold, the cohort rules and the analysis plan were frozen, committed and locked by checksum before any model touched MIMIC-IV or eICU. The primary hypothesis H1 predicted fewer lab-value faithful alerts at both new-hospital datasets than at the training hospital. H2 to H5 were Holm-corrected. Intervals come from a cluster bootstrap with 2,000 resamples, by patient or, in eICU, by hospital. The thinning and count edits, the mixed control, the lab-mix adjustment and the split explanation were added after pre-registration and are labeled exploratory. A cache-cleared rerun reproduced every reported number.
 
 \section{Results}
 
+\subsection{What was counted}
+The checker audited 45,246 alerts, of which 18,342 (40.5\%) cited at least one lab. Those alerts held 49,982 lab citations. Of these, 23,425 (46.9\%) could be tested, 19,854 (39.7\%) named a lab whose latest value was already normal, and 6,703 (13.4\%) named a lab that was not measured in the window (Appendix~E). Across all testable reasons, labs and vital signs together, claim faithfulness was 88.1\% to 90.3\% and 80.7\% to 84.6\% of alerts were fully verified. The problems are concentrated in lab citations, which the rest of this section examines.
+
+\subsection{Accuracy fell at new hospitals; explanations did not}
+The primary hypothesis was not supported (Table~\ref{tab:main}). At the training hospital, 63.1\% of lab-citing alerts were lab-value faithful. The new hospital in set B reached 62.6\% (difference $-0.5$ points, 95\% CI $-6.0$ to 5.0), and the 119 eICU hospitals reached 83.1\% ($+20.0$, 15.1 to 25.2). Over the same datasets AUROC fell from 0.846 to 0.794 and 0.732.
+
+The higher eICU figure comes mostly from which labs were cited. Lactate, the weakest citation, made up 36\% of tested lab citations at the training hospital but only 13\% in eICU. Holding the mix of five common labs equal, value-faithful citations ranged only from 77.8\% to 81.8\% across all four datasets (Figure~\ref{fig:fair}). Against the training hospital, the adjusted difference was $-0.6$ points at the new hospital ($-2.9$ to 1.5), $+1.6$ in MIMIC-IV ($-0.4$ to 3.6) and $+3.3$ in eICU (1.2 to 5.5). Logistic regression and the recurrent network also placed eICU above the training hospital; both were lower at set B, the recurrent network markedly so (47.4\% against 59.5\%; Appendix~F).
+
 \begin{table*}[t]
-\caption{Accuracy and lab-value faithfulness of the primary model by dataset.}
+\caption{Main results at a glance for the primary model (95\% intervals in parentheses).}
 \label{tab:main}
 \small
-\begin{tabular}{llrrrrllr}
+\begin{tabular}{lllll}
 \toprule
-Dataset & Role & Stays & Lab-citing alerts & AUROC & Norm. utility & LVF, with measurement features & LVF, without measurement features & $\Delta$AUROC \\
+ & Training hospital & New hospital & Same hospital, later years & 119 new hospitals \\
 \midrule
-PhysioNet A & Training hospital, held-out patients & 3,004 & 374 & 0.846 & 0.404 & 63.1\% (58.6--67.9) & \textbf{95.4\% (93.3--97.2)} & $-0.013$ \\
-PhysioNet B & New hospital & 19,649 & 1,528 & 0.794 & 0.262 & 62.6\% (60.1--65.1) & \textbf{94.2\% (93.0--95.2)} & $-0.011$ \\
-MIMIC-IV & Same hospital, later eras & 79,068 & 8,673 & 0.796 & $-0.489$ & 72.5\% (71.6--73.5) & \textbf{91.0\% (90.4--91.6)} & $-0.013$ \\
-eICU & 119 new hospitals, proxy labels & 114,367 & 7,767 & 0.732 & $-0.540$ & 83.1\% (81.9--84.3) & \textbf{91.2\% (90.6--91.9)} & $-0.004$ \\
+AUROC & 0.846 & 0.794 & 0.796 & 0.732 \\
+Lab-citing alerts / all alerts & 374 / 1,133 & 1,528 / 4,113 & 8,673 / 20,000 & 7,767 / 20,000 \\
+Lab-value faithful alerts & 63.1\% & 62.6\% & 72.5\% & 83.1\% \\
+Value-faithful lab citations, as observed & 69.7\% & 68.0\% & 78.5\% & 86.5\% \\
+Value-faithful lab citations, same lab mix & \textbf{78.4\%} & \textbf{77.8\%} & \textbf{80.1\%} & \textbf{81.8\%} \\
+Adjusted difference from training hospital & (reference) & $-0.6$ ($-2.9$ to 1.5) & $+1.6$ ($-0.4$ to 3.6) & $+3.3$ (1.2 to 5.5) \\
+Lab-value faithful alerts, no measurement features & \textbf{95.4\%} & \textbf{94.2\%} & \textbf{91.0\%} & \textbf{91.2\%} \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
-\subsection{Accuracy falls at new hospitals while faithfulness does not}
-The primary hypothesis was not supported. At the training hospital, 63.1\% of lab-citing alerts were lab-value faithful. At the new hospital in set B the rate was 62.6\%, a difference of $-0.5$ points (95\% CI $-6.0$ to 5.0), and across the 119 eICU hospitals it was 83.1\%, higher by 20.0 points (15.1 to 25.2). Over the same datasets AUROC fell from 0.846 to 0.794 and 0.732, and normalised utility fell below zero in MIMIC-IV and eICU (Table~\ref{tab:main}, where intervals are 95\% cluster-bootstrap and bold marks the variant without measurement features; Figure~\ref{fig:transport}). The degradation that external validation detects in accuracy did not appear in the truth of the explanations. On the single top-ranked item of any type, set B verified 3.3 points less often than set A ($-5.2$ to $-1.3$) and eICU did not differ ($-0.8$, $-2.7$ to 1.1). The same ordering held for the other model families: logistic regression reached 59.9\%, 57.5\%, 61.2\% and 74.1\% across the four datasets, and the GRU 59.5\%, 47.4\%, 53.0\% and 66.8\%.
-
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=\textwidth]{figures/fig3_transport.pdf}
-  \caption{Accuracy falls at new hospitals while lab-value faithfulness does not.}
-  \label{fig:transport}
+  \includegraphics[width=\textwidth]{figures/fig3_fair.pdf}
+  \caption{Accuracy falls at new hospitals while value-faithful citations stay level once lab mix is equal.}
+  \label{fig:fair}
 \end{figure*}
 
-\subsection{Lactate and bilirubin cite the order, not the value}
-The failures concentrate in two variables (Figure~\ref{fig:labs}a, where cells with fewer than ten citations are suppressed). Lactate citations were value-faithful in 20\% of alerts at the training hospital, 20\% at set B, 31\% in MIMIC-IV and 42\% in eICU, and bilirubin citations in 3\% to 12\%. Creatinine, white cell count, urea nitrogen and bicarbonate citations were value-faithful in 96\% or more of alerts everywhere. Among failed lactate citations, 98\% to 99\% were measurement-driven: deleting the draws moved the risk while normalising the value did not. For bilirubin the share was 91\% to 95\%. The higher eICU rate follows largely from the mix of citations: lactate formed about 36\% of scored laboratory citations at the training hospital, 35\% at set B, 25\% in MIMIC-IV and 13\% in eICU. This decomposition is descriptive and was not pre-registered.
+\subsection{What the lactate label reflects}
+Failures concentrate in two labs (Figure~\ref{fig:labs}). Lactate citations were value-faithful in only 20.1\%, 20.3\%, 31.2\% and 41.6\% of cases across the four datasets, and bilirubin citations in 3\% to 12\%. Creatinine, white cell count, urea nitrogen and bicarbonate passed in 96\% or more of cases everywhere.
 
-\subsection{Removing measurement features restores the value}
-Without count and recency features, and with missingness hidden, the LVF rate at the training hospital rose from 63.1\% to 95.4\%, an increase of 32.3 points (26.8 to 37.3; Holm $p<0.001$), and lactate citations became value-faithful in 95\% to 99\% of alerts (Figure~\ref{fig:labs}b). The accuracy cost was small: AUROC fell by 0.013 (0.002 to 0.025) at the training hospital, 0.011 at set B, 0.013 in MIMIC-IV and 0.004 in eICU. Urea nitrogen moved the other way, falling to 39\% in eICU once its order history was hidden, which shows that the fix redistributes rather than removes the model's reliance on proxies. H4, which predicted a smaller transport drop without measurement features, was not supported because the full model showed no drop to reduce (difference in differences $+24.2$ points, 18.7 to 29.7).
-
-\begin{figure*}[t]
-  \centering
-  \includegraphics[width=\textwidth]{figures/fig4_labs.pdf}
-  \caption{Value-faithful share of citations per lab, with and without measurement features.}
-  \label{fig:labs}
-\end{figure*}
-
-\subsection{Same hospital, later eras}
-Within MIMIC-IV, faithfulness drifted down across eras while discrimination stayed flat (Figure~\ref{fig:eras}a). The LVF rate fell from 75.7\% in 2008--2010 to 72.0\%, 71.7\%, 70.0\% and 69.9\% in 2020--2022, a slope of $-0.076$ on the log-odds scale per era ($-0.108$ to $-0.044$; Holm $p<0.001$), while AUROC ranged only from 0.790 to 0.799. The 2020--2022 era, which cannot contain training patients because set A predates it, remained 6.8 points above the training hospital (1.2 to 12.4).
-
-\subsection{Hospitals and stability}
-Among the 101 eICU hospitals with at least ten lab-citing alerts, LVF ranged from 73.6\% at the tenth percentile to 93.3\% at the ninetieth, with a median of 83.8\%. A mixed-effects model put the typical hospital at 84.0\% (83.2 to 84.8) with a between-hospital standard deviation of 0.32 on the log-odds scale, and GEE gave 83.4\% (82.0 to 84.6). Verdicts were only moderately stable across 20 bootstrap retrains: Fleiss' kappa was 0.49 to 0.58 for boosted trees, 0.59 to 0.68 for logistic regression and 0.61 to 0.70 for the GRU, and for boosted trees agreement was lower in eICU (0.486) than at the training hospital (0.560; difference $-0.073$, $-0.103$ to $-0.047$), supporting H5.
-
-\begin{figure*}[t]
-  \centering
-  \includegraphics[width=\textwidth]{figures/fig5_eras_threshold.pdf}
-  \caption{Faithfulness across MIMIC-IV eras and across materiality thresholds.}
-  \label{fig:eras}
-\end{figure*}
-
-\subsection{Validity, robustness and correctness}
-Every control behaved as designed (Table~\ref{tab:hyp}; $p$ values Holm-adjusted across H2 to H5). Both rule tools passed 100\% of citations at every site, the measurement-only model passed 0\%, editing the model to ignore its inputs lowered claim faithfulness from 90.1\% to 0\%, and inverting its response produced wrong-direction verdicts for 89.8\% of claims. Diagnosticity reached 97.2\%, 96.1\%, 93.8\% and 92.7\% across the four datasets. Native explanations were fully verified in 81\% to 85\% of alerts, against 37\% to 47\% for a plausible textbook explanation and 29\% to 40\% for random abnormal findings on the same alerts. The ordering of datasets held at every materiality threshold from 1.25\% to 20\% (Figure~\ref{fig:eras}b). Faithfulness and correctness also separated: in MIMIC-IV, true alerts were less often LVF than false or early alerts (65.9\% against 73.0\%), and in eICU 78.3\% against 83.6\%.
+Table~\ref{tab:draws} shows what the failed lactate citations responded to. Removing all lactate draws moved the risk in 97.6\% to 98.8\% of them. Keeping only the most recent draw lowered the risk in just 2.2\% to 7.1\%, and setting the draw count to one in 0.9\% to 4.4\%. The model therefore responds to whether lactate was drawn at all, not to how often it was drawn and not to its level. In clinical terms, the citation records the decision to check lactate, which the clinician already knows.
 
 \begin{table}[t]
-\caption{Pre-registered hypotheses and known-answer controls.}
-\label{tab:hyp}
+\caption{What failed lactate citations responded to, by dataset.}
+\label{tab:draws}
 \small
-\begin{tabular}{lll}
+\begin{tabular}{lrrrr}
 \toprule
-Test & Estimate & Outcome \\
+ & Train. & New & Later yrs & eICU \\
 \midrule
-H1 (primary): lower at B and eICU & $-0.5$; $+20.0$ & Not supported \\
-H2: decline across eras & slope $-0.076$, $p<0.001$ & Supported \\
-H3: higher without meas. features & \textbf{$+32.3$}, $p<0.001$ & Supported \\
-H4: smaller drop without them & $+24.2$, opposite sign & Not supported \\
-H5: lower retrain agreement, eICU & $\kappa$ $-0.073$, $p<0.001$ & Supported \\
-Rule tools (expect 100\%) & 100\% at every site & As expected \\
-Measurement-only model (expect 0\%) & 0\% at every site & As expected \\
-Model ignoring inputs (expect 0\%) & 90.1\% $\rightarrow$ 0\% & As expected \\
-Diagnosticity (chance 50\%) & \textbf{92.7--97.2\%} & As expected \\
+Lactate citations tested & 159 & 634 & 2,776 & 1,263 \\
+Value edit lowers risk & 20.1\% & 20.3\% & 31.2\% & 41.6\% \\
+\multicolumn{5}{l}{\emph{Of the citations that failed the value edit:}} \\
+Removing all draws moves risk & \textbf{97.6\%} & \textbf{98.8\%} & \textbf{98.8\%} & \textbf{98.6\%} \\
+Keeping one draw lowers risk & 7.1\% & 5.3\% & 3.4\% & 2.2\% \\
+Draw count set to one lowers risk & 3.9\% & 4.4\% & 1.4\% & 0.9\% \\
 \bottomrule
 \end{tabular}
 \end{table}
 
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_labs.pdf}
+  \caption{Value-faithful share of citations for each lab, with and without measurement features.}
+  \label{fig:labs}
+\end{figure*}
+
+\subsection{Removing measurement features: gains and costs}
+Without draw counts and recency, and with missing values set to normal, lab-value faithful alerts rose from 63.1\% to 95.4\% at the training hospital (+32.3 points, 26.8 to 37.3; Holm $p<0.001$), supporting H3. Table~\ref{tab:cost} lists the costs. AUROC fell by 0.004 to 0.013, encounter sensitivity stayed within 1.5 points, and specificity and utility fell slightly; calibration was unchanged (Appendix~D). Two costs matter clinically. The model now treats a lab that was never drawn as normal, so it can no longer use the absence of a test. Urea nitrogen citations also became less reliable, falling to 39\% in eICU, because the model shifted weight onto other proxies. H4, which predicted a smaller transport drop without measurement features, was not supported, because the full model had no drop to reduce.
+
+\begin{table}[t]
+\caption{Effect of removing measurement features (with features to without).}
+\label{tab:cost}
+\small
+\begin{tabular}{lllll}
+\toprule
+ & Train. & New & Later yrs & eICU \\
+\midrule
+Lab-value faithful & 63$\rightarrow$\textbf{95}\% & 63$\rightarrow$\textbf{94}\% & 73$\rightarrow$\textbf{91}\% & 83$\rightarrow$\textbf{91}\% \\
+AUROC & .846$\rightarrow$.833 & .794$\rightarrow$.784 & .796$\rightarrow$.784 & .732$\rightarrow$.728 \\
+Sensitivity & 89$\rightarrow$88\% & 71$\rightarrow$73\% & 98$\rightarrow$98\% & 86$\rightarrow$87\% \\
+Specificity & 62$\rightarrow$59\% & 77$\rightarrow$73\% & 48$\rightarrow$47\% & 57$\rightarrow$56\% \\
+Utility & .40$\rightarrow$.38 & .26$\rightarrow$.23 & $-.49\rightarrow-.52$ & $-.54\rightarrow-.56$ \\
+BUN value-faithful & 100$\rightarrow$88\% & 100$\rightarrow$72\% & 99$\rightarrow$52\% & 99$\rightarrow$39\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Same hospital, later years}
+Within MIMIC-IV, lab-value faithful alerts drifted from 75.7\% in 2008 to 2010 to 69.9\% in 2020 to 2022 (slope $-0.076$ log-odds per era, $-0.108$ to $-0.044$; Holm $p<0.001$), supporting H2, while AUROC stayed between 0.790 and 0.799 (Figure~\ref{fig:checks}a). The last era overlaps the COVID-19 pandemic, so changed ordering practices may contribute to this drift.
+
+\subsection{Is the checker reliable?}
+Every known-answer control behaved as expected (Table~\ref{tab:hyp}). In the harder mixed control, the checker recovered the true share of the value closely: the median estimate was 0.23, 0.49 and 0.75 for true shares of 0.22, 0.46 and 0.75, with Spearman correlations of 0.96 to 0.98 between estimated and true shares (Figure~\ref{fig:checks}b). The binary verdict is more lenient. At the 5\% threshold, a citation counted as value-faithful in 90\% of cases once the value carried a quarter of the effect. The graded share is therefore the more informative measure when value and draws both matter.
+
+\begin{table}[t]
+\caption{Pre-registered hypotheses and controls with known answers.}
+\label{tab:hyp}
+\small
+\begin{tabular}{lll}
+\toprule
+Test & Result & Verdict \\
+\midrule
+H1: fewer at new hospitals & $-0.5$ and $+20.0$ points & Not supported \\
+H2: decline over eras & slope $-0.076$ & Supported \\
+H3: more without meas.\ features & \textbf{+32.3 points} & Supported \\
+H4: smaller drop without them & opposite direction & Not supported \\
+H5: less retrain agreement, eICU & $\kappa$ 0.486 vs 0.560 & Supported \\
+Rule tools (expect 100\%) & 100\% & As expected \\
+Draw-only model (expect 0\%) & 0\% & As expected \\
+Value-only vs draw-only & \textbf{92.7 to 97.2\%} & As expected \\
+Known mixes, share recovered & \textbf{$\rho$ 0.96 to 0.98} & As expected \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig5_checks.pdf}
+  \caption{Drift over later years, recovery of known mixes, and spread across 20 retrains.}
+  \label{fig:checks}
+\end{figure*}
+
+\subsection{Verdicts change when the model is retrained}
+Twenty bootstrap retrains of the same model, equally accurate, gave different answers (Figure~\ref{fig:checks}c). The share of lab-value faithful alerts ranged from 58.1\% to 84.6\% at the training hospital (standard deviation 7.8 points) and from 75.4\% to 89.1\% in eICU. The verdict for the same alert changed in at least one retrain for 53.5\% to 64.9\% of alerts. Agreement was moderate (Fleiss' $\kappa$ 0.49 to 0.58) and lower in eICU than at the training hospital, supporting H5. A verdict therefore describes one trained model, not the training procedure, and an audit should report the spread across retrains alongside any single rate.
+
+\subsection{Showing value and draws as separate reasons}
+An alternative to removing features is to change the label. When the same model's contributions were split into ``lactate value'' and ``lactate draws'', 97.8\% to 99.5\% of lactate citations became draw items, so the reliance on draw history becomes visible to the clinician. Value items then passed the value edit in 95.1\% to 98.1\% of cases. Draw items passed the draws edit in only 36.5\% to 40.5\%, because the model also reads a lab that was never drawn as a risk signal. Separate labels make value claims dependable but do not make draw claims easy to verify.
+
 \subsection{Comparison with published results}
-Table~\ref{tab:compare} sets the measured quantities beside the closest published figures. Discrimination of the primary model sits within the range reported for sepsis models, and its utility follows the same collapse on external data that the 91-model review documented \cite{wang2025review}. Tasks, cohorts and outcome definitions differ, so these accuracy comparisons are indicative only. Every explanation-level quantity, by contrast, is new: no published sepsis tool or study reports how often its stated reasons are true.
+Table~\ref{tab:compare} places these results beside the closest published figures. The model's accuracy lies within the published range, and its utility follows the same drop on external data that the 91-model review reported \cite{wang2025review}. The explanation-level measurements have no published counterpart among the tools and studies reviewed here. Tasks and cohorts differ, so the accuracy comparisons are indicative only.
 
 \begin{table*}[t]
 \caption{Results of this work beside the closest published figures.}
@@ -207,59 +260,135 @@ Table~\ref{tab:compare} sets the measured quantities beside the closest publishe
 \small
 \begin{tabular}{lll}
 \toprule
-Measure & Published work (best reported) & This work \\
+Measure & Published work & This work \\
 \midrule
-Internal AUROC & median 0.811 over 91 models \cite{wang2025review}; AISE 0.85 \cite{nemati2018aise}; COMPOSER 0.925--0.938 \cite{shashikumar2021composer} & 0.846 \\
-External AUROC & median 0.783 \cite{wang2025review}; Sepsis ImmunoScore 0.81 \cite{bhargava2024immunoscore}; Epic 0.63 \cite{wong2021esm} & 0.732--0.796 \\
-External utility & median $-0.164$ \cite{wang2025review}; $-0.048$ at an unseen site \cite{yang2020explainable} & 0.262 (new hospital); $-0.489$ and $-0.540$ \\
-Explanations tested for truth & 0 of 7 published tools & \textbf{45,246 alerts} \\
-Sites where explanations were tested & none & \textbf{121 hospitals and 5 eras} \\
-Lactate: value versus order & count beats value, model level \cite{moor2023international} & \textbf{20--42\% true to value; 98--99\% of failures order-driven} \\
-Removing order features & external AUROC change $<0.01$ \cite{aaron2026missingness} & \textbf{AUROC $-0.004$ to $-0.013$; LVF $+32.3$ points} \\
-Explanation stability & SHAP stable under measurement noise \cite{watson2026shap} & \textbf{$\kappa$ 0.49--0.70 over 20 retrains, 3 model families} \\
-Validation of the checker & none reported & \textbf{diagnosticity 92.7--97.2\% (chance 50\%)} \\
+External AUROC & median 0.783 over 91 models \cite{wang2025review}; ImmunoScore 0.81 \cite{bhargava2024immunoscore}; Epic 0.63 \cite{wong2021esm} & 0.732 to 0.796 \\
+External utility & median $-0.164$ \cite{wang2025review}; $-0.048$ at an unseen site \cite{yang2020explainable} & 0.262 at the new hospital \\
+Explanations checked against the model & none of the 7 tools reviewed & \textbf{45,246 alerts at 121 hospitals} \\
+Lactate value versus draws & draw count outweighs value, aggregate SHAP \cite{moor2023international} & \textbf{20 to 42\% value-faithful; failures follow the draws} \\
+Effect of removing draw features & external AUROC changes by $<0.01$ \cite{aaron2026missingness} & \textbf{AUROC $-0.004$ to $-0.013$; +32.3 points value-faithful} \\
+Checker validated on known reasons & not reported & \textbf{known mixes recovered, $\rho$ 0.96 to 0.98} \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
-\subsection{Exploratory: reporting value and order history separately}
-The primary explanation names a laboratory variable once and adds up its value and measurement features, as clinical reason panels do. A natural objection is that this grouping manufactures the result. An exploratory analysis, run after the pre-registration and reported as such, split the same model's TreeSHAP contributions into two items per variable, ``lactate value'' and ``lactate draws'', and re-verified the same alerts; the grouped explanation reproduced the confirmatory verdicts exactly on all four datasets. Under the split explanation, 97.8\% to 99.5\% of lactate citations became draws items, so the model's reliance on order history is visible regardless of presentation (Table~\ref{tab:split}). Value items then passed their test in 95.1\% to 98.1\% of cases. Draws items, tested by removing the draws, passed in only 36.5\% to 40.5\%, because the model also reads a never-measured lab as a risk signal; deleting the record is therefore not a neutral baseline for a claim about ordering. Honest labelling makes value claims trustworthy but does not, by itself, make order-history claims verifiable.
+\section{Discussion}
 
-\begin{table}[t]
-\caption{Exploratory split explanations with value items and draws items reported separately.}
-\label{tab:split}
+A sepsis alert that names a lab invites the clinician to act on that lab's value. In a model that can see when a lab was drawn, the label ``lactate'' usually reports the decision to draw lactate rather than its level, and this held at every site. The explanation is faithful to the model; the label is what misleads, because one name carries two signals. Accuracy audits cannot detect this.
+
+Two practical fixes follow, each with a cost. Removing draw features makes lab citations value-faithful but discards real clinical information and shifts reliance to other proxies, as urea nitrogen showed. Showing value and draws as separate reasons keeps the model intact and makes value claims dependable, while draw claims remain hard to verify. Either choice can be audited with the same checker, which needs only the ability to edit inputs and read scores and so applies to closed tools whose vendors can run it.
+
+Two results argue against overreading. Explanation behavior drifted within one hospital while accuracy held, so both need monitoring. Verdicts also changed across equally accurate retrains for over half of alerts, so a single-model verdict should be reported with its retrain spread. Finally, editing one lab at a time can create combinations that never occur in patients. Correlated labs, such as lactate, pH and bicarbonate, stay abnormal when only one is edited, which may understate a value's effect; joint edits are a natural next step. A passing audit is a transparency measure, not clinical validation, and under the January 2026 FDA guidance a time-critical sepsis alert does not meet the criterion for independent review in any case \cite{fda2026cds}.
+
+\paragraph{Limitations:} All data come from US hospitals, so no claim extends to other countries. eICU labels rely on an antibiotic proxy, label rules differ between datasets, and the last MIMIC-IV era includes the pandemic. MIMIC-IV shares its hospital with the training data, so some training patients may appear in eras before 2020. The training-hospital test set held 374 lab-citing alerts, which limits precision there. The thinning, count, mixed-control, lab-mix and split analyses are exploratory. Proprietary tools were not audited, and five of the cited papers on the reviewed tools were read only as abstracts.
+
+\section{Conclusion}
+
+This study asked whether the lab a sepsis alert names is the lab value that drives it. Across 45,246 alerts from 121 hospitals, the answer for lactate and bilirubin was usually no: the alerts followed the decision to draw these tests, while one bundled label presented them as patient values. Accuracy fell at new hospitals, but this behavior did not once the mix of cited labs was held equal, and it shifted within one hospital over time and across retrains. Removing draw features or separating value and draw reasons each restored dependable value claims at a stated cost. In these data, model design mattered more than the hospital, and checking what an explanation's labels mean belongs beside checking accuracy in any evaluation of a sepsis tool that tells clinicians why it alerted.
+
+\section*{Ethics and Data Availability}
+
+This retrospective study used de-identified data only. PhysioNet/CinC 2019 is openly available. MIMIC-IV 3.1 and eICU-CRD 2.0 were accessed through PhysioNet under the PhysioNet Credentialed Health Data Use Agreement 1.5.0 after required human-subjects training. MIMIC-IV was created with approval from the Beth Israel Deaconess Medical Center Institutional Review Board, which waived informed consent, and eICU-CRD was de-identified to the HIPAA Safe Harbor standard. No patient-level data left the analysis computer or were shared with any third party, and all results are aggregates with cells under ten suppressed. Credentialed researchers can obtain the data from PhysioNet. The code, the frozen pre-registration and its checksum lock will be provided in an anonymized repository at submission. Reporting follows TRIPOD+AI \cite{collins2024tripodai} where it applies to an audit of explanations.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\appendix
+
+\section{Reference Values}
+
+Each value edit moves an abnormal observation to the reference value below. A value is abnormal outside the stated limits.
+
+\begin{table}[h]
+\caption{Reference values used by the value edit.}
+\label{tab:ref}
 \small
-\begin{tabular}{lrrr}
+\begin{tabular}{llll}
 \toprule
-Dataset & Lactate as draws & Value items pass & Draws items pass \\
+Lab & Unit & Reference & Abnormal when \\
 \midrule
-PhysioNet A & 99.5\% & \textbf{98.1\%} & 38.9\% \\
-PhysioNet B & 99.3\% & \textbf{95.3\%} & 40.5\% \\
-MIMIC-IV & 98.8\% & \textbf{95.6\%} & 36.5\% \\
-eICU & 97.8\% & \textbf{95.1\%} & 40.1\% \\
+Lactate & mmol/L & 1.0 & above 2.0 \\
+Creatinine & mg/dL & 0.9 & above 1.2 \\
+Bilirubin, total & mg/dL & 0.6 & above 1.2 \\
+Platelets & $10^3$/$\mu$L & 250 & below 150 \\
+White cell count & $10^3$/$\mu$L & 8.0 & below 4.0 or above 12.0 \\
+Urea nitrogen (BUN) & mg/dL & 14 & above 20 \\
+Glucose & mg/dL & 100 & below 70 or above 180 \\
+pH & & 7.40 & below 7.35 \\
+PaCO$_2$ & mmHg & 40 & below 32 or above 50 \\
+Bicarbonate & mmol/L & 24 & below 22 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\section{Discussion}
+\section{Conversion to the PhysioNet Format}
 
-The study set out to show that explanations lose their truth when a sepsis model travels, and the data rejected that claim. The failure it found instead travels intact: in a model that can see when and how often a test was drawn, an explanation that names lactate is, four times out of five at the training hospital, a statement about the order rather than the level. Accuracy audits cannot detect this, because a model can be accurate for the wrong stated reason.
+All datasets were placed on an hourly grid starting at ICU admission, with the 20 PhysioNet variables in PhysioNet units and the mean of all values recorded within an hour. Labs drawn up to six hours before ICU admission were assigned to the first hour. In MIMIC-IV, vital signs came from charted items (heart rate 220045; oxygen saturation 220277; temperature 223762, and 223761 converted from Fahrenheit; systolic, mean and diastolic blood pressure from arterial and non-invasive items; respiratory rate 220210 and 224690; FiO$_2$ 223835 converted from percent to a fraction) and labs from laboratory items (for example lactate 50813, creatinine 50912, bilirubin 50885, platelets 51265, white cell count 51301 and 51300). In eICU, vital signs came from the periodic and aperiodic vital-sign tables, labs from the laboratory table matched by name (for example ``lactate'', ``creatinine'', ``total bilirubin'' and ``platelets x 1000''), and FiO$_2$ from respiratory charting. Offsets in minutes were converted to hours from unit admission. Static inputs were age, sex, hours from hospital to ICU admission and ICU hour.
 
-The consequence concerns explanation design rather than the choice of predictors. Measurement features carry real clinical information and cost little to remove, but presenting value and order history under one laboratory name misleads. Separating the two makes value claims trustworthy, yet claims about ordering remain hard to verify, because an absent test is itself informative to the model. Since the audit only edits inputs and reads scores, it applies equally to proprietary tools whose vendors can run it.
+\section{Model Settings}
 
-Two results temper simple readings. Faithfulness drifted within a hospital while AUROC held, and it was unrelated to correctness, with false alerts at least as faithful as true ones. Neither property substitutes for the other, and a passing audit is a transparency measure, not clinical validation; under the January 2026 FDA guidance, a time-critical sepsis alert does not meet the criterion for independent review in any case \cite{fda2026cds}.
+The boosted trees used XGBoost with up to 400 trees, depth 5, learning rate 0.05, row subsampling 0.8, column subsampling 0.6, minimum child weight 5 and L2 penalty 1, with early stopping after 30 rounds on validation log-loss; explanations used exact TreeSHAP. Logistic regression used an L2 penalty ($C=1$) on standardized features with median imputation and missing-value indicators. The recurrent network had one GRU layer with 32 units over values and measurement masks plus static inputs, trained with Adam (learning rate 0.001, batch 1,024, up to six epochs, early stopping), and was explained with integrated gradients over 32 steps. The window length was 24 hours and each explanation listed three reasons. The primary model's alert threshold was a predicted risk of 0.027.
 
-\paragraph{Limitations:} All data are from the United States, so no claim extends across countries. eICU labels rest on an antibiotic proxy, and their prevalence sits 0.7 points above the matched published cohort without further investigation. MIMIC-IV shares its hospital with the training data, and some training patients may appear in eras before 2020. Edits change one variable at a time and can produce combinations that do not occur clinically; verdicts describe the model, not the patient. The lab-mix explanation of the eICU result and the split-explanation analysis are exploratory. The training-hospital test set held 374 lab-citing alerts, so smaller differences there could be missed, and verdicts agreed only moderately across retrains. Proprietary tools, including the Epic Sepsis Model and Sepsis ImmunoScore, were not audited, and four cited sources on deployed tools were available as abstracts only.
+\section{Calibration}
 
-\section{Conclusion}
+\begin{table}[h]
+\caption{Calibration of the primary model with and without measurement features.}
+\label{tab:calib}
+\small
+\begin{tabular}{lllll}
+\toprule
+ & Train. & New & Later yrs & eICU \\
+\midrule
+Brier score & .016 / .016 & .011 / .011 & .089 / .090 & .076 / .075 \\
+Calibration slope & 1.12 / 1.12 & 0.96 / 0.92 & 0.86 / 0.81 & 0.66 / 0.62 \\
+Mean predicted risk & .021 / .021 & .015 / .016 & .051 / .052 & .037 / .041 \\
+Observed hourly rate & .017 & .011 & .107 & .084 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-A sepsis alert that names a laboratory value invites the clinician to act on that value, and this study tested that invitation directly. A per-alert verifier that separates the value of a test from the decision to order it showed that explanations of a typical boosted-tree model cited lactate and bilirubin mainly because the tests had been drawn, that this failure persisted from one hospital to 120 others even as accuracy declined, and that withholding order history from the model restored truthful citations at a cost of about one hundredth of AUROC. The pre-registered transport hypothesis failed, and that failure is itself informative: explanation truth is a property of model design, not of deployment site, and it can drift within a hospital while accuracy holds steady. Explanation audits of this kind belong beside accuracy audits in the evaluation of any sepsis tool that tells clinicians why it alerted.
+Calibration was similar with and without measurement features. The model underestimated risk in MIMIC-IV and eICU, where the hourly label rate was higher than at the training hospital, which explains the negative utility at those sites.
 
-\section*{Ethics and Data Availability}
+\section{Denominators by Dataset}
 
-This retrospective study used de-identified data only. PhysioNet/CinC 2019 is openly available. MIMIC-IV 3.1 and eICU-CRD 2.0 were accessed through PhysioNet under the PhysioNet Credentialed Health Data Use Agreement 1.5.0 after completion of the required human-subjects training; the creation of MIMIC-IV was reviewed by the Institutional Review Board of Beth Israel Deaconess Medical Center, which granted a waiver of informed consent, and eICU-CRD was de-identified to the HIPAA Safe Harbor standard. No patient-level data, identifiers or free text left the analysis machine or were shared with any third party, and all reported results are aggregates with cells under ten suppressed. The data cannot be redistributed; credentialed researchers can obtain them from PhysioNet. Code, the frozen pre-registration and its checksum lock will be released with the paper. Reporting follows TRIPOD+AI \cite{collins2024tripodai} where it applies to an explanation audit; the item-by-item checklist accompanies the submission.
+\begin{table}[h]
+\caption{Alerts and lab citations counted in each dataset.}
+\label{tab:denom}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+ & Train. & New & Later yrs & eICU \\
+\midrule
+Alerts audited & 1,133 & 4,113 & 20,000 & 20,000 \\
+Lab-citing alerts & 374 & 1,528 & 8,673 & 7,767 \\
+Lab citations & 1,152 & 4,253 & 23,384 & 21,193 \\
+Tested & 458 & 1,811 & 11,329 & 9,827 \\
+Latest value already normal & 457 & 1,648 & 9,527 & 8,222 \\
+Not measured in the window & 237 & 794 & 2,528 & 3,144 \\
+Claim faithfulness, all reasons & 90.0\% & 88.1\% & 88.4\% & 90.3\% \\
+Fully verified alerts & 82.7\% & 80.7\% & 80.8\% & 84.6\% \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\bibliographystyle{ACM-Reference-Format}
-\bibliography{references}
+\section{Other Model Families and Retrain Spread}
+
+\begin{table}[h]
+\caption{Lab-value faithful alerts by model family, with the range across 20 retrains.}
+\label{tab:families}
+\small
+\begin{tabular}{lllll}
+\toprule
+ & Train. & New & Later yrs & eICU \\
+\midrule
+Boosted trees & 63.1\% & 62.6\% & 72.5\% & 83.1\% \\
+\quad range over retrains & 58--85\% & 56--82\% & 62--84\% & 75--89\% \\
+Logistic regression & 59.9\% & 57.5\% & 61.2\% & 74.1\% \\
+\quad range over retrains & 52--91\% & 53--92\% & 55--93\% & 64--96\% \\
+Recurrent network & 59.5\% & 47.4\% & 53.0\% & 66.8\% \\
+\quad range over retrains & 49--72\% & 42--72\% & 48--73\% & 59--82\% \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \end{document}
