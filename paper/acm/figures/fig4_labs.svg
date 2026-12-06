@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-06T18:40:39.573352</dc:date>
+    <dc:date>2026-12-06T18:51:46.646231</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -37,40 +37,40 @@ L 45.46375 27.63
 z
 " style="fill: #ffffff"/>
    </g>
-   <g clip-path="url(#pd8dc0bc6eb)">
+   <g clip-path="url(#pd1e9ccb704)">
     <image xlink:href="data:image/png;base64,
-iVBORw0KGgoAAAANSUhEUgAAARAAAADQCAYAAADPlT4VAAADeElEQVR4nO3dMWoUYRiA4czuajSptFHiETyMhXgAb+BlrMQLeA6Pok0IIimSKJuM7a5g8xb+w/A8/cDHv8PLxxbzTy/ffJxP4B+maeNsjg/EeRzwdgCZgACZgACZgACZgACZgACZgACZgACZgACZgACZgACZgACZgACZgACZgACZgACZgACZgACZgACZgACZgACZgADZrj+6TtNmO3qERXGtw7Hto9NBv8Qy2UCATECATECATECATECATECATECATECATECATECATECATECATECATECATECATECATECATECATECATECATECATECAbOez/cd8tv/Yw/2+v10rNM8Po0dYFBsIkAkIkAkIkAkIkAkIkAkIkAkIkAkIkAkIkAkIkAkIkAkIkAkIICDA/2cDATIBATIBATIBATIBATIBATIBATIBAbKdz9Qf+/bl/dSPc31evfs8j55hSeaH+9EjLIoNBMgEBMgEBMgEBMgEBMgEBMgEBMgEBMgEBMgEBMgEBMgEBMgEBMgEBMgEBMgEBMgEBMgEBMgEBMgEBMgEBMgEBMhcYfCXi7efXGNwYPf4aX+7Vmj35Hz0CItiAwEyAQEyAQEyAQEyAQEyAQEyAQEyAQEyAQEyAQEyAQEyAQEyAQEyAQEyAQEyAQEyAQEyAQEyAQEyAQEyAQEyAQGyXX90nTZbR3Lo7NmLYb/FEt38vBw9wmLsTs9sIECz/3UjIEDnPxAgExAgExAgExAgExAgExAgExAgExAgExAgExAgExAgExAgExAgExAgExAgExAgExAgExAgExAgExAgExAgm15/+Dr3x9fn7vpq9AiLcv78YvQIizJttqNHWBQbCJAJCJAJCJAJCJAJCJAJCJAJCJAJCJAJCJAJCJAJCJAJCJAJCJAJCJAJCJAJCJAJCJAJCJAJCJAJCJAJCJAJCJBN/dF1urv67pqLA9P+97gfY4Gm+/3oERbFBgJkAgJkAgJkAgJkAgJkAgJkAgJkAgJkAgJkAgJkAgJkAgJkAgJkAgJkAgJkAgJkAgJkAgJkAgJkAgJkAgJkAgJk0+31lWsMDsxuujhyM5/2t2uFftxuR4+wKDYQIBMQIBMQIBMQIBMQIBMQIBMQIBMQIBMQIBMQIBMQIBMQIBMQIBMQIBMQIBMQIBMQIBMQIBMQIBMQIBMQIBMQ4KT6A88zMdR3Jsp0AAAAAElFTkSuQmCC" id="imagec16d86ea5a" transform="scale(1 -1) translate(0 -149.76)" x="45.36" y="-27.558" width="195.84" height="149.76"/>
+iVBORw0KGgoAAAANSUhEUgAAARAAAADQCAYAAADPlT4VAAADeElEQVR4nO3dMWoUYRiA4czuajSptFHiETyMhXgAb+BlrMQLeA6Pok0IIimSKJuM7a5g8xb+w/A8/cDHv8PLxxbzTy/ffJxP4B+maeNsjg/EeRzwdgCZgACZgACZgACZgACZgACZgACZgACZgACZgACZgACZgACZgACZgACZgACZgACZgACZgACZgACZgACZgACZgADZrj+6TtNmO3qERXGtw7Hto9NBv8Qy2UCATECATECATECATECATECATECATECATECATECATECATECATECATECATECATECATECATECATECATECATECATECAbOez/cd8tv/Yw/2+v10rNM8Po0dYFBsIkAkIkAkIkAkIkAkIkAkIkAkIkAkIkAkIkAkIkAkIkAkIkAkIICDA/2cDATIBATIBATIBATIBATIBATIBATIBAbKdz9Qf+/bl/dSPc31evfs8j55hSeaH+9EjLIoNBMgEBMgEBMgEBMgEBMgEBMgEBMgEBMgEBMgEBMgEBMgEBMgEBMgEBMgEBMgEBMgEBMgEBMgEBMgEBMgEBMgEBMhcYfCXi7efXGNwYPf4aX+7Vmj35Hz0CItiAwEyAQEyAQEyAQEyAQEyAQEyAQEyAQEyAQEyAQEyAQEyAQEyAQEyAQEyAQEyAQEyAQEyAQEyAQEyAQEyAQEyAQGyXX90nTZbR3Lo7NmLYb/FEt38vBw9wmLsTs9sIECz/3UjIEDnPxAgExAgExAgExAgExAgExAgExAgExAgExAgExAgExAgExAgExAgExAgExAgExAgExAgExAgExAgExAgExAgm15/+Dr3x9fn7vpq9AiLcv78YvQIizJttqNHWBQbCJAJCJAJCJAJCJAJCJAJCJAJCJAJCJAJCJAJCJAJCJAJCJAJCJAJCJAJCJAJCJAJCJAJCJAJCJAJCJAJCJAJCJBN/dF1urv67pqLA9P+97gfY4Gm+/3oERbFBgJkAgJkAgJkAgJkAgJkAgJkAgJkAgJkAgJkAgJkAgJkAgJkAgJkAgJkAgJkAgJkAgJkAgJkAgJkAgJkAgJkAgJk0+31lWsMDsxuujhyM5/2t2uFftxuR4+wKDYQIBMQIBMQIBMQIBMQIBMQIBMQIBMQIBMQIBMQIBMQIBMQIBMQIBMQIBMQIBMQIBMQIBMQIBMQIBMQIBMQIBMQ4KT6A88zMdR3Jsp0AAAAAElFTkSuQmCC" id="image721dde3aac" transform="scale(1 -1) translate(0 -149.76)" x="45.36" y="-27.558" width="195.84" height="149.76"/>
    </g>
    <g id="matplotlib.axis_1">
     <g id="xtick_1">
      <g id="line2d_1"/>
      <g id="text_1">
-      <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #3d3c39" x="69.961311" y="22.23" transform="rotate(-0 69.961311 22.23)">PhysioNet A</text>
+      <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #3b3f47" x="69.961311" y="22.23" transform="rotate(-0 69.961311 22.23)">PhysioNet A</text>
      </g>
     </g>
     <g id="xtick_2">
      <g id="line2d_2"/>
      <g id="text_2">
-      <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #3d3c39" x="118.956433" y="22.23" transform="rotate(-0 118.956433 22.23)">PhysioNet B</text>
+      <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #3b3f47" x="118.956433" y="22.23" transform="rotate(-0 118.956433 22.23)">PhysioNet B</text>
      </g>
     </g>
     <g id="xtick_3">
      <g id="line2d_3"/>
      <g id="text_3">
-      <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #3d3c39" x="167.951555" y="22.23" transform="rotate(-0 167.951555 22.23)">MIMIC-IV</text>
+      <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #3b3f47" x="167.951555" y="22.23" transform="rotate(-0 167.951555 22.23)">MIMIC-IV</text>
      </g>
     </g>
     <g id="xtick_4">
      <g id="line2d_4"/>
      <g id="text_4">
-      <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #3d3c39" x="216.946677" y="22.23" transform="rotate(-0 216.946677 22.23)">eICU</text>
+      <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #3b3f47" x="216.946677" y="22.23" transform="rotate(-0 216.946677 22.23)">eICU</text>
      </g>
     </g>
     <g id="xtick_5">
      <g id="line2d_5">
       <path d="M 45.46375 177.318 
 L 45.46375 27.63 
-" clip-path="url(#pd8dc0bc6eb)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
+" clip-path="url(#pd1e9ccb704)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
      </g>
      <g id="line2d_6"/>
     </g>
@@ -78,7 +78,7 @@ L 45.46375 27.63
      <g id="line2d_7">
       <path d="M 94.458872 177.318 
 L 94.458872 27.63 
-" clip-path="url(#pd8dc0bc6eb)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
+" clip-path="url(#pd1e9ccb704)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
      </g>
      <g id="line2d_8"/>
     </g>
@@ -86,7 +86,7 @@ L 94.458872 27.63
      <g id="line2d_9">
       <path d="M 143.453994 177.318 
 L 143.453994 27.63 
-" clip-path="url(#pd8dc0bc6eb)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
+" clip-path="url(#pd1e9ccb704)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
      </g>
      <g id="line2d_10"/>
     </g>
@@ -94,7 +94,7 @@ L 143.453994 27.63
      <g id="line2d_11">
       <path d="M 192.449116 177.318 
 L 192.449116 27.63 
-" clip-path="url(#pd8dc0bc6eb)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
+" clip-path="url(#pd1e9ccb704)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
      </g>
      <g id="line2d_12"/>
     </g>
@@ -102,7 +102,7 @@ L 192.449116 27.63
      <g id="line2d_13">
       <path d="M 241.444238 177.318 
 L 241.444238 27.63 
-" clip-path="url(#pd8dc0bc6eb)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
+" clip-path="url(#pd1e9ccb704)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
      </g>
      <g id="line2d_14"/>
     </g>
@@ -111,38 +111,38 @@ L 241.444238 27.63
     <g id="ytick_1">
      <g id="line2d_15"/>
      <g id="text_5">
-      <text style="font-size: 8px; font-family: 'Calibri'; text-anchor: end; fill: #3d3c39" x="41.96375" y="38.946" transform="rotate(-0 41.96375 38.946)">Lactate</text>
+      <text style="font-size: 8px; font-family: 'Calibri'; text-anchor: end; fill: #3b3f47" x="41.96375" y="38.946" transform="rotate(-0 41.96375 38.946)">Lactate</text>
      </g>
     </g>
     <g id="ytick_2">
      <g id="line2d_16"/>
      <g id="text_6">
-      <text style="font-size: 8px; font-family: 'Calibri'; text-anchor: end; fill: #3d3c39" x="41.96375" y="55.578" transform="rotate(-0 41.96375 55.578)">Bilirubin</text>
+      <text style="font-size: 8px; font-family: 'Calibri'; text-anchor: end; fill: #3b3f47" x="41.96375" y="55.578" transform="rotate(-0 41.96375 55.578)">Bilirubin</text>
      </g>
     </g>
     <g id="ytick_3">
      <g id="line2d_17"/>
      <g id="text_7">
-      <text style="font-size: 8px; font-family: 'Calibri'; text-anchor: end; fill: #3d3c39" x="41.96375" y="72.21" transform="rotate(-0 41.96375 72.21)">Glucose</text>
+      <text style="font-size: 8px; font-family: 'Calibri'; text-anchor: end; fill: #3b3f47" x="41.96375" y="72.21" transform="rotate(-0 41.96375 72.21)">Glucose</text>
      </g>
     </g>
     <g id="ytick_4">
      <g id="line2d_18"/>
      <g id="text_8">
-      <text style="font-size: 8px; font-family: 'Calibri'; text-anchor: end; fill: #3d3c39" x="41.96375" y="88.842" transform="rotate(-0 41.96375 88.842)">Platelets</text>
+      <text style="font-size: 8px; font-family: 'Calibri'; text-anchor: end; fill: #3b3f47" x="41.96375" y="88.842" transform="rotate(-0 41.96375 88.842)">Platelets</text>
      </g>
     </g>
     <g id="ytick_5">
      <g id="line2d_19"/>
      <g id="text_9">
       <!-- PaCO$_2$ -->
-      <g style="fill: #3d3c39" transform="translate(20.60375 105.474)">
+      <g style="fill: #3b3f47" transform="translate(20.60375 105.474)">
        <text>
-        <tspan x="0" y="-0.875" style="font-size: 8px; font-family: 'Calibri'; fill: #3d3c39">P</tspan>
-        <tspan x="4.132812" y="-0.875" style="font-size: 8px; font-family: 'Calibri'; fill: #3d3c39">a</tspan>
-        <tspan x="7.964844" y="-0.875" style="font-size: 8px; font-family: 'Calibri'; fill: #3d3c39">C</tspan>
-        <tspan x="12.230469" y="-0.875" style="font-size: 8px; font-family: 'Calibri'; fill: #3d3c39">O</tspan>
-        <tspan x="17.603906" y="0.324996" style="font-size: 5.6px; font-family: 'DejaVu Sans'; fill: #3d3c39">2</tspan>
+        <tspan x="0" y="-0.875" style="font-size: 8px; font-family: 'Calibri'; fill: #3b3f47">P</tspan>
+        <tspan x="4.132812" y="-0.875" style="font-size: 8px; font-family: 'Calibri'; fill: #3b3f47">a</tspan>
+        <tspan x="7.964844" y="-0.875" style="font-size: 8px; font-family: 'Calibri'; fill: #3b3f47">C</tspan>
+        <tspan x="12.230469" y="-0.875" style="font-size: 8px; font-family: 'Calibri'; fill: #3b3f47">O</tspan>
+        <tspan x="17.603906" y="0.324996" style="font-size: 5.6px; font-family: 'DejaVu Sans'; fill: #3b3f47">2</tspan>
        </text>
       </g>
      </g>
@@ -150,32 +150,32 @@ L 241.444238 27.63
     <g id="ytick_6">
      <g id="line2d_20"/>
      <g id="text_10">
-      <text style="font-size: 8px; font-family: 'Calibri'; text-anchor: end; fill: #3d3c39" x="41.96375" y="122.106" transform="rotate(-0 41.96375 122.106)">Bicarbonate</text>
+      <text style="font-size: 8px; font-family: 'Calibri'; text-anchor: end; fill: #3b3f47" x="41.96375" y="122.106" transform="rotate(-0 41.96375 122.106)">Bicarbonate</text>
      </g>
     </g>
     <g id="ytick_7">
      <g id="line2d_21"/>
      <g id="text_11">
-      <text style="font-size: 8px; font-family: 'Calibri'; text-anchor: end; fill: #3d3c39" x="41.96375" y="138.738" transform="rotate(-0 41.96375 138.738)">Creatinine</text>
+      <text style="font-size: 8px; font-family: 'Calibri'; text-anchor: end; fill: #3b3f47" x="41.96375" y="138.738" transform="rotate(-0 41.96375 138.738)">Creatinine</text>
      </g>
     </g>
     <g id="ytick_8">
      <g id="line2d_22"/>
      <g id="text_12">
-      <text style="font-size: 8px; font-family: 'Calibri'; text-anchor: end; fill: #3d3c39" x="41.96375" y="155.37" transform="rotate(-0 41.96375 155.37)">White cells</text>
+      <text style="font-size: 8px; font-family: 'Calibri'; text-anchor: end; fill: #3b3f47" x="41.96375" y="155.37" transform="rotate(-0 41.96375 155.37)">White cells</text>
      </g>
     </g>
     <g id="ytick_9">
      <g id="line2d_23"/>
      <g id="text_13">
-      <text style="font-size: 8px; font-family: 'Calibri'; text-anchor: end; fill: #3d3c39" x="41.96375" y="172.002" transform="rotate(-0 41.96375 172.002)">BUN</text>
+      <text style="font-size: 8px; font-family: 'Calibri'; text-anchor: end; fill: #3b3f47" x="41.96375" y="172.002" transform="rotate(-0 41.96375 172.002)">BUN</text>
      </g>
     </g>
     <g id="ytick_10">
      <g id="line2d_24">
       <path d="M 45.46375 27.63 
 L 241.444238 27.63 
-" clip-path="url(#pd8dc0bc6eb)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
+" clip-path="url(#pd1e9ccb704)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
      </g>
      <g id="line2d_25"/>
     </g>
@@ -183,7 +183,7 @@ L 241.444238 27.63
      <g id="line2d_26">
       <path d="M 45.46375 44.262 
 L 241.444238 44.262 
-" clip-path="url(#pd8dc0bc6eb)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
+" clip-path="url(#pd1e9ccb704)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
      </g>
      <g id="line2d_27"/>
     </g>
@@ -191,7 +191,7 @@ L 241.444238 44.262
      <g id="line2d_28">
       <path d="M 45.46375 60.894 
 L 241.444238 60.894 
-" clip-path="url(#pd8dc0bc6eb)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
+" clip-path="url(#pd1e9ccb704)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
      </g>
      <g id="line2d_29"/>
     </g>
@@ -199,7 +199,7 @@ L 241.444238 60.894
      <g id="line2d_30">
       <path d="M 45.46375 77.526 
 L 241.444238 77.526 
-" clip-path="url(#pd8dc0bc6eb)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
+" clip-path="url(#pd1e9ccb704)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
      </g>
      <g id="line2d_31"/>
     </g>
@@ -207,7 +207,7 @@ L 241.444238 77.526
      <g id="line2d_32">
       <path d="M 45.46375 94.158 
 L 241.444238 94.158 
-" clip-path="url(#pd8dc0bc6eb)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
+" clip-path="url(#pd1e9ccb704)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
      </g>
      <g id="line2d_33"/>
     </g>
@@ -215,7 +215,7 @@ L 241.444238 94.158
      <g id="line2d_34">
       <path d="M 45.46375 110.79 
 L 241.444238 110.79 
-" clip-path="url(#pd8dc0bc6eb)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
+" clip-path="url(#pd1e9ccb704)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
      </g>
      <g id="line2d_35"/>
     </g>
@@ -223,7 +223,7 @@ L 241.444238 110.79
      <g id="line2d_36">
       <path d="M 45.46375 127.422 
 L 241.444238 127.422 
-" clip-path="url(#pd8dc0bc6eb)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
+" clip-path="url(#pd1e9ccb704)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
      </g>
      <g id="line2d_37"/>
     </g>
@@ -231,7 +231,7 @@ L 241.444238 127.422
      <g id="line2d_38">
       <path d="M 45.46375 144.054 
 L 241.444238 144.054 
-" clip-path="url(#pd8dc0bc6eb)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
+" clip-path="url(#pd1e9ccb704)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
      </g>
      <g id="line2d_39"/>
     </g>
@@ -239,7 +239,7 @@ L 241.444238 144.054
      <g id="line2d_40">
       <path d="M 45.46375 160.686 
 L 241.444238 160.686 
-" clip-path="url(#pd8dc0bc6eb)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
+" clip-path="url(#pd1e9ccb704)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
      </g>
      <g id="line2d_41"/>
     </g>
@@ -247,34 +247,34 @@ L 241.444238 160.686
      <g id="line2d_42">
       <path d="M 45.46375 177.318 
 L 241.444238 177.318 
-" clip-path="url(#pd8dc0bc6eb)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
+" clip-path="url(#pd1e9ccb704)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
      </g>
      <g id="line2d_43"/>
     </g>
    </g>
    <g id="text_14">
-    <text style="font-weight: 700; font-size: 7.4px; font-family: 'Calibri'; text-anchor: middle; fill: #111111" x="69.961311" y="37.796" transform="rotate(-0 69.961311 37.796)">20%</text>
+    <text style="font-weight: 700; font-size: 7.4px; font-family: 'Calibri'; text-anchor: middle; fill: #16181d" x="69.961311" y="37.796" transform="rotate(-0 69.961311 37.796)">20%</text>
    </g>
    <g id="text_15">
-    <text style="font-weight: 700; font-size: 7.4px; font-family: 'Calibri'; text-anchor: middle; fill: #111111" x="118.956433" y="37.796" transform="rotate(-0 118.956433 37.796)">20%</text>
+    <text style="font-weight: 700; font-size: 7.4px; font-family: 'Calibri'; text-anchor: middle; fill: #16181d" x="118.956433" y="37.796" transform="rotate(-0 118.956433 37.796)">20%</text>
    </g>
    <g id="text_16">
-    <text style="font-weight: 700; font-size: 7.4px; font-family: 'Calibri'; text-anchor: middle; fill: #111111" x="167.951555" y="37.796" transform="rotate(-0 167.951555 37.796)">31%</text>
+    <text style="font-weight: 700; font-size: 7.4px; font-family: 'Calibri'; text-anchor: middle; fill: #16181d" x="167.951555" y="37.796" transform="rotate(-0 167.951555 37.796)">31%</text>
    </g>
    <g id="text_17">
-    <text style="font-weight: 700; font-size: 7.4px; font-family: 'Calibri'; text-anchor: middle; fill: #111111" x="216.946677" y="37.796" transform="rotate(-0 216.946677 37.796)">42%</text>
+    <text style="font-weight: 700; font-size: 7.4px; font-family: 'Calibri'; text-anchor: middle; fill: #16181d" x="216.946677" y="37.796" transform="rotate(-0 216.946677 37.796)">42%</text>
    </g>
    <g id="text_18">
-    <text style="font-size: 6.2px; font-family: 'Calibri'; text-anchor: middle; fill: #7a7872" x="69.961311" y="54.128" transform="rotate(-0 69.961311 54.128)">n&lt;10</text>
+    <text style="font-size: 6.2px; font-family: 'Calibri'; text-anchor: middle; fill: #80848c" x="69.961311" y="54.128" transform="rotate(-0 69.961311 54.128)">n&lt;10</text>
    </g>
    <g id="text_19">
-    <text style="font-weight: 700; font-size: 7.4px; font-family: 'Calibri'; text-anchor: middle; fill: #111111" x="118.956433" y="54.428" transform="rotate(-0 118.956433 54.428)">12%</text>
+    <text style="font-weight: 700; font-size: 7.4px; font-family: 'Calibri'; text-anchor: middle; fill: #16181d" x="118.956433" y="54.428" transform="rotate(-0 118.956433 54.428)">12%</text>
    </g>
    <g id="text_20">
-    <text style="font-weight: 700; font-size: 7.4px; font-family: 'Calibri'; text-anchor: middle; fill: #111111" x="167.951555" y="54.428" transform="rotate(-0 167.951555 54.428)">8%</text>
+    <text style="font-weight: 700; font-size: 7.4px; font-family: 'Calibri'; text-anchor: middle; fill: #16181d" x="167.951555" y="54.428" transform="rotate(-0 167.951555 54.428)">8%</text>
    </g>
    <g id="text_21">
-    <text style="font-weight: 700; font-size: 7.4px; font-family: 'Calibri'; text-anchor: middle; fill: #111111" x="216.946677" y="54.428" transform="rotate(-0 216.946677 54.428)">3%</text>
+    <text style="font-weight: 700; font-size: 7.4px; font-family: 'Calibri'; text-anchor: middle; fill: #16181d" x="216.946677" y="54.428" transform="rotate(-0 216.946677 54.428)">3%</text>
    </g>
    <g id="text_22">
     <text style="font-size: 7.4px; font-family: 'Calibri'; text-anchor: middle; fill: #ffffff" x="69.961311" y="71.06" transform="rotate(-0 69.961311 71.06)">85%</text>
@@ -289,7 +289,7 @@ L 241.444238 177.318
     <text style="font-size: 7.4px; font-family: 'Calibri'; text-anchor: middle; fill: #ffffff" x="216.946677" y="71.06" transform="rotate(-0 216.946677 71.06)">82%</text>
    </g>
    <g id="text_26">
-    <text style="font-size: 6.2px; font-family: 'Calibri'; text-anchor: middle; fill: #7a7872" x="69.961311" y="87.392" transform="rotate(-0 69.961311 87.392)">n&lt;10</text>
+    <text style="font-size: 6.2px; font-family: 'Calibri'; text-anchor: middle; fill: #80848c" x="69.961311" y="87.392" transform="rotate(-0 69.961311 87.392)">n&lt;10</text>
    </g>
    <g id="text_27">
     <text style="font-size: 7.4px; font-family: 'Calibri'; text-anchor: middle; fill: #ffffff" x="118.956433" y="87.692" transform="rotate(-0 118.956433 87.692)">97%</text>
@@ -301,7 +301,7 @@ L 241.444238 177.318
     <text style="font-size: 7.4px; font-family: 'Calibri'; text-anchor: middle; fill: #ffffff" x="216.946677" y="87.692" transform="rotate(-0 216.946677 87.692)">95%</text>
    </g>
    <g id="text_30">
-    <text style="font-size: 6.2px; font-family: 'Calibri'; text-anchor: middle; fill: #7a7872" x="69.961311" y="104.024" transform="rotate(-0 69.961311 104.024)">n&lt;10</text>
+    <text style="font-size: 6.2px; font-family: 'Calibri'; text-anchor: middle; fill: #80848c" x="69.961311" y="104.024" transform="rotate(-0 69.961311 104.024)">n&lt;10</text>
    </g>
    <g id="text_31">
     <text style="font-size: 7.4px; font-family: 'Calibri'; text-anchor: middle; fill: #ffffff" x="118.956433" y="104.324" transform="rotate(-0 118.956433 104.324)">98%</text>
@@ -316,7 +316,7 @@ L 241.444238 177.318
     <text style="font-size: 7.4px; font-family: 'Calibri'; text-anchor: middle; fill: #ffffff" x="69.961311" y="120.956" transform="rotate(-0 69.961311 120.956)">100%</text>
    </g>
    <g id="text_35">
-    <text style="font-size: 6.2px; font-family: 'Calibri'; text-anchor: middle; fill: #7a7872" x="118.956433" y="120.656" transform="rotate(-0 118.956433 120.656)">n&lt;10</text>
+    <text style="font-size: 6.2px; font-family: 'Calibri'; text-anchor: middle; fill: #80848c" x="118.956433" y="120.656" transform="rotate(-0 118.956433 120.656)">n&lt;10</text>
    </g>
    <g id="text_36">
     <text style="font-size: 7.4px; font-family: 'Calibri'; text-anchor: middle; fill: #ffffff" x="167.951555" y="120.956" transform="rotate(-0 167.951555 120.956)">97%</text>
@@ -361,7 +361,7 @@ L 241.444238 177.318
     <text style="font-size: 7.4px; font-family: 'Calibri'; text-anchor: middle; fill: #ffffff" x="216.946677" y="170.852" transform="rotate(-0 216.946677 170.852)">99%</text>
    </g>
    <g id="text_50">
-    <text style="font-weight: 700; font-size: 9px; font-family: 'Calibri'; text-anchor: start; fill: #111111" x="45.46375" y="9.63" transform="rotate(-0 45.46375 9.63)">(a) With measurement features</text>
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Calibri'; text-anchor: start; fill: #16181d" x="45.46375" y="9.63" transform="rotate(-0 45.46375 9.63)">(a) With measurement features</text>
    </g>
   </g>
   <g id="axes_2">
@@ -373,40 +373,40 @@ L 251.243262 27.63
 z
 " style="fill: #ffffff"/>
    </g>
-   <g clip-path="url(#p76fc2f5f65)">
+   <g clip-path="url(#p733993b5c4)">
     <image xlink:href="data:image/png;base64,
-iVBORw0KGgoAAAANSUhEUgAAARAAAADQCAYAAADPlT4VAAADfklEQVR4nO3dvWoUYRSA4Ux2jQsiopUhCP4gamHpRVjZaCVWVt6Ad2KnrYWdrZfjNUQSXDdrJ4OQwrdwhuF5ui0GDt/uvpxqvuHRu2/7A/54+OSp0xh5//yW8xi5c2PnPEYOxx8A/oWAAJmAAJmAAJmAAJmAAJmAAJmAAJmAAJmAAJmAAJmAAJmAAJmAAJmAAJmAAJmAAJmAAJmAAJmAAJmAAJmAANlw8vKjax1GVlc2/TQX6GL3a+oRZsbfZcwGAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmTr4XDVn16g3fZ86hFmZb93jQGXs4EAmYAAmYAAmYAAmYAAmYAAmYAAmYAAmYAAmYAAmYAAmYAAmYAAAgL8fzYQIBMQIBMQIBMQIBMQIBMQIBMQIBMQIFsfro/60wv0/fPrYeoZ5uTumy/udRgZBj+PMRsIkAkIkAkIkAkIkAkIkAkIkAkIkAkIkAkIkAkIkAkIkAkIkAkIkAkIkAkIkAkIkAkIkAkIkAkIkAkIkAkIkAkIkA23X3zw2v6R1dGmn+YC7Xe7qUeYlWG1mnqEWbGBAJmAAJmAAJmAAJmAAJmAAJmAAJmAAJmAAJmAAJmAAJmAAJmAAJmAAJmAAJmAAJmAAJmAAJmAAJmAAJmAAJmAANnQH12mB2+/uuZi5NrN4+m+jBnanv+YeoRZsYEAmYAAmYAAmYAAmYAAmYAAmYAAmYAAmYAAmYAAmYAAmYAAmYAAmYAAmYAAmYAAmYAAmYAAmYAAmYAAmYAAmYAAmYAA2bo/ukxHm+tTjzAr27PTqUeYlYvdduoRZsUGAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmSudfjL8f3H/TQX6OznfuoRZuXZvc3UI8yKDQTIBATIBATIBATIBATIBATIBATIBATIBATIBATIBATIBATIBATIBATIBATIBATIBATIBATIBATIBATIBATIBATIhpNXn7y3n0ut1ledzsj2/NR5jNhAgExAgExAgExAgExAgExAgExAgExAgExAgExAgExAgExAgExAgExAgExAgExAgExAgExAgExAgExAgExAgExAgIPqN2WNL4YARYqQAAAAAElFTkSuQmCC" id="imaged8b93e8422" transform="scale(1 -1) translate(0 -149.76)" x="251.28" y="-27.558" width="195.84" height="149.76"/>
+iVBORw0KGgoAAAANSUhEUgAAARAAAADQCAYAAADPlT4VAAADfklEQVR4nO3dvWoUYRSA4Ux2jQsiopUhCP4gamHpRVjZaCVWVt6Ad2KnrYWdrZfjNUQSXDdrJ4OQwrdwhuF5ui0GDt/uvpxqvuHRu2/7A/54+OSp0xh5//yW8xi5c2PnPEYOxx8A/oWAAJmAAJmAAJmAAJmAAJmAAJmAAJmAAJmAAJmAAJmAAJmAAJmAAJmAAJmAAJmAAJmAAJmAAJmAAJmAAJmAANlw8vKjax1GVlc2/TQX6GL3a+oRZsbfZcwGAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmTr4XDVn16g3fZ86hFmZb93jQGXs4EAmYAAmYAAmYAAmYAAmYAAmYAAmYAAmYAAmYAAmYAAmYAAmYAAAgL8fzYQIBMQIBMQIBMQIBMQIBMQIBMQIBMQIFsfro/60wv0/fPrYeoZ5uTumy/udRgZBj+PMRsIkAkIkAkIkAkIkAkIkAkIkAkIkAkIkAkIkAkIkAkIkAkIkAkIkAkIkAkIkAkIkAkIkAkIkAkIkAkIkAkIkAkIkA23X3zw2v6R1dGmn+YC7Xe7qUeYlWG1mnqEWbGBAJmAAJmAAJmAAJmAAJmAAJmAAJmAAJmAAJmAAJmAAJmAAJmAAJmAAJmAAJmAAJmAAJmAAJmAAJmAAJmAAJmAANnQH12mB2+/uuZi5NrN4+m+jBnanv+YeoRZsYEAmYAAmYAAmYAAmYAAmYAAmYAAmYAAmYAAmYAAmYAAmYAAmYAAmYAAmYAAmYAAmYAAmYAAmYAAmYAAmYAAmYAAmYAA2bo/ukxHm+tTjzAr27PTqUeYlYvdduoRZsUGAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmQCAmSudfjL8f3H/TQX6OznfuoRZuXZvc3UI8yKDQTIBATIBATIBATIBATIBATIBATIBATIBATIBATIBATIBATIBATIBATIBATIBATIBATIBATIBATIBATIBATIBATIhpNXn7y3n0ut1ledzsj2/NR5jNhAgExAgExAgExAgExAgExAgExAgExAgExAgExAgExAgExAgExAgExAgExAgExAgExAgExAgExAgExAgExAgExAgIPqN2WNL4YARYqQAAAAAElFTkSuQmCC" id="image52a52fb399" transform="scale(1 -1) translate(0 -149.76)" x="251.28" y="-27.558" width="195.84" height="149.76"/>
    </g>
    <g id="matplotlib.axis_3">
     <g id="xtick_10">
      <g id="line2d_44"/>
      <g id="text_51">
-      <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #3d3c39" x="275.740823" y="22.23" transform="rotate(-0 275.740823 22.23)">PhysioNet A</text>
+      <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #3b3f47" x="275.740823" y="22.23" transform="rotate(-0 275.740823 22.23)">PhysioNet A</text>
      </g>
     </g>
     <g id="xtick_11">
      <g id="line2d_45"/>
      <g id="text_52">
-      <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #3d3c39" x="324.735945" y="22.23" transform="rotate(-0 324.735945 22.23)">PhysioNet B</text>
+      <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #3b3f47" x="324.735945" y="22.23" transform="rotate(-0 324.735945 22.23)">PhysioNet B</text>
      </g>
     </g>
     <g id="xtick_12">
      <g id="line2d_46"/>
      <g id="text_53">
-      <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #3d3c39" x="373.731067" y="22.23" transform="rotate(-0 373.731067 22.23)">MIMIC-IV</text>
+      <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #3b3f47" x="373.731067" y="22.23" transform="rotate(-0 373.731067 22.23)">MIMIC-IV</text>
      </g>
     </g>
     <g id="xtick_13">
      <g id="line2d_47"/>
      <g id="text_54">
-      <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #3d3c39" x="422.726189" y="22.23" transform="rotate(-0 422.726189 22.23)">eICU</text>
+      <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #3b3f47" x="422.726189" y="22.23" transform="rotate(-0 422.726189 22.23)">eICU</text>
      </g>
     </g>
     <g id="xtick_14">
      <g id="line2d_48">
       <path d="M 251.243262 177.318 
 L 251.243262 27.63 
-" clip-path="url(#p76fc2f5f65)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
+" clip-path="url(#p733993b5c4)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
      </g>
      <g id="line2d_49"/>
     </g>
@@ -414,7 +414,7 @@ L 251.243262 27.63
      <g id="line2d_50">
       <path d="M 300.238384 177.318 
 L 300.238384 27.63 
-" clip-path="url(#p76fc2f5f65)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
+" clip-path="url(#p733993b5c4)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
      </g>
      <g id="line2d_51"/>
     </g>
@@ -422,7 +422,7 @@ L 300.238384 27.63
      <g id="line2d_52">
       <path d="M 349.233506 177.318 
 L 349.233506 27.63 
-" clip-path="url(#p76fc2f5f65)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
+" clip-path="url(#p733993b5c4)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
      </g>
      <g id="line2d_53"/>
     </g>
@@ -430,7 +430,7 @@ L 349.233506 27.63
      <g id="line2d_54">
       <path d="M 398.228628 177.318 
 L 398.228628 27.63 
-" clip-path="url(#p76fc2f5f65)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
+" clip-path="url(#p733993b5c4)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
      </g>
      <g id="line2d_55"/>
     </g>
@@ -438,7 +438,7 @@ L 398.228628 27.63
      <g id="line2d_56">
       <path d="M 447.22375 177.318 
 L 447.22375 27.63 
-" clip-path="url(#p76fc2f5f65)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
+" clip-path="url(#p733993b5c4)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
      </g>
      <g id="line2d_57"/>
     </g>
@@ -475,7 +475,7 @@ L 447.22375 27.63
      <g id="line2d_67">
       <path d="M 251.243262 27.63 
 L 447.22375 27.63 
-" clip-path="url(#p76fc2f5f65)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
+" clip-path="url(#p733993b5c4)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
      </g>
      <g id="line2d_68"/>
     </g>
@@ -483,7 +483,7 @@ L 447.22375 27.63
      <g id="line2d_69">
       <path d="M 251.243262 44.262 
 L 447.22375 44.262 
-" clip-path="url(#p76fc2f5f65)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
+" clip-path="url(#p733993b5c4)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
      </g>
      <g id="line2d_70"/>
     </g>
@@ -491,7 +491,7 @@ L 447.22375 44.262
      <g id="line2d_71">
       <path d="M 251.243262 60.894 
 L 447.22375 60.894 
-" clip-path="url(#p76fc2f5f65)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
+" clip-path="url(#p733993b5c4)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
      </g>
      <g id="line2d_72"/>
     </g>
@@ -499,7 +499,7 @@ L 447.22375 60.894
      <g id="line2d_73">
       <path d="M 251.243262 77.526 
 L 447.22375 77.526 
-" clip-path="url(#p76fc2f5f65)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
+" clip-path="url(#p733993b5c4)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
      </g>
      <g id="line2d_74"/>
     </g>
@@ -507,7 +507,7 @@ L 447.22375 77.526
      <g id="line2d_75">
       <path d="M 251.243262 94.158 
 L 447.22375 94.158 
-" clip-path="url(#p76fc2f5f65)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
+" clip-path="url(#p733993b5c4)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
      </g>
      <g id="line2d_76"/>
     </g>
@@ -515,7 +515,7 @@ L 447.22375 94.158
      <g id="line2d_77">
       <path d="M 251.243262 110.79 
 L 447.22375 110.79 
-" clip-path="url(#p76fc2f5f65)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
+" clip-path="url(#p733993b5c4)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
      </g>
      <g id="line2d_78"/>
     </g>
@@ -523,7 +523,7 @@ L 447.22375 110.79
      <g id="line2d_79">
       <path d="M 251.243262 127.422 
 L 447.22375 127.422 
-" clip-path="url(#p76fc2f5f65)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
+" clip-path="url(#p733993b5c4)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
      </g>
      <g id="line2d_80"/>
     </g>
@@ -531,7 +531,7 @@ L 447.22375 127.422
      <g id="line2d_81">
       <path d="M 251.243262 144.054 
 L 447.22375 144.054 
-" clip-path="url(#p76fc2f5f65)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
+" clip-path="url(#p733993b5c4)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
      </g>
      <g id="line2d_82"/>
     </g>
@@ -539,7 +539,7 @@ L 447.22375 144.054
      <g id="line2d_83">
       <path d="M 251.243262 160.686 
 L 447.22375 160.686 
-" clip-path="url(#p76fc2f5f65)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
+" clip-path="url(#p733993b5c4)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
      </g>
      <g id="line2d_84"/>
     </g>
@@ -547,7 +547,7 @@ L 447.22375 160.686
      <g id="line2d_85">
       <path d="M 251.243262 177.318 
 L 447.22375 177.318 
-" clip-path="url(#p76fc2f5f65)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
+" clip-path="url(#p733993b5c4)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
      </g>
      <g id="line2d_86"/>
     </g>
@@ -565,19 +565,19 @@ L 447.22375 177.318
     <text style="font-weight: 700; font-size: 7.4px; font-family: 'Calibri'; text-anchor: middle; fill: #ffffff" x="422.726189" y="37.796" transform="rotate(-0 422.726189 37.796)">99%</text>
    </g>
    <g id="text_59">
-    <text style="font-size: 6.2px; font-family: 'Calibri'; text-anchor: middle; fill: #7a7872" x="275.740823" y="54.128" transform="rotate(-0 275.740823 54.128)">n&lt;10</text>
+    <text style="font-size: 6.2px; font-family: 'Calibri'; text-anchor: middle; fill: #80848c" x="275.740823" y="54.128" transform="rotate(-0 275.740823 54.128)">n&lt;10</text>
    </g>
    <g id="text_60">
-    <text style="font-weight: 700; font-size: 7.4px; font-family: 'Calibri'; text-anchor: middle; fill: #111111" x="324.735945" y="54.428" transform="rotate(-0 324.735945 54.428)">73%</text>
+    <text style="font-weight: 700; font-size: 7.4px; font-family: 'Calibri'; text-anchor: middle; fill: #16181d" x="324.735945" y="54.428" transform="rotate(-0 324.735945 54.428)">73%</text>
    </g>
    <g id="text_61">
-    <text style="font-weight: 700; font-size: 7.4px; font-family: 'Calibri'; text-anchor: middle; fill: #111111" x="373.731067" y="54.428" transform="rotate(-0 373.731067 54.428)">75%</text>
+    <text style="font-weight: 700; font-size: 7.4px; font-family: 'Calibri'; text-anchor: middle; fill: #16181d" x="373.731067" y="54.428" transform="rotate(-0 373.731067 54.428)">75%</text>
    </g>
    <g id="text_62">
-    <text style="font-weight: 700; font-size: 7.4px; font-family: 'Calibri'; text-anchor: middle; fill: #111111" x="422.726189" y="54.428" transform="rotate(-0 422.726189 54.428)">66%</text>
+    <text style="font-weight: 700; font-size: 7.4px; font-family: 'Calibri'; text-anchor: middle; fill: #16181d" x="422.726189" y="54.428" transform="rotate(-0 422.726189 54.428)">66%</text>
    </g>
    <g id="text_63">
-    <text style="font-size: 6.2px; font-family: 'Calibri'; text-anchor: middle; fill: #7a7872" x="275.740823" y="70.76" transform="rotate(-0 275.740823 70.76)">n&lt;10</text>
+    <text style="font-size: 6.2px; font-family: 'Calibri'; text-anchor: middle; fill: #80848c" x="275.740823" y="70.76" transform="rotate(-0 275.740823 70.76)">n&lt;10</text>
    </g>
    <g id="text_64">
     <text style="font-size: 7.4px; font-family: 'Calibri'; text-anchor: middle; fill: #ffffff" x="324.735945" y="71.06" transform="rotate(-0 324.735945 71.06)">87%</text>
@@ -589,7 +589,7 @@ L 447.22375 177.318
     <text style="font-size: 7.4px; font-family: 'Calibri'; text-anchor: middle; fill: #ffffff" x="422.726189" y="71.06" transform="rotate(-0 422.726189 71.06)">88%</text>
    </g>
    <g id="text_67">
-    <text style="font-size: 6.2px; font-family: 'Calibri'; text-anchor: middle; fill: #7a7872" x="275.740823" y="87.392" transform="rotate(-0 275.740823 87.392)">n&lt;10</text>
+    <text style="font-size: 6.2px; font-family: 'Calibri'; text-anchor: middle; fill: #80848c" x="275.740823" y="87.392" transform="rotate(-0 275.740823 87.392)">n&lt;10</text>
    </g>
    <g id="text_68">
     <text style="font-size: 7.4px; font-family: 'Calibri'; text-anchor: middle; fill: #ffffff" x="324.735945" y="87.692" transform="rotate(-0 324.735945 87.692)">91%</text>
@@ -616,7 +616,7 @@ L 447.22375 177.318
     <text style="font-size: 7.4px; font-family: 'Calibri'; text-anchor: middle; fill: #ffffff" x="275.740823" y="120.956" transform="rotate(-0 275.740823 120.956)">95%</text>
    </g>
    <g id="text_76">
-    <text style="font-size: 6.2px; font-family: 'Calibri'; text-anchor: middle; fill: #7a7872" x="324.735945" y="120.656" transform="rotate(-0 324.735945 120.656)">n&lt;10</text>
+    <text style="font-size: 6.2px; font-family: 'Calibri'; text-anchor: middle; fill: #80848c" x="324.735945" y="120.656" transform="rotate(-0 324.735945 120.656)">n&lt;10</text>
    </g>
    <g id="text_77">
     <text style="font-size: 7.4px; font-family: 'Calibri'; text-anchor: middle; fill: #ffffff" x="373.731067" y="120.956" transform="rotate(-0 373.731067 120.956)">93%</text>
@@ -652,24 +652,24 @@ L 447.22375 177.318
     <text style="font-size: 7.4px; font-family: 'Calibri'; text-anchor: middle; fill: #ffffff" x="275.740823" y="170.852" transform="rotate(-0 275.740823 170.852)">88%</text>
    </g>
    <g id="text_88">
-    <text style="font-size: 7.4px; font-family: 'Calibri'; text-anchor: middle; fill: #111111" x="324.735945" y="170.852" transform="rotate(-0 324.735945 170.852)">72%</text>
+    <text style="font-size: 7.4px; font-family: 'Calibri'; text-anchor: middle; fill: #16181d" x="324.735945" y="170.852" transform="rotate(-0 324.735945 170.852)">72%</text>
    </g>
    <g id="text_89">
-    <text style="font-size: 7.4px; font-family: 'Calibri'; text-anchor: middle; fill: #111111" x="373.731067" y="170.852" transform="rotate(-0 373.731067 170.852)">52%</text>
+    <text style="font-size: 7.4px; font-family: 'Calibri'; text-anchor: middle; fill: #16181d" x="373.731067" y="170.852" transform="rotate(-0 373.731067 170.852)">52%</text>
    </g>
    <g id="text_90">
-    <text style="font-size: 7.4px; font-family: 'Calibri'; text-anchor: middle; fill: #111111" x="422.726189" y="170.852" transform="rotate(-0 422.726189 170.852)">39%</text>
+    <text style="font-size: 7.4px; font-family: 'Calibri'; text-anchor: middle; fill: #16181d" x="422.726189" y="170.852" transform="rotate(-0 422.726189 170.852)">39%</text>
    </g>
    <g id="text_91">
-    <text style="font-weight: 700; font-size: 9px; font-family: 'Calibri'; text-anchor: start; fill: #111111" x="251.243262" y="9.63" transform="rotate(-0 251.243262 9.63)">(b) Without measurement features</text>
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Calibri'; text-anchor: start; fill: #16181d" x="251.243262" y="9.63" transform="rotate(-0 251.243262 9.63)">(b) Without measurement features</text>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="pd8dc0bc6eb">
+  <clipPath id="pd1e9ccb704">
    <rect x="45.46375" y="27.63" width="195.980488" height="149.688"/>
   </clipPath>
-  <clipPath id="p76fc2f5f65">
+  <clipPath id="p733993b5c4">
    <rect x="251.243262" y="27.63" width="195.980488" height="149.688"/>
   </clipPath>
  </defs>

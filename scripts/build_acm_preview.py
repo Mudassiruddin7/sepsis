@@ -2,7 +2,7 @@
 subset used in main.tex to HTML, numbers citations from references.bib, prints with headless Edge.
 The authoritative build is pdfLaTeX on Overleaf with the official acmart class.
 
-    python scripts/build_acm_preview.py      -> paper/acm/preview.pdf
+    python scripts/build_acm_preview.py      -> paper/acm/paper.pdf
 """
 from __future__ import annotations
 
@@ -313,7 +313,7 @@ def main():
     html = d.build()
     hp = ACM / "preview.html"
     hp.write_text(html, encoding="utf-8")
-    pdf = ACM / "preview.pdf"
+    pdf = ACM / "paper.pdf"
     subprocess.run([EXE, "--headless=new", "--disable-gpu", "--no-pdf-header-footer", f"--print-to-pdf={pdf}", hp.resolve().as_uri()],
                    check=True, capture_output=True, timeout=240)
     import fitz

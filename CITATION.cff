@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this code or its results, please cite it as below."
+type: software
+title: "Do Sepsis Alerts Cite the Lab Value or the Lab Order?"
+authors:
+  - family-names: Uddin
+    given-names: Mohammed Mudassir
+    affiliation: "Muffakham Jah College of Engineering and Technology"
+  - family-names: Al-Jamimi
+    given-names: Hamdi
+    affiliation: "King Fahd University of Petroleum and Minerals"
+repository-code: "https://github.com/Mudassiruddin7/sepsis"
+license: MIT
+keywords:
+  - sepsis
+  - clinical decision support
+  - explainable AI
+  - faithfulness
+  - external validation

@@ -79,7 +79,7 @@ def build_document(res: dict, cfg: Config, llm: dict | None = None) -> list[dict
                  "Version 2: (1) The regulatory callout no longer assumes the tool is a time-critical alert; it now states what the FDA guidance says for each intended use "
                  "and that this report does not decide regulatory status. (2) All protocol thresholds are frozen in `configs/frozen.yaml` with a SHA-256 lock "
                  "(Section 7). (3) A second check, LLM-explanation transcription fidelity, is added next to the computational check (Section 5)." + v3 +
-                 " Nothing in the method or the numbers of Sections 1-4 changed. Details: CHANGELOG.md and the README log of post-results changes.")]
+                 " Nothing in the method or the numbers of Sections 1-4 changed. Details: docs/CHANGELOG.md and docs/PROJECT_HISTORY.md.")]
     doc += [H(2, "1. Summary")]
     doc += [UL([
         f"**{cnt(n_alerts)} alerts** were checked across {len(ds)} data sources (one alert per ICU stay: the first time the tool alerted).",

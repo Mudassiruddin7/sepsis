@@ -142,7 +142,40 @@ def fig_checks():
     save(fig, "fig5_checks")
 
 
+def fig_labs():
+    labs = ["Lactate", "Bilirubin_total", "Glucose", "Platelets", "PaCO2", "HCO3", "Creatinine", "WBC", "BUN"]
+    names = {"Bilirubin_total": "Bilirubin", "HCO3": "Bicarbonate", "WBC": "White cells", "PaCO2": "PaCO$_2$"}
+    dsl = ["PhysioNet A test (internal)", "PhysioNet B (new hospital)", "MIMIC-IV (same hospital, later eras)", "eICU (new hospitals; proxy labels)"]
+    cols = ["PhysioNet A", "PhysioNet B", "MIMIC-IV", "eICU"]
+    ev = {(e["tool"], e["dataset"], e["lab"]): e["value_faithful_rate"] for e in A["by_lab"]}
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.7), gridspec_kw={"wspace": 0.05})
+    cmap = matplotlib.colors.LinearSegmentedColormap.from_list("b", ["#fbe3d8", "#f6f6f2", "#cde2fb", "#3987e5", "#184f95"])
+    for ax, tool, title in ((axes[0], "xgb_full", "(a) With measurement features"), (axes[1], "xgb_nomeas", "(b) Without measurement features")):
+        M = np.array([[ev.get((tool, d, l)) if ev.get((tool, d, l)) is not None else np.nan for d in dsl] for l in labs], float)
+        ax.imshow(np.ma.masked_invalid(M), cmap=cmap, vmin=0, vmax=1, aspect="auto")
+        for i in range(len(labs)):
+            for j in range(len(dsl)):
+                v = M[i, j]
+                t = "n<10" if np.isnan(v) else f"{100 * v:.0f}%"
+                ax.text(j, i, t, ha="center", va="center", fontsize=7.4 if not np.isnan(v) else 6.2,
+                        color=("white" if (not np.isnan(v) and v > 0.8) else (MUTED if np.isnan(v) else INK)),
+                        weight="bold" if (not np.isnan(v) and labs[i] in ("Lactate", "Bilirubin_total")) else "normal")
+        ax.set_xticks(range(len(cols)), cols, fontsize=7.6)
+        ax.xaxis.tick_top()
+        ax.set_yticks(range(len(labs)), [names.get(l, l) for l in labs] if tool == "xgb_full" else [""] * len(labs), fontsize=8)
+        ax.set_title(title, fontsize=9, weight="bold", pad=18, loc="left")
+        for s in ax.spines.values():
+            s.set_visible(False)
+        ax.tick_params(length=0)
+        ax.set_xticks(np.arange(-0.5, len(dsl)), minor=True)
+        ax.set_yticks(np.arange(-0.5, len(labs)), minor=True)
+        ax.grid(which="minor", color="white", lw=2)
+        ax.tick_params(which="minor", length=0)
+    save(fig, "fig4_labs")
+
+
 if __name__ == "__main__":
     fig_fair()
+    fig_labs()
     fig_checks()
     print(sorted(p.name for p in OUT.glob("fig[35]_*")))
