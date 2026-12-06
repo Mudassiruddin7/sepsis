@@ -59,7 +59,7 @@ def step(n, x, y, label, color=INK):
 
 # ------------------------------------------------------------------ Figure 1: how the verifier works
 def fig_verifier():
-    W, H = 1400, 600
+    W, H = 1400, 535
     b = []
     # 1 patient data
     b.append(card(16, 20, 318, 500))
@@ -123,8 +123,6 @@ def fig_verifier():
     b.append(f'<line x1="1152" y1="330" x2="1364" y2="330" stroke="#efd391" stroke-width="1.5"/>')
     b.append(lines(1152, 368, ["Draw-driven", "citation"], 27, ORANGE, 1.12, weight=700))
     b.append(lines(1152, 448, ["one label bundled", "value and draws"], 18, INK2))
-    b.append(text(16, 566, "Illustrative case. Across four datasets, lactate citations were value-faithful in 20\u201342% of alerts;"
-                  " in 98\u201399% of the rest, removing the draws moved the risk.", 19, MUTED))
     return svg(W, H, "".join(b)), W, H
 
 

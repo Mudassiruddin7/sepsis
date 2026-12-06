@@ -102,19 +102,24 @@ def fig_checks():
     a1.set_ylabel("Value-faithful alerts")
     a1.set_title("(a) Same hospital, later years", loc="left", fontsize=9.5, weight="bold")
     style(a1, "y")
-    mc = R["mixed_control"]["results"]
-    ks = sorted(mc, key=float)
-    tv = [mc[k]["true_value_share_median"] for k in ks]
-    ev = [mc[k]["estimated_value_share_median"] for k in ks]
-    a2.plot([0, 1], [0, 1], color=MUTED, lw=1, ls=(0, (3, 3)))
-    a2.plot(tv, ev, color=AQUA, lw=2, marker="o", ms=6.5, mec="white", mew=1.1)
-    for t, e, k in zip(tv, ev, ks):
-        a2.text(t + 0.04, e - 0.07, f"{int(float(k) * 100)}% value", fontsize=7.2, color=INK2)
-    a2.set_xlim(-0.05, 1.12)
+    pairs = pd.read_parquet(TAB / "mixed_control_pairs.parquet")
+    mixc = {0.0: "#9aa0a8", 0.25: ORANGE, 0.5: PURPLE, 0.75: BLUE, 1.0: AQUA}
+    a2.plot([0, 1], [0, 1], color=MUTED, lw=0.9, ls=(0, (3, 3)), zorder=1)
+    for m, g in pairs.groupby("mix"):
+        a2.scatter(g["true_share"], g["est_share"], s=3, color=mixc[m], alpha=0.25, edgecolor="none", zorder=2)
+    tbl = json.loads((ROOT / "outputs" / "study" / "mixed_control_table.json").read_text(encoding="utf-8"))
+    for row in tbl:
+        m = row["mix_value_share"]
+        lo, hi = row["est_iqr"]
+        a2.plot([row["true_median"]] * 2, [lo, hi], color=mixc[m], lw=2.4, zorder=3)
+        a2.plot(row["true_median"], row["est_median"], "o", ms=6.5, color=mixc[m], mec="white", mew=1.1, zorder=4)
+        lab = f"{int(m * 100)}% value: {row['est_median']:.2f}"
+        a2.text(row["true_median"] + 0.03, row["est_median"] - 0.05, lab, fontsize=6.6, color=INK2, zorder=5)
+    a2.set_xlim(-0.05, 1.25)
     a2.set_ylim(-0.05, 1.08)
-    a2.set_xlabel("True share of the value")
-    a2.set_ylabel("Share recovered by the checker")
-    a2.set_title("(b) Checker recovers known mixes", loc="left", fontsize=9.5, weight="bold")
+    a2.set_xlabel("True share of the value, per citation")
+    a2.set_ylabel("Share estimated by the checker")
+    a2.set_title("(b) Checker tracks known mixes", loc="left", fontsize=9.5, weight="bold")
     style(a2, "y")
     cols = [BLUE, ORANGE, PURPLE, AQUA]
     short = ["Phys. A", "Phys. B", "MIMIC", "eICU"]

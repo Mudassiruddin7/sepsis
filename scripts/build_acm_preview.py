@@ -30,6 +30,7 @@ h1.sec { font-family: Calibri, sans-serif; font-size: 9.6pt; font-weight: 700; t
 h2.sub { font-family: Calibri, sans-serif; font-size: 9.3pt; font-weight: 700; margin: 7pt 0 2pt 0; break-after: avoid; }
 p { margin: 0 0 3pt 0; text-indent: 1em; text-align: justify; hyphens: auto; }
 p.first, .abs p { text-indent: 0; }
+.abs p.link { text-align: left; margin-top: 3pt; }
 .abs h1.sec { margin-top: 0; }
 .ccs { font-size: 8.4pt; margin: 4pt 0; text-indent: 0; }
 ul { margin: 2pt 0 4pt 0; padding-left: 14pt; } li { margin-bottom: 2pt; text-align: justify; }
@@ -94,6 +95,8 @@ class Doc:
         for a, b in rep:
             m = m.replace(a, b)
         m = re.sub(r"_\{([^}]*)\}", r"<sub>\1</sub>", m)
+        m = re.sub(r"\^\{([^}]*)\}", r"<sup>\1</sup>", m)
+        m = re.sub(r"\^(\w)", r"<sup>\1</sup>", m)
         m = re.sub(r"_(\w)", r"<sub>\1</sub>", m)
         m = re.sub(r"(?<![\w>])-", "−", m)
         m = re.sub(r"([A-Za-z])(?=[\(\)])", r"<i>\1</i>", m) if "f(" in m or "V_" in m else m
@@ -119,6 +122,7 @@ class Doc:
                 nums.append(self.cites.index(k) + 1)
             return "[" + ", ".join(str(n) for n in sorted(nums)) + "]"
         s = re.sub(r"\\cite\{([^}]*)\}", cite, s)
+        s = re.sub(r"\\url\{([^}]*)\}", r'<a href="\1">\1</a>', s)
         s = re.sub(r"\\ref\{([^}]*)\}", lambda m: self.labels.get(m.group(1), "?"), s)
         s = s.replace(r"\\", "<br>").replace(r"\quad", "&emsp;")
         return s
@@ -159,8 +163,8 @@ class Doc:
         out.append("</div>")
         out.append(self.figure(teaser, "teaser"))
         out.append('<div class="cols"><div class="abs"><h1 class="sec">Abstract</h1>'
-                   f'<p class="first">{self.inline(abstract)}</p>'
-                   f'<p class="ccs"><b>CCS Concepts:</b> ' + "; ".join("• " + c.replace("~", " → ") for c in ccs) + "</p>"
+                   + "".join(f'<p class="first{" link" if chr(92) + "url" in pp else ""}">{self.inline(pp.strip())}</p>' for pp in re.split(r"\n\s*\n", abstract) if pp.strip())
+                   +                    f'<p class="ccs"><b>CCS Concepts:</b> ' + "; ".join("• " + c.replace("~", " → ") for c in ccs) + "</p>"
                    f'<p class="ccs"><b>Keywords:</b> {kw}</p></div>')
         out.append(self.body(body))
         app = t.split(r"\appendix", 1)[1].split(r"\end{document}", 1)[0] if r"\appendix" in t else ""
