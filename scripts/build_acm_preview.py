@@ -309,7 +309,13 @@ class Doc:
 
 
 def main():
-    d = Doc((ACM / "main.tex").read_text(encoding="utf-8"), (ACM / "references.bib").read_text(encoding="utf-8"))
+    tex = (ACM / "main.tex").read_text(encoding="utf-8")
+    tex = re.sub(r"\\Description\{[^{}]*\}", "", tex)                       # alt text: PDF accessibility only
+    tex = re.sub(r"\\begin\{tabularx\}\{[^}]*\}\{([^}]*)\}", lambda m: "\\begin{tabular}{" + re.sub(r"@\{\}", "", m.group(1)).replace("Y", "l") + "}", tex)
+    tex = tex.replace("\\end{tabularx}", "\\end{tabular}").replace("\\allowbreak ", "")
+    tex = re.sub(r"\\(begin|end)\{adjustbox\}(\{[^}]*\})?\n?", "", tex)
+    tex = re.sub(r"\\setlength\{\\tabcolsep\}\{[^}]*\}\n?", "", tex).replace("\\begin{table}[H]", "\\begin{table}[h]")
+    d = Doc(tex, (ACM / "references.bib").read_text(encoding="utf-8"))
     html = d.build()
     hp = ACM / "preview.html"
     hp.write_text(html, encoding="utf-8")

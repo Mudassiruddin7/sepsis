@@ -1,12 +1,15 @@
 % ACM sigconf (KDD Applied Data Science track style). Compile on Overleaf with pdfLaTeX: upload main.tex,
 % references.bib and figures/. For a double-blind submission change the first line to
 %   \documentclass[sigconf,review,anonymous]{acmart}
-\documentclass[sigconf,screen]{acmart}
+\documentclass[sigconf,screen,nonacm]{acmart}
 \settopmatter{printacmref=false}
 \setcopyright{none}
 \renewcommand\footnotetextcopyrightpermission[1]{}
 \pagestyle{plain}
 \usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{adjustbox}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 
 \begin{document}
 
@@ -39,6 +42,7 @@ Code and pre-registration: \url{https://github.com/Mudassiruddin7/sepsis}
 \begin{teaserfigure}
   \centering
   \includegraphics[width=\textwidth]{figures/fig1_verifier.pdf}
+  \Description{Four-panel example. Lactate was drawn four times and its latest value is 3.1 mmol/L. The alert names lactate as its top reason at a 31 percent risk. Setting lactate to normal moves the risk only to 30 percent, while removing the lactate draws moves it to 19 percent, so the citation is draw-driven.}
   \caption{How one lactate citation is checked with a value test and a draws test.}
   \label{fig:verifier}
 \end{teaserfigure}
@@ -77,7 +81,7 @@ The paper makes four contributions.
 \caption{Published sepsis tools that show explanations, compared with this work.}
 \label{tab:systems}
 \small
-\begin{tabular}{llllll}
+\begin{tabularx}{\textwidth}{@{}lYYYYY@{}}
 \toprule
 System & Status & Explanation checked? & Checked at new sites? & Value and draws shown apart? & Reported accuracy \\
 \midrule
@@ -90,7 +94,7 @@ AISE \cite{nemati2018aise} & Research & No & No & Not reported & AUROC 0.85 \\
 Yang et al. \cite{yang2020explainable} & Challenge entry & No & No & Not reported & Utility $-0.048$ at an unseen site \\
 \textbf{This work} & Audit method & \textbf{Yes, 45,246 alerts} & \textbf{Yes, 121 hospitals} & \textbf{Yes, by separate edits} & AUROC 0.732 to 0.846 \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table*}
 
 \section{Method}
@@ -111,14 +115,15 @@ The checker was tested on cases with known answers. Two rule-based tools explain
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=\textwidth]{figures/fig2_design.pdf}
+  \includegraphics[width=0.92\textwidth]{figures/fig2_design.pdf}
+  \Description{Study design. Models are trained once on PhysioNet 2019 set A from one Boston hospital, applied unchanged to a new hospital, to 119 eICU hospitals and to the same hospital in later years, and every first alert is audited with a value edit and a draws edit.}
   \caption{Study design with training at one hospital and unchanged audits in three settings.}
   \label{fig:design}
 \end{figure*}
 
 \section{Study Design}
 
-\paragraph{Data and cohorts:} Models were trained on 70\% of patients from PhysioNet/CinC 2019 set A, from Beth Israel Deaconess Medical Center (554,389 hourly rows) \cite{reyna2020challenge}. Evaluation used the remaining 15\% of set A, set B from Emory University Hospital as a new hospital, MIMIC-IV 3.1 \cite{johnson2023mimiciv} as the same hospital in five later eras, and eICU-CRD 2.0 \cite{pollard2018eicu} as 119 new hospitals (Figure~\ref{fig:design}). MIMIC-IV and eICU were converted to the PhysioNet hourly format, with the same 20 variables and units (Appendix~A). All cohorts followed the rules of Rockenschaub et al. \cite{rockenschaub2024multi}: adults, at least six ICU hours, measurements in at least four hourly bins, no gap longer than 12 hours, 168 hours of follow-up, and no septic stays with onset before the sixth ICU hour (Appendix~G). The final cohorts held 3,004, 19,649, 79,068 and 114,367 stays.
+\paragraph{Data and cohorts:} Models were trained on 70\% of patients from PhysioNet/\allowbreak CinC 2019 set A, from Beth Israel Deaconess Medical Center (554,389 hourly rows) \cite{reyna2020challenge}. Evaluation used the remaining 15\% of set A, set B from Emory University Hospital as a new hospital, MIMIC-IV 3.1 \cite{johnson2023mimiciv} as the same hospital in five later eras, and eICU-CRD 2.0 \cite{pollard2018eicu} as 119 new hospitals (Figure~\ref{fig:design}). MIMIC-IV and eICU were converted to the PhysioNet hourly format, with the same 20 variables and units (Appendix~A). All cohorts followed the rules of Rockenschaub et al. \cite{rockenschaub2024multi}: adults, at least six ICU hours, measurements in at least four hourly bins, no gap longer than 12 hours, 168 hours of follow-up, and no septic stays with onset before the sixth ICU hour (Appendix~G). The final cohorts held 3,004, 19,649, 79,068 and 114,367 stays.
 
 \paragraph{Labels:} PhysioNet labels were used as released. MIMIC-IV and eICU were labeled with the default Sepsis-3 rule of the ricu toolkit \cite{ricu}, which requires a suspected infection and a rise of at least two points in the Sequential Organ Failure Assessment (SOFA) score \cite{singer2016sepsis3}. The labels matched published figures: 8.8\% and 5.7\% septic patients in PhysioNet sets A and B \cite{reyna2020challenge}, and 5.96\% in MIMIC-IV against a published 5.6\% \cite{rockenschaub2024multi}. Three differences between datasets affect the comparisons. The label rules differ between PhysioNet and the other two databases. eICU records cultures for only 1.46\% of stays, so suspected infection there rests on antibiotics alone and all eICU results use proxy labels. The 2020 to 2022 era of MIMIC-IV includes the coronavirus disease 2019 (COVID-19) pandemic, when ordering practices changed.
 
@@ -159,7 +164,8 @@ Lab-value faithful alerts, no measurement features & \textbf{95.4\%} & \textbf{9
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=\textwidth]{figures/fig3_fair.pdf}
+  \includegraphics[width=0.86\textwidth]{figures/fig3_fair.pdf}
+  \Description{Two panels. Panel a shows AUROC falling from 0.846 at the training hospital to 0.732 across 119 new hospitals. Panel b shows value-faithful lab citations as observed and with the lab mix held equal; the adjusted values lie between 77.8 and 81.8 percent.}
   \caption{Accuracy falls at new hospitals while value-faithful citations stay level once lab mix is equal.}
   \label{fig:fair}
 \end{figure*}
@@ -173,6 +179,8 @@ Table~\ref{tab:draws} shows what the failed lactate citations responded to. Remo
 \caption{What failed lactate citations responded to, by dataset.}
 \label{tab:draws}
 \small
+\setlength{\tabcolsep}{4pt}
+\begin{adjustbox}{max width=\columnwidth}
 \begin{tabular}{lrrrr}
 \toprule
  & Train. & New & Later yrs & eICU \\
@@ -185,11 +193,13 @@ Keeping one draw lowers risk & 7.1\% & 5.3\% & 3.4\% & 2.2\% \\
 Draw count set to one lowers risk & 3.9\% & 4.4\% & 1.4\% & 0.9\% \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table}
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=\textwidth]{figures/fig4_labs.pdf}
+  \includegraphics[width=0.8\textwidth]{figures/fig4_labs.pdf}
+  \Description{Two heatmaps of value-faithful rates by lab and dataset. With measurement features, lactate is 20 to 42 percent and bilirubin 3 to 12 percent. Without them, lactate is 95 to 99 percent and bilirubin 66 to 75 percent.}
   \caption{Value-faithful share of citations for each lab, with and without measurement features.}
   \label{fig:labs}
 \end{figure*}
@@ -201,6 +211,8 @@ Without draw counts and recency, and with missing values set to normal, lab-valu
 \caption{Effect of removing measurement features (with features to without).}
 \label{tab:cost}
 \small
+\setlength{\tabcolsep}{4pt}
+\begin{adjustbox}{max width=\columnwidth}
 \begin{tabular}{lllll}
 \toprule
  & Train. & New & Later yrs & eICU \\
@@ -213,6 +225,7 @@ Utility & .40$\rightarrow$.38 & .26$\rightarrow$.23 & $-.49\rightarrow-.52$ & $-
 BUN value-faithful & 100$\rightarrow$88\% & 100$\rightarrow$72\% & 99$\rightarrow$52\% & 99$\rightarrow$39\% \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table}
 
 \subsection{Same hospital, later years}
@@ -225,6 +238,8 @@ Every known-answer control behaved as expected (Table~\ref{tab:hyp}). In the har
 \caption{Pre-registered hypotheses and controls with known answers.}
 \label{tab:hyp}
 \small
+\setlength{\tabcolsep}{4pt}
+\begin{adjustbox}{max width=\columnwidth}
 \begin{tabular}{lll}
 \toprule
 Test & Result & Verdict \\
@@ -240,11 +255,13 @@ Value-only vs draw-only & \textbf{92.7 to 97.2\%} & As expected \\
 Known mixes, share recovered & \textbf{$\rho$ 0.96 to 0.98} & As expected \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table}
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=\textwidth]{figures/fig5_checks.pdf}
+  \includegraphics[width=0.86\textwidth]{figures/fig5_checks.pdf}
+  \Description{Three panels. Panel a shows value-faithful alerts at the same hospital falling from 75.7 percent in 2008 to 2010 to 69.9 percent in 2020 to 2022. Panel b plots estimated against true value share for models trained on known mixes, with medians close to the diagonal. Panel c shows the spread of lab-value faithful alerts over 20 retrains.}
   \caption{Drift over later years, recovery of known mixes, and spread across 20 retrains.}
   \label{fig:checks}
 \end{figure*}
@@ -262,7 +279,7 @@ Table~\ref{tab:compare} places these results beside the closest published figure
 \caption{Results of this work beside the closest published figures.}
 \label{tab:compare}
 \small
-\begin{tabular}{lll}
+\begin{tabularx}{\textwidth}{@{}lYY@{}}
 \toprule
 Measure & Published work & This work \\
 \midrule
@@ -273,7 +290,7 @@ Lactate value versus draws & draw count outweighs value, aggregate SHAP \cite{mo
 Effect of removing draw features & external AUROC changes by $<0.01$ \cite{aaron2026missingness} & \textbf{AUROC $-0.004$ to $-0.013$; +32.3 points value-faithful} \\
 Checker validated on known reasons & not reported & \textbf{known mixes recovered, $\rho$ 0.96 to 0.98} \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table*}
 
 \section{Discussion}
@@ -292,7 +309,7 @@ This study asked whether the lab a sepsis alert names is the lab value that driv
 
 \section*{Ethics and Data Availability}
 
-This retrospective study used de-identified data only. PhysioNet/CinC 2019 is openly available. MIMIC-IV 3.1 and eICU-CRD 2.0 were accessed through PhysioNet under the PhysioNet Credentialed Health Data Use Agreement 1.5.0 after required human-subjects training. MIMIC-IV was created with approval from the Beth Israel Deaconess Medical Center Institutional Review Board, which waived informed consent, and eICU-CRD was de-identified to the Safe Harbor standard of the Health Insurance Portability and Accountability Act (HIPAA). No patient-level data left the analysis computer or were shared with any third party, and all results are aggregates with cells under ten suppressed. Credentialed researchers can obtain the data from PhysioNet. The code, the frozen pre-registration and its checksum lock are in the repository linked after the abstract. Reporting follows TRIPOD+AI (Transparent Reporting of a multivariable prediction model for Individual Prognosis Or Diagnosis, AI extension) \cite{collins2024tripodai} where it applies to an audit of explanations.
+This retrospective study used de-identified data only. PhysioNet/\allowbreak CinC 2019 is openly available. MIMIC-IV 3.1 and eICU-CRD 2.0 were accessed through PhysioNet under the PhysioNet Credentialed Health Data Use Agreement 1.5.0 after required human-subjects training. MIMIC-IV was created with approval from the Beth Israel Deaconess Medical Center Institutional Review Board, which waived informed consent, and eICU-CRD was de-identified to the Safe Harbor standard of the Health Insurance Portability and Accountability Act (HIPAA). No patient-level data left the analysis computer or were shared with any third party, and all results are aggregates with cells under ten suppressed. Credentialed researchers can obtain the data from PhysioNet. The code, the frozen pre-registration and its checksum lock are in the repository linked after the abstract. Reporting follows TRIPOD+AI (Transparent Reporting of a multivariable prediction model for Individual Prognosis Or Diagnosis, AI extension) \cite{collins2024tripodai} where it applies to an audit of explanations.
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{references}
@@ -309,10 +326,12 @@ The boosted trees used XGBoost with up to 400 trees, depth 5, learning rate 0.05
 
 \section{Reference Values}
 
-\begin{table}[h]
+\begin{table}[H]
 \caption{Reference values and abnormal limits used by the value edit.}
 \label{tab:ref}
 \small
+\setlength{\tabcolsep}{4pt}
+\begin{adjustbox}{max width=\columnwidth}
 \begin{tabular}{llll}
 \toprule
 Lab & Unit & Reference & Abnormal when \\
@@ -329,14 +348,17 @@ PaCO$_2$ & mmHg & 40 & below 32 or above 50 \\
 Bicarbonate & mmol/L & 24 & below 22 \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table}
 
 \section{Calibration}
 
-\begin{table}[h]
+\begin{table}[H]
 \caption{Calibration of the primary model with and without measurement features.}
 \label{tab:calib}
 \small
+\setlength{\tabcolsep}{4pt}
+\begin{adjustbox}{max width=\columnwidth}
 \begin{tabular}{lllll}
 \toprule
  & Train. & New & Later yrs & eICU \\
@@ -347,16 +369,19 @@ Mean predicted risk & .021 / .021 & .015 / .016 & .051 / .052 & .037 / .041 \\
 Observed hourly rate & .017 & .011 & .107 & .084 \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table}
 
 Calibration was similar with and without measurement features. The model underestimated risk in MIMIC-IV and eICU, where the hourly label rate was higher than at the training hospital, which explains the negative utility at those sites.
 
 \section{Denominators by Dataset}
 
-\begin{table}[h]
+\begin{table}[H]
 \caption{Alerts and lab citations counted in each dataset.}
 \label{tab:denom}
 \small
+\setlength{\tabcolsep}{4pt}
+\begin{adjustbox}{max width=\columnwidth}
 \begin{tabular}{lrrrr}
 \toprule
  & Train. & New & Later yrs & eICU \\
@@ -371,14 +396,17 @@ Claim faithfulness, all reasons & 90.0\% & 88.1\% & 88.4\% & 90.3\% \\
 Fully verified alerts & 82.7\% & 80.7\% & 80.8\% & 84.6\% \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table}
 
 \section{Other Model Families and Retrain Spread}
 
-\begin{table}[h]
+\begin{table}[H]
 \caption{Lab-value faithful alerts by model family, with the range across 20 retrains.}
 \label{tab:families}
 \small
+\setlength{\tabcolsep}{4pt}
+\begin{adjustbox}{max width=\columnwidth}
 \begin{tabular}{lllll}
 \toprule
  & Train. & New & Later yrs & eICU \\
@@ -391,14 +419,17 @@ Recurrent network & 59.5\% & 47.4\% & 53.0\% & 66.8\% \\
 \quad range over retrains & 49--72\% & 42--72\% & 48--73\% & 59--82\% \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table}
 
 \section{Cohort Flow}
 
-\begin{table}[h]
+\begin{table}[H]
 \caption{Stays remaining after each cohort rule, by dataset.}
 \label{tab:flow}
 \small
+\setlength{\tabcolsep}{4pt}
+\begin{adjustbox}{max width=\columnwidth}
 \begin{tabular}{lrrrr}
 \toprule
  & Train. & New & Later yrs & eICU \\
@@ -414,14 +445,17 @@ Septic stays & 203 & 837 & 4,832 & 6,168 \\
 Hospitals & 1 & 1 & 1 & 119 \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table}
 
 \section{Sensitivity to the Threshold}
 
-\begin{table}[h]
+\begin{table}[H]
 \caption{Lab-value faithful alerts at different materiality thresholds.}
 \label{tab:thr}
 \small
+\setlength{\tabcolsep}{4pt}
+\begin{adjustbox}{max width=\columnwidth}
 \begin{tabular}{lrrrr}
 \toprule
 Threshold & Train. & New & Later yrs & eICU \\
@@ -433,16 +467,19 @@ Threshold & Train. & New & Later yrs & eICU \\
 20\% & 42.2\% & 42.1\% & 46.0\% & 52.6\% \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table}
 
 Stricter thresholds lower every rate, but the order of the four datasets never changes.
 
 \section{Mixed-Proportion Control}
 
-\begin{table}[h]
+\begin{table}[H]
 \caption{Checker estimates for models trained on known value and draw mixes.}
 \label{tab:mixed}
 \small
+\setlength{\tabcolsep}{4pt}
+\begin{adjustbox}{max width=\columnwidth}
 \begin{tabular}{rrrrrr}
 \toprule
 Value share & Faithful & True & Estimate & Middle 50\% & Error \\
@@ -454,6 +491,7 @@ Value share & Faithful & True & Estimate & Middle 50\% & Error \\
 100\% & 100.0\% & 1.00 & 0.98 & 0.96--0.99 & 0.032 \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table}
 
 Outcomes came from a logistic model whose lactate term mixes lactate above 2~mmol/L, the Sepsis-3 cut-off, with the log draw count in the stated share; an intercept of $-3.2$ keeps outcomes rare (6\% to 12\%), as in sepsis. Each mix had 767 to 940 citations. Shares are medians; Error is the mean absolute difference from the true share.
