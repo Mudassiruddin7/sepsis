@@ -1,0 +1,7 @@
+[22:33:43] training the main model and the 20 E4 retrains (frozen protocol)
+[22:35:29] trained 20 retrains
+[22:35:36] physionet_a_test: done (7s) auroc 0.8463; retrains 0.829-0.848
+[22:36:16] physionet_b: done (40s) auroc 0.7941; retrains 0.776-0.808
+[22:44:16] mimic_iv: done (479s) auroc 0.7965; retrains 0.784-0.804
+[22:50:49] eicu: done (393s) auroc 0.7320; retrains 0.721-0.741
+[22:50:49] wrote outputs/study/label_check.json

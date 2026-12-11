@@ -1,0 +1,274 @@
+{
+ "note": "EXPLORATORY, requested in co-author review after prereg-v1. Aggregates only.",
+ "datasets": {
+  "physionet_a_test": {
+   "labels": {
+    "stays": 3004,
+    "septic_stays": 203,
+    "septic_stay_rate": 0.06757656458055926,
+    "hours": 116370,
+    "positive_hours": 1966,
+    "positive_hour_rate": 0.016894388588124087,
+    "ratio_hour_to_stay_rate": 0.25000366166859483,
+    "positive_hours_per_septic_stay": {
+     "median": 10.0,
+     "q25": 9.0,
+     "q75": 10.0,
+     "mean": 9.660098522167488,
+     "n": 203
+    },
+    "hours_from_first_positive_to_record_end": {
+     "median": 10.0,
+     "q25": 9.0,
+     "q75": 10.0,
+     "mean": 9.660098522167488,
+     "n": 203
+    },
+    "record_hours_septic": {
+     "median": 40.0,
+     "q25": 21.0,
+     "q75": 76.0,
+     "mean": 54.029556650246306,
+     "n": 203
+    },
+    "record_hours_nonseptic": {
+     "median": 39.0,
+     "q25": 26.0,
+     "q75": 46.0,
+     "mean": 37.63013209568012,
+     "n": 2801
+    },
+    "septic_with_no_positive_row": 0
+   },
+   "main": {
+    "auroc": 0.8463005387592712,
+    "auprc": 0.12452571924689305,
+    "utility": 0.40384496225153677,
+    "encounters_alerted": 0.41311584553928093,
+    "sensitivity_encounter": 0.8916256157635468,
+    "specificity_encounter": 0.6215637272402713
+   },
+   "retrain_auroc": {
+    "min": 0.8291718186122938,
+    "max": 0.8483674429391825,
+    "mean": 0.8400950998359118,
+    "sd": 0.004613877287170973
+   },
+   "lactate_share_of_tested_lab_citations": {
+    "lactate": 159,
+    "tested": 458,
+    "share": 0.3471615720524017
+   }
+  },
+  "physionet_b": {
+   "labels": {
+    "stays": 19649,
+    "septic_stays": 837,
+    "septic_stay_rate": 0.04259758766349433,
+    "hours": 749449,
+    "positive_hours": 8140,
+    "positive_hour_rate": 0.010861312777787414,
+    "ratio_hour_to_stay_rate": 0.2549748324620608,
+    "positive_hours_per_septic_stay": {
+     "median": 10.0,
+     "q25": 10.0,
+     "q75": 10.0,
+     "mean": 9.707287933094385,
+     "n": 837
+    },
+    "hours_from_first_positive_to_record_end": {
+     "median": 10.0,
+     "q25": 10.0,
+     "q75": 10.0,
+     "mean": 9.707287933094385,
+     "n": 837
+    },
+    "record_hours_septic": {
+     "median": 45.0,
+     "q25": 23.0,
+     "q75": 82.0,
+     "mean": 56.19115890083632,
+     "n": 837
+    },
+    "record_hours_nonseptic": {
+     "median": 39.0,
+     "q25": 24.0,
+     "q75": 47.0,
+     "mean": 37.33877312353817,
+     "n": 18812
+    },
+    "septic_with_no_positive_row": 0
+   },
+   "main": {
+    "auroc": 0.7941100792113325,
+    "auprc": 0.06481918770551325,
+    "utility": 0.26174742707592447,
+    "encounters_alerted": 0.2522265764161026,
+    "sensitivity_encounter": 0.7120669056152927,
+    "specificity_encounter": 0.7682330427386774
+   },
+   "retrain_auroc": {
+    "min": 0.7762608449049933,
+    "max": 0.8082156051350071,
+    "mean": 0.7910611086495536,
+    "sd": 0.00918342077822017
+   },
+   "lactate_share_of_tested_lab_citations": {
+    "lactate": 634,
+    "tested": 1811,
+    "share": 0.3500828271673109
+   }
+  },
+  "mimic_iv": {
+   "labels": {
+    "stays": 79068,
+    "septic_stays": 4832,
+    "septic_stay_rate": 0.06111195426721303,
+    "hours": 4859227,
+    "positive_hours": 522082,
+    "positive_hour_rate": 0.10744136876091609,
+    "ratio_hour_to_stay_rate": 1.758107232033964,
+    "positive_hours_per_septic_stay": {
+     "median": 111.0,
+     "q25": 74.0,
+     "q75": 149.0,
+     "mean": 108.03497516556291,
+     "n": 4832
+    },
+    "hours_from_first_positive_to_record_end": {
+     "median": 111.0,
+     "q25": 74.0,
+     "q75": 149.0,
+     "mean": 108.03497516556291,
+     "n": 4832
+    },
+    "record_hours_septic": {
+     "median": 168.0,
+     "q25": 118.0,
+     "q75": 168.0,
+     "mean": 141.20364238410596,
+     "n": 4832
+    },
+    "record_hours_nonseptic": {
+     "median": 42.0,
+     "q25": 25.0,
+     "q75": 73.0,
+     "mean": 56.2655719596961,
+     "n": 74236
+    },
+    "septic_with_no_positive_row": 0
+   },
+   "main": {
+    "auroc": 0.7964584492352409,
+    "auprc": 0.3102590838006593,
+    "utility": -0.4888882410849341,
+    "encounters_alerted": 0.5510067283856933,
+    "sensitivity_encounter": 0.9813741721854304,
+    "specificity_encounter": 0.4770057653968425
+   },
+   "retrain_auroc": {
+    "min": 0.783548947808856,
+    "max": 0.8041039300296691,
+    "mean": 0.7938055462788378,
+    "sd": 0.004912860210167778
+   },
+   "truncated_like_physionet": {
+    "hours_kept": 4385480,
+    "hours_dropped": 473747,
+    "positive_hour_rate": 0.01102159854793546,
+    "auroc": 0.6161099387171136,
+    "utility": -0.4888882410849341,
+    "sensitivity_encounter": 0.7615894039735099,
+    "specificity_encounter": 0.4770057653968425,
+    "lab_citing_alerts": 8429,
+    "lvf_rate": 0.7242852058369913,
+    "lvf_rate_all_alerts": 0.7250086475268074,
+    "retrain_auroc_truncated": {
+     "min": 0.6049172110307489,
+     "max": 0.6211016313048561
+    }
+   },
+   "lactate_share_of_tested_lab_citations": {
+    "lactate": 2776,
+    "tested": 11329,
+    "share": 0.24503486627239826
+   }
+  },
+  "eicu": {
+   "labels": {
+    "stays": 114367,
+    "septic_stays": 6168,
+    "septic_stay_rate": 0.05393164112025322,
+    "hours": 6170410,
+    "positive_hours": 520637,
+    "positive_hour_rate": 0.08437640286463946,
+    "ratio_hour_to_stay_rate": 1.5645064958528245,
+    "positive_hours_per_septic_stay": {
+     "median": 79.0,
+     "q25": 43.0,
+     "q75": 127.0,
+     "mean": 84.39915693904021,
+     "n": 6168
+    },
+    "hours_from_first_positive_to_record_end": {
+     "median": 79.0,
+     "q25": 43.0,
+     "q75": 127.0,
+     "mean": 84.39915693904021,
+     "n": 6168
+    },
+    "record_hours_septic": {
+     "median": 116.5,
+     "q25": 64.0,
+     "q75": 168.0,
+     "mean": 111.3518158236057,
+     "n": 6168
+    },
+    "record_hours_nonseptic": {
+     "median": 37.0,
+     "q25": 22.0,
+     "q75": 66.0,
+     "mean": 50.680616271869425,
+     "n": 108199
+    },
+    "septic_with_no_positive_row": 0
+   },
+   "main": {
+    "auroc": 0.7320142726143358,
+    "auprc": 0.1876820091322611,
+    "utility": -0.5395623579703,
+    "encounters_alerted": 0.4505145715110128,
+    "sensitivity_encounter": 0.8641374837872893,
+    "specificity_encounter": 0.5730644460669692
+   },
+   "retrain_auroc": {
+    "min": 0.7213422587453214,
+    "max": 0.7409891181309327,
+    "mean": 0.730722577501649,
+    "sd": 0.004267963504158794
+   },
+   "truncated_like_physionet": {
+    "hours_kept": 5711360,
+    "hours_dropped": 459050,
+    "positive_hour_rate": 0.010783246021963245,
+    "auroc": 0.5499893304925075,
+    "utility": -0.5395623579703,
+    "sensitivity_encounter": 0.5397211413748378,
+    "specificity_encounter": 0.5730644460669692,
+    "lab_citing_alerts": 7320,
+    "lvf_rate": 0.8321038251366121,
+    "lvf_rate_all_alerts": 0.8310802111497361,
+    "retrain_auroc_truncated": {
+     "min": 0.5364751230795114,
+     "max": 0.557526988834496
+    }
+   },
+   "lactate_share_of_tested_lab_citations": {
+    "lactate": 1263,
+    "tested": 9827,
+    "share": 0.12852345578508192
+   }
+  }
+ },
+ "physionet_cut_hours_after_first_positive": 10
+}

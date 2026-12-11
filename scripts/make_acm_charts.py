@@ -49,13 +49,28 @@ def fig_fair():
     lab = {"physionet_a_test": "PhysioNet A test (internal)", "physionet_b": "PhysioNet B (new hospital)",
            "mimic_iv": "MIMIC-IV (same hospital, later eras)", "eicu": "eICU (new hospitals; proxy labels)"}
     fair = R["fair"]["datasets"]
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(7.2, 2.5), gridspec_kw={"width_ratios": [1, 1.3], "wspace": 0.06})
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(7.2, 2.5), gridspec_kw={"width_ratios": [1, 1.3], "wspace": 0.16})
     y = np.arange(4)
     au = [full[lab[s]]["auroc"] for s in SETS]
-    a1.plot(au, y, "o", color=INK2, ms=8, mec="white", mew=1.3)
+    lc_path = ROOT / "outputs" / "study" / "label_check.json"
+    cut = {}
+    if lc_path.exists():                       # exploratory: septic records cut the way PhysioNet records end
+        lcd = json.loads(lc_path.read_text(encoding="utf-8"))["datasets"]
+        cut = {s: lcd[s]["truncated_like_physionet"]["auroc"] for s in SETS if "truncated_like_physionet" in lcd.get(s, {})}
+    for yi, s_ in zip(y, SETS):
+        if s_ in cut:
+            a1.plot([cut[s_], au[yi]], [yi, yi], color=GRID, lw=3, zorder=1)
+            a1.plot(cut[s_], yi, "o", ms=8, mfc="white", mec=INK2, mew=1.5, zorder=3)
+            a1.text(cut[s_] - 0.016, yi, f"{cut[s_]:.3f}", va="center", ha="right", fontsize=8, color=MUTED)
+    a1.plot(au, y, "o", color=INK2, ms=8, mec="white", mew=1.3, zorder=4)
     for yi, v in zip(y, au):
-        a1.text(v + 0.005, yi, f"{v:.3f}", va="center", fontsize=8.5)
-    a1.set_xlim(0.70, 0.88)
+        a1.text(v + 0.016, yi, f"{v:.3f}", va="center", fontsize=8.5)
+    if cut:
+        a1.plot([], [], "o", color=INK2, label="as labeled")
+        a1.plot([], [], "o", mfc="white", mec=INK2, mew=1.5, label="septic records cut as in PhysioNet")
+        a1.legend(loc="upper center", bbox_to_anchor=(0.4, -0.22), ncol=1, frameon=False, fontsize=7.6)
+    a1.set_xlim(0.47, 0.93)
+    a1.set_xticks([0.5, 0.6, 0.7, 0.8, 0.9])
     a1.set_ylim(3.6, -0.6)
     a1.set_yticks(y, NAMES, fontsize=8.5)
     a1.set_xlabel("AUROC (hourly)")

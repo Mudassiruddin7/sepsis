@@ -10,6 +10,19 @@
 \usepackage{tabularx}
 \usepackage{adjustbox}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+% float placement: text between floats, no stretched gaps
+\setcounter{dbltopnumber}{1}
+\setcounter{topnumber}{1}
+\renewcommand{\dbltopfraction}{0.75}
+\renewcommand{\topfraction}{0.8}
+\renewcommand{\textfraction}{0.15}
+\renewcommand{\floatpagefraction}{0.85}
+\renewcommand{\dblfloatpagefraction}{0.85}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{10pt plus 2pt minus 2pt}
+\raggedbottom
 
 \begin{document}
 
@@ -41,7 +54,7 @@ Code and pre-registration: \url{https://github.com/Mudassiruddin7/sepsis}
 
 \begin{teaserfigure}
   \centering
-  \includegraphics[width=\textwidth]{figures/fig1_verifier.pdf}
+  \includegraphics[width=0.92\textwidth]{figures/fig1_verifier.pdf}
   \Description{Four-panel example. Lactate was drawn four times and its latest value is 3.1 mmol/L. The alert names lactate as its top reason at a 31 percent risk. Setting lactate to normal moves the risk only to 30 percent, while removing the lactate draws moves it to 19 percent, so the citation is draw-driven.}
   \caption{How one lactate citation is checked with a value test and a draws test.}
   \label{fig:verifier}
@@ -52,6 +65,26 @@ Code and pre-registration: \url{https://github.com/Mudassiruddin7/sepsis}
 \section{Introduction}
 
 Sepsis alert tools have moved from research into daily hospital care, and most now tell the clinician why an alert fired. TREWS (Targeted Real-time Early Warning System) stars the measurements that contributed most \cite{adams2022trews,henry2022teaming}, COMPOSER (COnformal Multidimensional Prediction Of SEpsis Risk) lists its top reasons \cite{boussina2024composer}, Sepsis ImmunoScore shows SHAP (SHapley Additive exPlanations) bars \cite{watson2026shap,fda2024denovo}, and the Epic Sepsis Model lists contributing data elements \cite{cull2023epic}. Clinicians act on these reasons, and the U.S. Food and Drug Administration (FDA) treats the ability to review the basis of a recommendation as part of transparency \cite{fda2026cds,mehta2025fda}.
+
+\begin{table*}[t]
+\caption{Published sepsis tools that show explanations, compared with this work.}
+\label{tab:systems}
+\small
+\begin{tabularx}{\textwidth}{@{}lYYYYY@{}}
+\toprule
+System & Status & Explanation checked? & Checked at new sites? & Value and draws shown apart? & Reported accuracy \\
+\midrule
+TREWS \cite{adams2022trews,henry2022adoption,henry2022teaming} & Deployed, 5 hospitals & No (clinician interviews) & No & Not reported & Sensitivity 82\% \\
+COMPOSER \cite{shashikumar2021composer,boussina2024composer} & Deployed & No & No & No, merged by design & AUROC 0.925 to 0.938 \\
+Sepsis ImmunoScore \cite{bhargava2024immunoscore,watson2026shap,fda2024denovo} & FDA authorized & No (stability under noise) & No & Yes & AUROC 0.81 \\
+Epic Sepsis Model \cite{wong2021esm,cull2023epic} & Widely deployed & No & No & Not reported & AUROC 0.63 \\
+xAI-EWS \cite{lauritsen2020xaiews} & Research & No & No & Not reported & Internal only \\
+AISE \cite{nemati2018aise} & Research & No & No & Not reported & AUROC 0.85 \\
+Yang et al. \cite{yang2020explainable} & Challenge entry & No & No & Not reported & Utility $-0.048$ at an unseen site \\
+\textbf{This work} & Audit method & \textbf{Yes, 45,246 alerts} & \textbf{Yes, 121 hospitals} & \textbf{Yes, by separate edits} & AUROC 0.732 to 0.846 \\
+\bottomrule
+\end{tabularx}
+\end{table*}
 
 Validation of these tools focuses on accuracy. A review of 91 sepsis models found a median area under the receiver operating characteristic curve (AUROC) of 0.811 on internal data and 0.783 on external data, with the median utility score falling from 0.381 to $-0.164$ \cite{wang2025review}. The reasons shown to clinicians are rarely checked, even though deployed models depend on clinical workflow: the updated Epic Sepsis Model withholds its score until a complete blood count exists, which excluded 9.8\% to 30.1\% of sepsis cases depending on the site \cite{wong2026esm}.
 
@@ -77,25 +110,13 @@ The paper makes four contributions.
 
 \paragraph{Measurement as a signal:} The closest work is Moor et al., who showed in aggregate SHAP values that lactate counts outweigh lactate values \cite{moor2023international}. Two recent preprints are also related. Aaron et al. compared SHAP rankings between the two PhysioNet hospitals and found that observation indicators identify the hospital \cite{aaron2026missingness}, extending earlier cross-site SHAP comparisons for kidney injury \cite{song2020transport}; Yamamoto et al. linked observation-process features to larger domain shift in sepsis mortality prediction \cite{yamamoto2026observation}. Neither preprint asks whether an individual explanation that names a lab is supported by the lab's value, and neither separates value from draws within a citation. The present work makes that per-alert test and repeats it at 121 hospitals.
 
-\begin{table*}[t]
-\caption{Published sepsis tools that show explanations, compared with this work.}
-\label{tab:systems}
-\small
-\begin{tabularx}{\textwidth}{@{}lYYYYY@{}}
-\toprule
-System & Status & Explanation checked? & Checked at new sites? & Value and draws shown apart? & Reported accuracy \\
-\midrule
-TREWS \cite{adams2022trews,henry2022adoption,henry2022teaming} & Deployed, 5 hospitals & No (clinician interviews) & No & Not reported & Sensitivity 82\% \\
-COMPOSER \cite{shashikumar2021composer,boussina2024composer} & Deployed & No & No & No, merged by design & AUROC 0.925 to 0.938 \\
-Sepsis ImmunoScore \cite{bhargava2024immunoscore,watson2026shap,fda2024denovo} & FDA authorized & No (stability under noise) & No & Yes & AUROC 0.81 \\
-Epic Sepsis Model \cite{wong2021esm,cull2023epic} & Widely deployed & No & No & Not reported & AUROC 0.63 \\
-xAI-EWS \cite{lauritsen2020xaiews} & Research & No & No & Not reported & Internal only \\
-AISE \cite{nemati2018aise} & Research & No & No & Not reported & AUROC 0.85 \\
-Yang et al. \cite{yang2020explainable} & Challenge entry & No & No & Not reported & Utility $-0.048$ at an unseen site \\
-\textbf{This work} & Audit method & \textbf{Yes, 45,246 alerts} & \textbf{Yes, 121 hospitals} & \textbf{Yes, by separate edits} & AUROC 0.732 to 0.846 \\
-\bottomrule
-\end{tabularx}
-\end{table*}
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.86\textwidth]{figures/fig2_design.pdf}
+  \Description{Study design. Models are trained once on PhysioNet 2019 set A from one Boston hospital, applied unchanged to a new hospital, to 119 eICU hospitals and to the same hospital in later years, and every first alert is audited with a value edit and a draws edit.}
+  \caption{Study design with training at one hospital and unchanged audits in three settings.}
+  \label{fig:design}
+\end{figure*}
 
 \section{Method}
 
@@ -115,10 +136,10 @@ The checker was tested on cases with known answers. Two rule-based tools explain
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.92\textwidth]{figures/fig2_design.pdf}
-  \Description{Study design. Models are trained once on PhysioNet 2019 set A from one Boston hospital, applied unchanged to a new hospital, to 119 eICU hospitals and to the same hospital in later years, and every first alert is audited with a value edit and a draws edit.}
-  \caption{Study design with training at one hospital and unchanged audits in three settings.}
-  \label{fig:design}
+  \includegraphics[width=0.86\textwidth]{figures/fig3_fair.pdf}
+  \Description{Two panels. Panel a shows AUROC falling from 0.846 at the training hospital to 0.732 across 119 new hospitals. Panel b shows value-faithful lab citations as observed and with the lab mix held equal; the adjusted values lie between 77.8 and 81.8 percent.}
+  \caption{Accuracy falls at new hospitals while value-faithful citations stay level once lab mix is equal.}
+  \label{fig:fair}
 \end{figure*}
 
 \section{Study Design}
@@ -133,42 +154,23 @@ The checker was tested on cases with known answers. Two rule-based tools explain
 
 \paragraph{Why these settings:} Each number was fixed before the confirmatory run, for the reason given. The 5\% threshold reflects that alert-level risks are small (the alert threshold is a risk of 0.027), so an absolute rule would demand implausibly large changes; 5\% of the baseline is a modest change, and the 0.001 floor stops numerical noise from counting at very low risk. Appendix~H shows that the ranking of datasets holds from 1.25\% to 20\%. Three reasons per alert keep the list short enough to read at a glance. The 24-hour window matches the daily span of SOFA scoring. The cohort rules copy Rockenschaub et al. so that cohorts and prevalence can be compared with published work. Reference values and abnormal limits follow the SOFA and Sepsis-3 cut-offs where they exist, such as lactate above 2~mmol/L and creatinine or bilirubin above 1.2~mg/dL \cite{singer2016sepsis3}, the white-cell limits of the systemic inflammatory response syndrome (SIRS) criteria \cite{bone1992sirs}, and common clinical reference ranges otherwise (Appendix~C). The alert threshold maximizes the challenge utility score, which rewards early alerts and penalizes false ones. Up to 20,000 alerts per dataset keeps computation feasible while holding interval widths near one percentage point; 2,000 bootstrap resamples give stable 95\% intervals; 20 retrains show the spread at moderate cost; and cells with fewer than ten stays are suppressed to protect privacy. The lab-mix adjustment uses the five labs with at least ten tested citations in every dataset, and the mixed control spaces its proportions evenly from 0\% to 100\% value.
 
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.8\textwidth]{figures/fig4_labs.pdf}
+  \Description{Two heatmaps of value-faithful rates by lab and dataset. With measurement features, lactate is 20 to 42 percent and bilirubin 3 to 12 percent. Without them, lactate is 95 to 99 percent and bilirubin 66 to 75 percent.}
+  \caption{Value-faithful share of citations for each lab, with and without measurement features.}
+  \label{fig:labs}
+\end{figure*}
+
 \section{Results}
 
 \subsection{What was counted}
 The checker audited 45,246 alerts, of which 18,342 (40.5\%) cited at least one lab. Those alerts held 49,982 lab citations. Of these, 23,425 (46.9\%) could be tested, 19,854 (39.7\%) named a lab whose latest value was already normal, and 6,703 (13.4\%) named a lab that was not measured in the window (Appendix~E). Across all testable reasons, labs and vital signs together, claim faithfulness was 88.1\% to 90.3\% and 80.7\% to 84.6\% of alerts were fully verified. The problems are concentrated in lab citations, which the rest of this section examines.
 
 \subsection{Accuracy fell at new hospitals; explanations did not}
-The primary hypothesis was not supported (Table~\ref{tab:main}). At the training hospital, 63.1\% of lab-citing alerts were lab-value faithful. The new hospital in set B reached 62.6\% (difference $-0.5$ points, 95\% CI $-6.0$ to 5.0), and the 119 eICU hospitals reached 83.1\% ($+20.0$, 15.1 to 25.2). Over the same datasets AUROC fell from 0.846 to 0.794 and 0.732.
+The primary hypothesis was not supported. At the training hospital, 63.1\% of lab-citing alerts were lab-value faithful. The new hospital in set B reached 62.6\% (difference $-0.5$ points, 95\% CI $-6.0$ to 5.0), and the 119 eICU hospitals reached 83.1\% ($+20.0$, 15.1 to 25.2). Over the same datasets AUROC fell from 0.846 to 0.794 and 0.732.
 
 The higher eICU figure comes mostly from which labs were cited. Lactate, the weakest citation, made up 36\% of tested lab citations at the training hospital but only 13\% in eICU. Holding the mix of five common labs equal, value-faithful citations ranged only from 77.8\% to 81.8\% across all four datasets (Figure~\ref{fig:fair}). Against the training hospital, the adjusted difference was $-0.6$ points at the new hospital ($-2.9$ to 1.5), $+1.6$ in MIMIC-IV ($-0.4$ to 3.6) and $+3.3$ in eICU (1.2 to 5.5). Logistic regression and the recurrent network also placed eICU above the training hospital; both were lower at set B, the recurrent network markedly so (47.4\% against 59.5\%; Appendix~F).
-
-\begin{table*}[t]
-\caption{Main results at a glance for the primary model (95\% intervals in parentheses).}
-\label{tab:main}
-\small
-\begin{tabular}{lllll}
-\toprule
- & Training hospital & New hospital & Same hospital, later years & 119 new hospitals \\
-\midrule
-AUROC & 0.846 & 0.794 & 0.796 & 0.732 \\
-Lab-citing alerts / all alerts & 374 / 1,133 & 1,528 / 4,113 & 8,673 / 20,000 & 7,767 / 20,000 \\
-Lab-value faithful alerts & 63.1\% & 62.6\% & 72.5\% & 83.1\% \\
-Value-faithful lab citations, as observed & 69.7\% & 68.0\% & 78.5\% & 86.5\% \\
-Value-faithful lab citations, same lab mix & \textbf{78.4\%} & \textbf{77.8\%} & \textbf{80.1\%} & \textbf{81.8\%} \\
-Adjusted difference from training hospital & (reference) & $-0.6$ ($-2.9$ to 1.5) & $+1.6$ ($-0.4$ to 3.6) & $+3.3$ (1.2 to 5.5) \\
-Lab-value faithful alerts, no measurement features & \textbf{95.4\%} & \textbf{94.2\%} & \textbf{91.0\%} & \textbf{91.2\%} \\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-\begin{figure*}[t]
-  \centering
-  \includegraphics[width=0.86\textwidth]{figures/fig3_fair.pdf}
-  \Description{Two panels. Panel a shows AUROC falling from 0.846 at the training hospital to 0.732 across 119 new hospitals. Panel b shows value-faithful lab citations as observed and with the lab mix held equal; the adjusted values lie between 77.8 and 81.8 percent.}
-  \caption{Accuracy falls at new hospitals while value-faithful citations stay level once lab mix is equal.}
-  \label{fig:fair}
-\end{figure*}
 
 \subsection{What the lactate label reflects}
 Failures concentrate in two labs (Figure~\ref{fig:labs}). Lactate citations were value-faithful in only 20.1\%, 20.3\%, 31.2\% and 41.6\% of cases across the four datasets, and bilirubin citations in 3\% to 12\%. Creatinine, white cell count, urea nitrogen and bicarbonate passed in 96\% or more of cases everywhere.
@@ -198,10 +200,10 @@ Draw count set to one lowers risk & 3.9\% & 4.4\% & 1.4\% & 0.9\% \\
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.8\textwidth]{figures/fig4_labs.pdf}
-  \Description{Two heatmaps of value-faithful rates by lab and dataset. With measurement features, lactate is 20 to 42 percent and bilirubin 3 to 12 percent. Without them, lactate is 95 to 99 percent and bilirubin 66 to 75 percent.}
-  \caption{Value-faithful share of citations for each lab, with and without measurement features.}
-  \label{fig:labs}
+  \includegraphics[width=0.86\textwidth]{figures/fig5_checks.pdf}
+  \Description{Three panels. Panel a shows value-faithful alerts at the same hospital falling from 75.7 percent in 2008 to 2010 to 69.9 percent in 2020 to 2022. Panel b plots estimated against true value share for models trained on known mixes, with medians close to the diagonal. Panel c shows the spread of lab-value faithful alerts over 20 retrains.}
+  \caption{Drift over later years, recovery of known mixes, and spread across 20 retrains.}
+  \label{fig:checks}
 \end{figure*}
 
 \subsection{Removing measurement features: gains and costs}
@@ -231,6 +233,24 @@ BUN value-faithful & 100$\rightarrow$88\% & 100$\rightarrow$72\% & 99$\rightarro
 \subsection{Same hospital, later years}
 Within MIMIC-IV, lab-value faithful alerts drifted from 75.7\% in 2008 to 2010 to 69.9\% in 2020 to 2022 (slope $-0.076$ log-odds per era, $-0.108$ to $-0.044$; Holm $p<0.001$), supporting H2, while AUROC stayed between 0.790 and 0.799 (Figure~\ref{fig:checks}a). The last era overlaps the COVID-19 pandemic, so changed ordering practices may contribute to this drift.
 
+\begin{table*}[t]
+\caption{Results of this work beside the closest published figures.}
+\label{tab:compare}
+\small
+\begin{tabularx}{\textwidth}{@{}lYY@{}}
+\toprule
+Measure & Published work & This work \\
+\midrule
+External AUROC & median 0.783 over 91 models \cite{wang2025review}; ImmunoScore 0.81 \cite{bhargava2024immunoscore}; Epic 0.63 \cite{wong2021esm} & 0.732 to 0.796 \\
+External utility & median $-0.164$ \cite{wang2025review}; $-0.048$ at an unseen site \cite{yang2020explainable} & 0.262 at the new hospital \\
+Explanations checked against the model & none of the 7 tools reviewed & \textbf{45,246 alerts at 121 hospitals} \\
+Lactate value versus draws & draw count outweighs value, aggregate SHAP \cite{moor2023international} & \textbf{20 to 42\% value-faithful; failures follow the draws} \\
+Effect of removing draw features & external AUROC changes by $<0.01$ \cite{aaron2026missingness} & \textbf{AUROC $-0.004$ to $-0.013$; +32.3 points value-faithful} \\
+Checker validated on known reasons & not reported & \textbf{known mixes recovered, $\rho$ 0.96 to 0.98} \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
 \subsection{Is the checker reliable?}
 Every known-answer control behaved as expected (Table~\ref{tab:hyp}). In the harder mixed control, the median estimate stayed within 0.03 of the true share of the value at every mix, with Spearman correlations of 0.96 to 0.98 between estimated and true shares (Figure~\ref{fig:checks}b). The binary verdict is more lenient. At the 5\% threshold, a citation counted as value-faithful in 90\% of cases once the value carried a quarter of the effect. The graded share is therefore the more informative measure when value and draws both matter. High agreement in these controls is expected and does not signal overfitting: each control was built so that its true reason is known, and a working checker must score close to 100\% on it. The mixed control is also easier than a real model, because the synthetic outcome adds the two signals on the log-odds scale that the checker measures. Individual estimates still varied widely, from 0.24 to 0.67 across the middle half of citations at the 50\% mix (Appendix~I).
 
@@ -258,14 +278,6 @@ Known mixes, share recovered & \textbf{$\rho$ 0.96 to 0.98} & As expected \\
 \end{adjustbox}
 \end{table}
 
-\begin{figure*}[t]
-  \centering
-  \includegraphics[width=0.86\textwidth]{figures/fig5_checks.pdf}
-  \Description{Three panels. Panel a shows value-faithful alerts at the same hospital falling from 75.7 percent in 2008 to 2010 to 69.9 percent in 2020 to 2022. Panel b plots estimated against true value share for models trained on known mixes, with medians close to the diagonal. Panel c shows the spread of lab-value faithful alerts over 20 retrains.}
-  \caption{Drift over later years, recovery of known mixes, and spread across 20 retrains.}
-  \label{fig:checks}
-\end{figure*}
-
 \subsection{Verdicts change when the model is retrained}
 Twenty bootstrap retrains of the same model, equally accurate, gave different answers (Figure~\ref{fig:checks}c). The share of lab-value faithful alerts ranged from 58.1\% to 84.6\% at the training hospital (standard deviation 7.8 points) and from 75.4\% to 89.1\% in eICU. The verdict for the same alert changed in at least one retrain for 53.5\% to 64.9\% of alerts. Agreement was moderate (Fleiss' $\kappa$, a chance-corrected agreement statistic, 0.49 to 0.58) and lower in eICU than at the training hospital, supporting H5. A verdict therefore describes one trained model, not the training procedure, and an audit should report the spread across retrains alongside any single rate.
 
@@ -274,24 +286,6 @@ An alternative to removing features is to change the label. When the same model'
 
 \subsection{Comparison with published results}
 Table~\ref{tab:compare} places these results beside the closest published figures. The model's accuracy lies within the published range, and its utility follows the same drop on external data that the 91-model review reported \cite{wang2025review}. The explanation-level measurements have no published counterpart among the tools and studies reviewed here. Tasks and cohorts differ, so the accuracy comparisons are indicative only.
-
-\begin{table*}[t]
-\caption{Results of this work beside the closest published figures.}
-\label{tab:compare}
-\small
-\begin{tabularx}{\textwidth}{@{}lYY@{}}
-\toprule
-Measure & Published work & This work \\
-\midrule
-External AUROC & median 0.783 over 91 models \cite{wang2025review}; ImmunoScore 0.81 \cite{bhargava2024immunoscore}; Epic 0.63 \cite{wong2021esm} & 0.732 to 0.796 \\
-External utility & median $-0.164$ \cite{wang2025review}; $-0.048$ at an unseen site \cite{yang2020explainable} & 0.262 at the new hospital \\
-Explanations checked against the model & none of the 7 tools reviewed & \textbf{45,246 alerts at 121 hospitals} \\
-Lactate value versus draws & draw count outweighs value, aggregate SHAP \cite{moor2023international} & \textbf{20 to 42\% value-faithful; failures follow the draws} \\
-Effect of removing draw features & external AUROC changes by $<0.01$ \cite{aaron2026missingness} & \textbf{AUROC $-0.004$ to $-0.013$; +32.3 points value-faithful} \\
-Checker validated on known reasons & not reported & \textbf{known mixes recovered, $\rho$ 0.96 to 0.98} \\
-\bottomrule
-\end{tabularx}
-\end{table*}
 
 \section{Discussion}
 
@@ -495,6 +489,5 @@ Value share & Faithful & True & Estimate & Middle 50\% & Error \\
 \end{table}
 
 Outcomes came from a logistic model whose lactate term mixes lactate above 2~mmol/L, the Sepsis-3 cut-off, with the log draw count in the stated share; an intercept of $-3.2$ keeps outcomes rare (6\% to 12\%), as in sepsis. Each mix had 767 to 940 citations. Shares are medians; Error is the mean absolute difference from the true share.
-
 
 \end{document}
