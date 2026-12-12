@@ -11,7 +11,7 @@ from typing import Any, Optional
 
 import yaml
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
+PROJECT_ROOT = Path(__file__).resolve().parents[1]   # src/ sits directly under the repository root
 
 
 @dc.dataclass

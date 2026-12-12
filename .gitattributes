@@ -1,0 +1,9 @@
+# Everything: normal text handling, LF in the repository.
+* text=auto
+# The SHA-256 locks in configs/ were computed on these files exactly as stored below.
+# Keep them byte-identical so the published files match their locks (checksums and checker hash).
+# These lines come last so they override the rule above.
+preregistration.yaml -text
+configs/frozen.yaml -text
+src/llm/transcription.py -text
+src/llm/controls.py -text

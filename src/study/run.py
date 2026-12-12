@@ -35,7 +35,7 @@ from . import metrics as M
 from .cohort import apply_cohort, select_labels
 from .tools import (GRUTool, LRTool, XGBModeTool, full_features, train_gru, train_lr, train_xgb_mode)
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[2]
 PREREG = ROOT / "preregistration.yaml"
 LOCK = ROOT / "configs" / "prereg.lock.json"
 META_COLS = ["enc_id", "patient_id", "dataset", "hospital_id", "t", "sepsis_label", "sepsis_label_v1", "era"]

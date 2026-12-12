@@ -171,7 +171,7 @@ def write(dry: bool = False) -> None:
     cfg = load_config()
     sd = cfg.out_dir / ("study_dryrun" if dry else "study")
     an = json.loads((sd / "analysis.json").read_text(encoding="utf-8"))
-    lock_p = Path(__file__).resolve().parents[3] / "configs" / "prereg.lock.json"
+    lock_p = Path(__file__).resolve().parents[2] / "configs" / "prereg.lock.json"
     lock = json.loads(lock_p.read_text(encoding="utf-8")) if lock_p.exists() else {}
     hp = sd / "tables" / "E1_eicu_hospitals_ge10.csv"
     rates = pd.read_csv(hp)["lvf_rate"].to_numpy() if hp.exists() and hp.stat().st_size > 20 else np.array([])

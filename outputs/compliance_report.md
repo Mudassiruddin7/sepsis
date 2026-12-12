@@ -8,7 +8,7 @@
 
 > **Report version 3 (2026-10-06): what changed from version 1**
 >
-> Version 2: (1) The regulatory callout no longer assumes the tool is a time-critical alert; it now states what the FDA guidance says for each intended use and that this report does not decide regulatory status. (2) All protocol thresholds are frozen in `configs/frozen.yaml` with a SHA-256 lock (Section 7). (3) A second check, LLM-explanation transcription fidelity, is added next to the computational check (Section 5). Version 3: the paid narrator model named in version 2 was never run; two free open-weight models run on the local computer replaced it, the live check ran, and Section 5 now reports it together with an audit of its flags and of two slips its rules cannot see (the protocol was re-frozen for this). Nothing in the method or the numbers of Sections 1-4 changed. Details: docs/CHANGELOG.md and docs/PROJECT_HISTORY.md.
+> Version 2: (1) The regulatory callout no longer assumes the tool is a time-critical alert; it now states what the FDA guidance says for each intended use and that this report does not decide regulatory status. (2) All protocol thresholds are frozen in `configs/frozen.yaml` with a SHA-256 lock (Section 7). (3) A second check, LLM-explanation transcription fidelity, is added next to the computational check (Section 5). Version 3: the paid narrator model named in version 2 was never run; two free open-weight models run on the local computer replaced it, the live check ran, and Section 5 now reports it together with an audit of its flags and of two slips its rules cannot see (the protocol was re-frozen for this). Nothing in the method or the numbers of Sections 1-4 changed. Details: the README and the repository history.
 
 ## 1. Summary
 

@@ -29,8 +29,9 @@ llm-api = ["anthropic"]                                           # optional pai
 [project.scripts]
 glassbox = "glassbox.cli:app"
 
-[tool.setuptools.packages.find]
-where = ["src"]
+[tool.setuptools]
+package-dir = {"glassbox" = "src"}
+packages = ["glassbox", "glassbox.data", "glassbox.evaluate", "glassbox.llm", "glassbox.report", "glassbox.study", "glassbox.tools", "glassbox.verify"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

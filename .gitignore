@@ -28,5 +28,3 @@ __pycache__/
 .pytest_cache/
 # raw process stderr (library warnings; never committed)
 *_stderr.txt
-# paper preview intermediate
-paper/acm/preview.html

@@ -16,7 +16,7 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "paper" / "acm" / "figures"
+OUT = ROOT / "outputs" / "study" / "figures"
 A = json.loads((ROOT / "outputs" / "study" / "analysis.json").read_text(encoding="utf-8"))
 R = json.loads((ROOT / "outputs" / "study" / "revision.json").read_text(encoding="utf-8"))
 TAB = ROOT / "outputs" / "tables" / "study"
