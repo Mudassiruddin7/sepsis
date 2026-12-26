@@ -202,3 +202,21 @@ def test_claims_from_attribution_keeps_only_positive_and_orders():
     a[0, 3], a[0, 5], a[0, 7] = 0.2, 0.9, -0.5
     ex = claims_from_attribution(a, 3)
     assert list(ex.ids[0]) == [5, 3, -1]
+
+
+def test_draws_edit_for_labs_with_normal_latest_value():
+    """The split explanation needs the draws edit for every measured lab, not only for labs whose latest value is abnormal."""
+    class Drawn(Linear):
+        def predict(self, batch):
+            seen = ~np.isnan(batch.X[:, :, V_INDEX["Lactate"]]).all(1)
+            return (1 / (1 + np.exp(-(self.bias + 2.0 * seen)))).astype(np.float32)
+
+    tool, b = Drawn({}), make_batch([{"Lactate": 1.2, "MAP": 55.0}])
+    j, k = V_INDEX["Lactate"], V_INDEX["MAP"]
+    base = compute_effects(tool, b, CFG, modes=("ablate", "missing"))
+    assert np.isnan(base.d["missing"][0, j]) and np.isfinite(base.d["missing"][0, k])
+    full = compute_effects(tool, b, CFG, modes=("ablate", "missing"), missing_all_observed=True)
+    assert full.d["missing"][0, j] <= -full.thr[0]                      # deleting the draws lowers the risk
+    assert np.isnan(full.d["ablate"][0, j])                             # no value edit for a normal value
+    assert full.d["missing"][0, k] == base.d["missing"][0, k]           # abnormal labs unchanged
+    assert np.isnan(full.d["missing"][0, V_INDEX["Creatinine"]])        # unmeasured labs stay untested

@@ -1,0 +1,73 @@
+{
+ "physionet_a_test": {
+  "value_faithful": {
+   "n": 159,
+   "n_clusters": 159,
+   "rate": 0.20125786163522014,
+   "ci": [
+    0.14465408805031446,
+    0.2641509433962264
+   ]
+  },
+  "deletion_test_accepts": 0.9748427672955975,
+  "n_failed": 127,
+  "failed_draws_edit_changes": 0.9763779527559056,
+  "failed_draws_edit_lowers": 0.9763779527559056,
+  "failed_draws_edit_raises": 0.0
+ },
+ "physionet_b": {
+  "value_faithful": {
+   "n": 634,
+   "n_clusters": 634,
+   "rate": 0.20347003154574134,
+   "ci": [
+    0.1719242902208202,
+    0.23505520504731842
+   ]
+  },
+  "deletion_test_accepts": 0.9889589905362776,
+  "n_failed": 505,
+  "failed_draws_edit_changes": 0.9881188118811881,
+  "failed_draws_edit_lowers": 0.9861386138613861,
+  "failed_draws_edit_raises": 0.0019801980198019802
+ },
+ "mimic_iv": {
+  "value_faithful": {
+   "n": 2776,
+   "n_clusters": 2700,
+   "rate": 0.3123198847262248,
+   "ci": [
+    0.2957492795389049,
+    0.32973371838990745
+   ]
+  },
+  "deletion_test_accepts": 0.9845100864553314,
+  "n_failed": 1909,
+  "failed_draws_edit_changes": 0.9884756416972237,
+  "failed_draws_edit_lowers": 0.9837611314824516,
+  "failed_draws_edit_raises": 0.004714510214772132
+ },
+ "eicu": {
+  "value_faithful": {
+   "n": 1263,
+   "n_clusters": 105,
+   "rate": 0.4164687252573238,
+   "ci": [
+    0.3860616661085481,
+    0.44706042448083433
+   ]
+  },
+  "deletion_test_accepts": 0.9841646872525732,
+  "n_failed": 737,
+  "failed_draws_edit_changes": 0.9864314789687924,
+  "failed_draws_edit_lowers": 0.9823609226594301,
+  "failed_draws_edit_raises": 0.004070556309362279
+ },
+ "mimic_eras_lab_mix_adjusted": {
+  "2008 - 2010": 0.8038859662716846,
+  "2011 - 2013": 0.797325920784738,
+  "2014 - 2016": 0.7996625248026414,
+  "2017 - 2019": 0.8003538382391652,
+  "2020 - 2022": 0.8014347398431633
+ }
+}

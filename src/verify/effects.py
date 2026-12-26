@@ -50,7 +50,11 @@ def _sub(batch: CaseBatch, idx: np.ndarray, Xp: np.ndarray) -> CaseBatch:
 
 
 def compute_effects(tool: Tool, batch: CaseBatch, cfg: VerifyCfg, modes=MODES, dose: float = 1.0,
-                    scope: str | None = None, risk0: np.ndarray | None = None) -> Effects:
+                    scope: str | None = None, risk0: np.ndarray | None = None,
+                    missing_all_observed: bool = False) -> Effects:
+    """Change in risk for each edit. Edits are computed for labs whose latest value is abnormal. With
+    ``missing_all_observed`` the draws edit ("missing") is also computed for every other observed lab, which the split
+    explanation needs to test draws items whose latest value is normal; the confirmatory analysis leaves it off."""
     scope = scope or cfg.scope
     if risk0 is None:
         risk0 = tool.predict(batch)
@@ -68,6 +72,13 @@ def compute_effects(tool: Tool, batch: CaseBatch, cfg: VerifyCfg, modes=MODES, d
         for m in modes:
             Xp = perturb_var(Xs, j, side[idx, j], m, dose=dose, scope=scope)
             eff.d[m][idx, j] = tool.predict(_sub(batch, idx, Xp)) - eff.risk0[idx]
+    if missing_all_observed and "missing" in modes:
+        for j in range(N_TESTABLE):
+            idx = np.flatnonzero(~np.isnan(last[:, j]) & (side[:, j] == 0))
+            if idx.size == 0:
+                continue
+            Xp = perturb_var(batch.X[idx], j, side[idx, j], "missing", dose=dose, scope=scope)
+            eff.d["missing"][idx, j] = tool.predict(_sub(batch, idx, Xp)) - eff.risk0[idx]
     return eff
 
 

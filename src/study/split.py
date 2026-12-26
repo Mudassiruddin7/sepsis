@@ -65,7 +65,7 @@ def verdicts(attr: np.ndarray, eff, k: int = 3) -> pd.DataFrame:
                 testable = bool(obs[n, j] and eff.side[n, j] != 0)
                 ok = bool(testable and eff.d["ablate"][n, j] <= -thr)
             else:
-                testable = bool(obs[n, j])
+                testable = bool(obs[n, j] and np.isfinite(eff.d["missing"][n, j]))   # draws edit computed for this lab
                 ok = bool(testable and eff.d["missing"][n, j] <= -thr)
             rows.append((n, CANON_VARS[j], kind, testable, ok))
     return pd.DataFrame(rows, columns=["case", "lab", "kind", "testable", "faithful"])
@@ -89,7 +89,7 @@ def main():
         rows = idx.reindex(pd.MultiIndex.from_arrays([al["enc_id"], al["t"]])).to_numpy()
         assert not np.isnan(rows.astype(float)).any(), "alert rows not found"
         b = build_batch(h, rows.astype(np.int64), cfg.tool.window_hours)
-        eff = compute_effects(tool, b, cfg.verify, modes=("ablate", "missing"))
+        eff = compute_effects(tool, b, cfg.verify, modes=("ablate", "missing"), missing_all_observed=True)
         # sanity check: grouped explanation reproduces the confirmatory per-alert verdicts
         from ..verify.faithfulness import score_explanation
         sc = score_explanation(tool.explain(b, cfg.verify.k_claims), eff, cfg.verify.k_claims)
@@ -107,6 +107,7 @@ def main():
              "share_lab_items_that_are_draws": float((vt["kind"] == "draws").mean()) if len(vt) else None,
              "value_items_faithful": float(vt.loc[vt["kind"] == "value", "faithful"].mean()) if (vt["kind"] == "value").any() else None,
              "draws_items_faithful": float(vt.loc[vt["kind"] == "draws", "faithful"].mean()) if (vt["kind"] == "draws").any() else None,
+             "n_draws_items_tested": int((vt["kind"] == "draws").sum()), "n_draws_items_cited": int((v["kind"] == "draws").sum()),
              "lactate": {"n_items": int(len(lac)), "share_draws": float((lac["kind"] == "draws").mean()) if len(lac) >= 10 else None,
                          "value_items_faithful": float(lac.loc[lac["kind"] == "value", "faithful"].mean()) if (lac["kind"] == "value").sum() >= 10 else None,
                          "draws_items_faithful": float(lac.loc[lac["kind"] == "draws", "faithful"].mean()) if (lac["kind"] == "draws").sum() >= 10 else None}}

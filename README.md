@@ -110,7 +110,7 @@ src/                     the glassbox package: the checker and the study code
   verify/                value, draws and control edits; per-citation verdicts; statistics
   study/                 cohort rules, confirmatory run, analysis, later exploratory analyses
 tests/                   unit and smoke tests
-scripts/                 figure and diagram builders; clean re-run check
+scripts/                 figure and diagram builders; clean re-run check; co-author review checks
 outputs/                 aggregate results only (JSON, CSV, figures, run logs)
   study/                 every number in the paper; figures/ holds the paper's figures
 ```
@@ -153,6 +153,7 @@ python -m glassbox.study.mixed_pairs    # checker control with known value and d
 python -m glassbox.study.label_check    # label-duration and retrain-accuracy checks
 python -m glassbox.study.era_check      # AUROC by MIMIC-IV era with PhysioNet-style records
 python scripts/make_acm_charts.py       # data figures -> outputs/study/figures/
+python scripts/coauthor_checks.py       # December 2026 co-author review numbers
 python -m pytest                        # tests
 ```
 
@@ -172,12 +173,15 @@ The Journal of Medical Systems version was reviewed by the co-author. Each quest
 | Question | Answer | Evidence |
 |---|---|---|
 | How were hourly labels built for MIMIC-IV and eICU? | Positive from six hours before Sepsis-3 onset, as in PhysioNet, but kept positive until discharge or the 168-hour limit; PhysioNet septic records end about three hours after onset (median 10 positive hours, against 111 in MIMIC-IV and 79 in eICU). With MIMIC-IV and eICU septic records cut the PhysioNet way, AUROC is 0.616 and 0.550 instead of 0.796 and 0.732, utility is unchanged, and lab-value faithful alerts move by at most 0.1 points. MIMIC-IV AUROC by era stays flat with cut records (0.605 to 0.624). | `src/study/label_check.py`, `src/study/era_check.py`, `outputs/study/label_check.json`, `outputs/study/era_check.json` |
-| Was set B seen before the lock, and what does `prereg-v1` fix? | Set B and the set A test patients were analyzed in the September and October 2026 development runs, as `prior_exposure` in `preregistration.yaml` records, so the set B comparison is a replication. The lock came before any model was applied to the full MIMIC-IV and eICU-CRD releases and fixes the hypotheses, cohort and label rules, the 5% threshold, the 24-hour window, three reasons per alert, the 20,000-alert cap and its seed, the 20 retrains and the analysis plan. The registration is self-attested (git tag plus SHA-256 lock, no external registry). | `preregistration.yaml`, `configs/prereg.lock.json` |
+| Was set B seen before the lock, and what does `prereg-v1` fix? | Set B and the set A test patients were analyzed in the September and October 2026 development runs, as `prior_exposure` in `preregistration.yaml` records, so the set B arm of H1 is not a blind test. The lock came before any model was applied to the full MIMIC-IV and eICU-CRD releases and fixes the hypotheses, cohort and label rules, the 5% threshold, the 24-hour window, three reasons per alert, the 20,000-alert cap and its seed, the 20 retrains and the analysis plan. The registration is self-attested (git tag plus SHA-256 lock, no external registry). | `preregistration.yaml`, `configs/prereg.lock.json` |
 | How were the 20,000 alerts chosen? | Simple random sample of first alerts, without replacement, seed 2026, not stratified; only MIMIC-IV and eICU exceeded the cap. | `src/pipeline.py` (`first_alert_rows`), `preregistration.yaml` (`cap_per_dataset`) |
 | Which denominator gives "36% lactate"? | None; the correct share of tested lab citations is 34.7% (159 of 458) at the training hospital and 12.9% (1,263 of 9,827) in eICU. The adjusted eICU difference is +3.34 points, so +3.3 is right. | `outputs/study/label_check.json`, `outputs/study/revision.json` |
 | Did sensitivity stay within 1.5 points without measurement features? | Yes; the largest change is 1.48 points (89.16 to 87.68, 71.21 to 72.64, 98.14 to 98.26, 86.41 to 87.11). | `outputs/study/revision.json` (`alerting`) |
 | How accurate were the 20 retrains? | AUROC 0.829 to 0.848, 0.776 to 0.808, 0.784 to 0.804 and 0.721 to 0.741, within 0.032 of each other in every dataset, while lab-value faithful alerts range from 58.1% to 84.6% at the training hospital. | `outputs/study/label_check.json` (`retrain_auroc`) |
 | How was the true share in the mixed control computed? | From the generating formula alone, r·g/ḡ over r·g/ḡ + (1 − r)·h/h̄ (g: lactate above 2 mmol/L, h: log of one plus the draw count, ḡ and h̄: nonzero training means), never from the checker. Median true shares among cited cases are 0.22 and 0.46 at the 25% and 50% mixes. | `src/study/mixed_pairs.py`, `outputs/study/mixed_control_table.json` |
+| Did draw items fail the draws edit in 36.5% to 40.5% of split explanations? | No. `split.py` counted a draw item as failed when the draws edit had not been run for it, which happens when the lab's latest value is normal. `compute_effects(..., missing_all_observed=True)` now runs that edit for every measured lab: draw items pass in 93.5% to 98.9% and value items in 95.1% to 98.1%. The confirmatory analysis does not use the option and is unchanged. | `src/verify/effects.py`, `src/study/split.py`, `outputs/study/split_explanations.json` |
+| Why is MIMIC-IV AUROC only 0.616 with matched label durations, when the data come from the training hospital? | Not fully separated. Against the set A test patients, MIMIC-IV 2008 to 2010 has similar measurement rates and medians for most variables, records blood gases and glucose less often, and has matched-duration AUROC of 0.605 to 0.624 in every era, including 2008 to 2010. | `scripts/coauthor_checks.py variables`, `outputs/study/var_compare.json`, `outputs/study/era_check.json` |
+| Where do the other figures added in this review come from? | Deletion test on lactate 97.5% to 98.9%; lab-mix-adjusted MIMIC-IV rates 80.4% (2008 to 2010) and 80.1% (2020 to 2022); value-only gain over 20 retrain pairs 21.8 points (2.7 to 32.3). | `scripts/coauthor_checks.py`, `outputs/study/lactate_edits.json`, `outputs/study/nomeas_retrains.json` |
 
 ## Data protection
 
