@@ -1,0 +1,845 @@
+{
+ "note": "EXPLORATORY, co-author review 27 Dec 2026, after prereg-v1. Aggregates only; n<10 suppressed.",
+ "datasets": {
+  "physionet_a_test": {
+   "claims_reproduce_confirmatory": true,
+   "n_alerts": 1133,
+   "n_lab_citations": 1152,
+   "categories_all_labs": {
+    "value_supported": 319,
+    "earlier_value_supported": null,
+    "draws_only": 580,
+    "no_effect": 11,
+    "not_measured": 237
+   },
+   "categories_latest_normal": {
+    "value_supported": 0,
+    "earlier_value_supported": null,
+    "draws_only": 447,
+    "no_effect": null,
+    "not_measured": 0
+   },
+   "categories_by_lab": {
+    "BUN": {
+     "value_supported": 12,
+     "earlier_value_supported": 0,
+     "draws_only": 0,
+     "no_effect": 0,
+     "not_measured": null
+    },
+    "Bilirubin_total": {
+     "value_supported": 0,
+     "earlier_value_supported": 0,
+     "draws_only": 133,
+     "no_effect": null,
+     "not_measured": 0
+    },
+    "Creatinine": {
+     "value_supported": 118,
+     "earlier_value_supported": 0,
+     "draws_only": null,
+     "no_effect": 0,
+     "not_measured": 45
+    },
+    "Glucose": {
+     "value_supported": 17,
+     "earlier_value_supported": null,
+     "draws_only": 10,
+     "no_effect": null,
+     "not_measured": 176
+    },
+    "HCO3": {
+     "value_supported": 38,
+     "earlier_value_supported": 0,
+     "draws_only": null,
+     "no_effect": 0,
+     "not_measured": 0
+    },
+    "Lactate": {
+     "value_supported": 32,
+     "earlier_value_supported": null,
+     "draws_only": 374,
+     "no_effect": null,
+     "not_measured": 0
+    },
+    "PaCO2": {
+     "value_supported": null,
+     "earlier_value_supported": null,
+     "draws_only": null,
+     "no_effect": 0,
+     "not_measured": null
+    },
+    "Platelets": {
+     "value_supported": null,
+     "earlier_value_supported": 0,
+     "draws_only": 25,
+     "no_effect": 0,
+     "not_measured": 0
+    },
+    "WBC": {
+     "value_supported": 90,
+     "earlier_value_supported": null,
+     "draws_only": 15,
+     "no_effect": 0,
+     "not_measured": null
+    },
+    "pH": {
+     "value_supported": 0,
+     "earlier_value_supported": 0,
+     "draws_only": 13,
+     "no_effect": 0,
+     "not_measured": 0
+    }
+   },
+   "value_share_by_lab": {
+    "BUN": {
+     "n": 5,
+     "median": null,
+     "q25": null,
+     "q75": null,
+     "n_tested": 12,
+     "n_undefined": 7
+    },
+    "Creatinine": {
+     "n": 89,
+     "median": 1.0,
+     "q25": 1.0,
+     "q75": 1.0,
+     "n_tested": 119,
+     "n_undefined": 30
+    },
+    "Glucose": {
+     "n": 4,
+     "median": null,
+     "q25": null,
+     "q75": null,
+     "n_tested": 20,
+     "n_undefined": 16
+    },
+    "HCO3": {
+     "n": 37,
+     "median": 1.0,
+     "q25": 1.0,
+     "q75": 1.0,
+     "n_tested": 38,
+     "n_undefined": 1
+    },
+    "Lactate": {
+     "n": 155,
+     "median": 0.0,
+     "q25": 0.0,
+     "q75": 0.08094836229169089,
+     "n_tested": 159,
+     "n_undefined": 4
+    },
+    "WBC": {
+     "n": 71,
+     "median": 1.0,
+     "q25": 1.0,
+     "q75": 1.0,
+     "n_tested": 90,
+     "n_undefined": 19
+    }
+   },
+   "value_share_all_labs": {
+    "n": 381,
+    "median": 0.9961242993150362,
+    "q25": 0.006702569123721947,
+    "q75": 1.0,
+    "n_tested": 458,
+    "n_undefined": 77
+   },
+   "lactate_shap_vs_checker": {
+    "n": 155,
+    "checker_share": {
+     "n": 155,
+     "median": 0.0,
+     "q25": 0.0,
+     "q75": 0.08094836229169089
+    },
+    "shap_share": {
+     "n": 159,
+     "median": 0.1841665655374527,
+     "q25": 0.10734749957919121,
+     "q75": 0.24362649768590927
+    },
+    "spearman": 0.3492044734448708,
+    "median_abs_diff": 0.1310652428113881,
+    "checker_fail_shap_value_majority": 0.0
+   },
+   "draws_edit_baseline": {
+    "random_uncited_measured_lab_pass": 0.2192513368983957,
+    "n_random": 748,
+    "cited_measured_lab_pass": 0.9103825136612022,
+    "n_cited_measured": 915
+   },
+   "lactate_after_ph_hco3": {
+    "n": 159,
+    "plain_value_edit_pass": 0.20125786163522014,
+    "added_lactate_effect_pass": 0.18867924528301888,
+    "n_with_abnormal_ph_or_hco3": 108,
+    "added_pass_when_ph_or_hco3_abnormal": 0.21296296296296297,
+    "plain_pass_when_ph_or_hco3_abnormal": 0.23148148148148148
+   },
+   "lactate_sampled_normal": {
+    "pool_median": 1.2999999523162842,
+    "pool_q25": 1.0,
+    "pool_q75": 1.600000023841858,
+    "pass_by_replicate": [
+     0.11949685534591195,
+     0.1509433962264151,
+     0.12578616352201258,
+     0.11949685534591195,
+     0.13836477987421383
+    ],
+    "pass_mean": 0.13081761006289308
+   }
+  },
+  "physionet_b": {
+   "claims_reproduce_confirmatory": true,
+   "n_alerts": 4113,
+   "n_lab_citations": 4253,
+   "categories_all_labs": {
+    "value_supported": 1232,
+    "earlier_value_supported": 46,
+    "draws_only": 2109,
+    "no_effect": 72,
+    "not_measured": 794
+   },
+   "categories_latest_normal": {
+    "value_supported": 0,
+    "earlier_value_supported": 46,
+    "draws_only": 1563,
+    "no_effect": 39,
+    "not_measured": 0
+   },
+   "categories_by_lab": {
+    "BUN": {
+     "value_supported": 93,
+     "earlier_value_supported": 0,
+     "draws_only": null,
+     "no_effect": 0,
+     "not_measured": 69
+    },
+    "Bilirubin_total": {
+     "value_supported": null,
+     "earlier_value_supported": 0,
+     "draws_only": 536,
+     "no_effect": null,
+     "not_measured": 0
+    },
+    "Creatinine": {
+     "value_supported": 519,
+     "earlier_value_supported": 0,
+     "draws_only": null,
+     "no_effect": 16,
+     "not_measured": 326
+    },
+    "Glucose": {
+     "value_supported": 72,
+     "earlier_value_supported": 31,
+     "draws_only": 33,
+     "no_effect": 12,
+     "not_measured": 291
+    },
+    "HCO3": {
+     "value_supported": null,
+     "earlier_value_supported": 0,
+     "draws_only": 0,
+     "no_effect": 0,
+     "not_measured": 26
+    },
+    "Lactate": {
+     "value_supported": 129,
+     "earlier_value_supported": null,
+     "draws_only": 1409,
+     "no_effect": 17,
+     "not_measured": 0
+    },
+    "PaCO2": {
+     "value_supported": 47,
+     "earlier_value_supported": null,
+     "draws_only": null,
+     "no_effect": 0,
+     "not_measured": null
+    },
+    "Platelets": {
+     "value_supported": 83,
+     "earlier_value_supported": 0,
+     "draws_only": 20,
+     "no_effect": null,
+     "not_measured": 0
+    },
+    "WBC": {
+     "value_supported": 276,
+     "earlier_value_supported": null,
+     "draws_only": 59,
+     "no_effect": null,
+     "not_measured": 69
+    },
+    "pH": {
+     "value_supported": 0,
+     "earlier_value_supported": null,
+     "draws_only": 41,
+     "no_effect": null,
+     "not_measured": null
+    }
+   },
+   "value_share_by_lab": {
+    "BUN": {
+     "n": 28,
+     "median": 1.0,
+     "q25": 1.0,
+     "q75": 1.0,
+     "n_tested": 93,
+     "n_undefined": 65
+    },
+    "Bilirubin_total": {
+     "n": 46,
+     "median": 0.0,
+     "q25": 0.0,
+     "q75": 0.0,
+     "n_tested": 48,
+     "n_undefined": 2
+    },
+    "Creatinine": {
+     "n": 322,
+     "median": 1.0,
+     "q25": 1.0,
+     "q75": 1.0,
+     "n_tested": 536,
+     "n_undefined": 214
+    },
+    "Glucose": {
+     "n": 48,
+     "median": 1.0,
+     "q25": 0.8122776319073628,
+     "q75": 1.0,
+     "n_tested": 79,
+     "n_undefined": 31
+    },
+    "Lactate": {
+     "n": 627,
+     "median": 0.010771073033188583,
+     "q25": 0.0,
+     "q75": 0.09358602607100441,
+     "n_tested": 634,
+     "n_undefined": 7
+    },
+    "PaCO2": {
+     "n": 48,
+     "median": 0.9331567626347865,
+     "q25": 0.8535310382084089,
+     "q75": 1.0,
+     "n_tested": 48,
+     "n_undefined": 0
+    },
+    "Platelets": {
+     "n": 83,
+     "median": 1.0,
+     "q25": 0.8895960388756781,
+     "q75": 1.0,
+     "n_tested": 86,
+     "n_undefined": 3
+    },
+    "WBC": {
+     "n": 239,
+     "median": 1.0,
+     "q25": 1.0,
+     "q75": 1.0,
+     "n_tested": 280,
+     "n_undefined": 41
+    }
+   },
+   "value_share_all_labs": {
+    "n": 1448,
+    "median": 0.8587000725592033,
+    "q25": 0.013422600345757159,
+    "q75": 1.0,
+    "n_tested": 1811,
+    "n_undefined": 363
+   },
+   "lactate_shap_vs_checker": {
+    "n": 627,
+    "checker_share": {
+     "n": 627,
+     "median": 0.010771073033188583,
+     "q25": 0.0,
+     "q75": 0.09358602607100441
+    },
+    "shap_share": {
+     "n": 634,
+     "median": 0.19026217609643936,
+     "q25": 0.13811856880784035,
+     "q75": 0.23744457960128784
+    },
+    "spearman": 0.4638343016886197,
+    "median_abs_diff": 0.14767675806790942,
+    "checker_fail_shap_value_majority": 0.003189792663476874
+   },
+   "draws_edit_baseline": {
+    "random_uncited_measured_lab_pass": 0.1554782608695652,
+    "n_random": 2875,
+    "cited_measured_lab_pass": 0.8823359352413992,
+    "n_cited_measured": 3459
+   },
+   "lactate_after_ph_hco3": {
+    "n": 634,
+    "plain_value_edit_pass": 0.20347003154574134,
+    "added_lactate_effect_pass": 0.20189274447949526,
+    "n_with_abnormal_ph_or_hco3": 274,
+    "added_pass_when_ph_or_hco3_abnormal": 0.1897810218978102,
+    "plain_pass_when_ph_or_hco3_abnormal": 0.19343065693430658
+   },
+   "lactate_sampled_normal": {
+    "pool_median": 1.340000033378601,
+    "pool_q25": 1.0700000524520874,
+    "pool_q75": 1.6299999952316284,
+    "pass_by_replicate": [
+     0.1277602523659306,
+     0.12933753943217666,
+     0.12618296529968454,
+     0.11829652996845426,
+     0.12302839116719243
+    ],
+    "pass_mean": 0.12492113564668769
+   }
+  },
+  "mimic_iv": {
+   "claims_reproduce_confirmatory": true,
+   "n_alerts": 20000,
+   "n_lab_citations": 23384,
+   "categories_all_labs": {
+    "value_supported": 8898,
+    "earlier_value_supported": 248,
+    "draws_only": 11046,
+    "no_effect": 664,
+    "not_measured": 2528
+   },
+   "categories_latest_normal": {
+    "value_supported": 0,
+    "earlier_value_supported": 248,
+    "draws_only": 8912,
+    "no_effect": 367,
+    "not_measured": 0
+   },
+   "categories_by_lab": {
+    "BUN": {
+     "value_supported": 882,
+     "earlier_value_supported": 0,
+     "draws_only": null,
+     "no_effect": null,
+     "not_measured": 460
+    },
+    "Bilirubin_total": {
+     "value_supported": 17,
+     "earlier_value_supported": 0,
+     "draws_only": 3857,
+     "no_effect": 43,
+     "not_measured": 0
+    },
+    "Creatinine": {
+     "value_supported": 2766,
+     "earlier_value_supported": 0,
+     "draws_only": null,
+     "no_effect": 61,
+     "not_measured": 382
+    },
+    "Glucose": {
+     "value_supported": 549,
+     "earlier_value_supported": 57,
+     "draws_only": 105,
+     "no_effect": 184,
+     "not_measured": 1358
+    },
+    "HCO3": {
+     "value_supported": 1335,
+     "earlier_value_supported": null,
+     "draws_only": 101,
+     "no_effect": 38,
+     "not_measured": 0
+    },
+    "Lactate": {
+     "value_supported": 867,
+     "earlier_value_supported": 153,
+     "draws_only": 6330,
+     "no_effect": 84,
+     "not_measured": 0
+    },
+    "PaCO2": {
+     "value_supported": 361,
+     "earlier_value_supported": 30,
+     "draws_only": 43,
+     "no_effect": null,
+     "not_measured": 139
+    },
+    "Platelets": {
+     "value_supported": 230,
+     "earlier_value_supported": 0,
+     "draws_only": 281,
+     "no_effect": 110,
+     "not_measured": 0
+    },
+    "WBC": {
+     "value_supported": 1891,
+     "earlier_value_supported": null,
+     "draws_only": 111,
+     "no_effect": 40,
+     "not_measured": 132
+    },
+    "pH": {
+     "value_supported": 0,
+     "earlier_value_supported": 0,
+     "draws_only": 207,
+     "no_effect": 90,
+     "not_measured": 57
+    }
+   },
+   "value_share_by_lab": {
+    "BUN": {
+     "n": 209,
+     "median": 1.0,
+     "q25": 1.0,
+     "q75": 1.0,
+     "n_tested": 889,
+     "n_undefined": 680
+    },
+    "Bilirubin_total": {
+     "n": 203,
+     "median": 0.0,
+     "q25": 0.0,
+     "q75": 0.0,
+     "n_tested": 224,
+     "n_undefined": 21
+    },
+    "Creatinine": {
+     "n": 1722,
+     "median": 1.0,
+     "q25": 1.0,
+     "q75": 1.0,
+     "n_tested": 2830,
+     "n_undefined": 1108
+    },
+    "Glucose": {
+     "n": 273,
+     "median": 1.0,
+     "q25": 1.0,
+     "q75": 1.0,
+     "n_tested": 662,
+     "n_undefined": 389
+    },
+    "HCO3": {
+     "n": 1289,
+     "median": 1.0,
+     "q25": 1.0,
+     "q75": 1.0,
+     "n_tested": 1377,
+     "n_undefined": 88
+    },
+    "Lactate": {
+     "n": 2733,
+     "median": 0.009928238466727019,
+     "q25": 0.0,
+     "q75": 0.15965796231105267,
+     "n_tested": 2776,
+     "n_undefined": 43
+    },
+    "PaCO2": {
+     "n": 376,
+     "median": 0.8910519932777946,
+     "q25": 0.7845909823235003,
+     "q75": 0.9805925528938482,
+     "n_tested": 380,
+     "n_undefined": 4
+    },
+    "Platelets": {
+     "n": 238,
+     "median": 1.0,
+     "q25": 0.8643768393253887,
+     "q75": 1.0,
+     "n_tested": 262,
+     "n_undefined": 24
+    },
+    "WBC": {
+     "n": 1481,
+     "median": 1.0,
+     "q25": 1.0,
+     "q75": 1.0,
+     "n_tested": 1928,
+     "n_undefined": 447
+    }
+   },
+   "value_share_all_labs": {
+    "n": 8525,
+    "median": 1.0,
+    "q25": 0.11617173785115353,
+    "q75": 1.0,
+    "n_tested": 11329,
+    "n_undefined": 2804
+   },
+   "lactate_shap_vs_checker": {
+    "n": 2733,
+    "checker_share": {
+     "n": 2733,
+     "median": 0.009928238466727019,
+     "q25": 0.0,
+     "q75": 0.15965796231105267
+    },
+    "shap_share": {
+     "n": 2776,
+     "median": 0.18429628759622574,
+     "q25": 0.12371764704585075,
+     "q75": 0.26280906051397324
+    },
+    "spearman": 0.44040551147731627,
+    "median_abs_diff": 0.13685815919580469,
+    "checker_fail_shap_value_majority": 0.0021953896816684962
+   },
+   "draws_edit_baseline": {
+    "random_uncited_measured_lab_pass": 0.1778722218351564,
+    "n_random": 14353,
+    "cited_measured_lab_pass": 0.8477656309934791,
+    "n_cited_measured": 20856
+   },
+   "lactate_after_ph_hco3": {
+    "n": 2776,
+    "plain_value_edit_pass": 0.3123198847262248,
+    "added_lactate_effect_pass": 0.28134005763688763,
+    "n_with_abnormal_ph_or_hco3": 1943,
+    "added_pass_when_ph_or_hco3_abnormal": 0.30159547092125577,
+    "plain_pass_when_ph_or_hco3_abnormal": 0.3458569222851261
+   },
+   "lactate_sampled_normal": {
+    "pool_median": 1.2999999523162842,
+    "pool_q25": 1.0,
+    "pool_q75": 1.600000023841858,
+    "pass_by_replicate": [
+     0.21829971181556196,
+     0.2309077809798271,
+     0.22298270893371758,
+     0.22730547550432276,
+     0.22514409221902018
+    ],
+    "pass_mean": 0.2249279538904899
+   }
+  },
+  "eicu": {
+   "claims_reproduce_confirmatory": true,
+   "n_alerts": 20000,
+   "n_lab_citations": 21193,
+   "categories_all_labs": {
+    "value_supported": 8501,
+    "earlier_value_supported": 255,
+    "draws_only": 8677,
+    "no_effect": 616,
+    "not_measured": 3144
+   },
+   "categories_latest_normal": {
+    "value_supported": 0,
+    "earlier_value_supported": 255,
+    "draws_only": 7657,
+    "no_effect": 310,
+    "not_measured": 0
+   },
+   "categories_by_lab": {
+    "BUN": {
+     "value_supported": 864,
+     "earlier_value_supported": 0,
+     "draws_only": 37,
+     "no_effect": 19,
+     "not_measured": 371
+    },
+    "Bilirubin_total": {
+     "value_supported": null,
+     "earlier_value_supported": 0,
+     "draws_only": 5496,
+     "no_effect": 44,
+     "not_measured": 0
+    },
+    "Creatinine": {
+     "value_supported": 2842,
+     "earlier_value_supported": null,
+     "draws_only": null,
+     "no_effect": 147,
+     "not_measured": 1842
+    },
+    "Glucose": {
+     "value_supported": 520,
+     "earlier_value_supported": 148,
+     "draws_only": 129,
+     "no_effect": 171,
+     "not_measured": 505
+    },
+    "HCO3": {
+     "value_supported": 1042,
+     "earlier_value_supported": null,
+     "draws_only": 63,
+     "no_effect": 34,
+     "not_measured": 12
+    },
+    "Lactate": {
+     "value_supported": 526,
+     "earlier_value_supported": 76,
+     "draws_only": 2263,
+     "no_effect": 65,
+     "not_measured": 0
+    },
+    "PaCO2": {
+     "value_supported": 232,
+     "earlier_value_supported": 26,
+     "draws_only": 51,
+     "no_effect": null,
+     "not_measured": 50
+    },
+    "Platelets": {
+     "value_supported": 249,
+     "earlier_value_supported": 0,
+     "draws_only": 316,
+     "no_effect": 36,
+     "not_measured": null
+    },
+    "WBC": {
+     "value_supported": 2219,
+     "earlier_value_supported": null,
+     "draws_only": 122,
+     "no_effect": 69,
+     "not_measured": 302
+    },
+    "pH": {
+     "value_supported": 0,
+     "earlier_value_supported": 0,
+     "draws_only": 195,
+     "no_effect": 23,
+     "not_measured": 61
+    }
+   },
+   "value_share_by_lab": {
+    "BUN": {
+     "n": 158,
+     "median": 1.0,
+     "q25": 1.0,
+     "q75": 1.0,
+     "n_tested": 875,
+     "n_undefined": 717
+    },
+    "Bilirubin_total": {
+     "n": 206,
+     "median": 0.0,
+     "q25": 0.0,
+     "q75": 0.0,
+     "n_tested": 222,
+     "n_undefined": 16
+    },
+    "Creatinine": {
+     "n": 1514,
+     "median": 1.0,
+     "q25": 1.0,
+     "q75": 1.0,
+     "n_tested": 2940,
+     "n_undefined": 1426
+    },
+    "Glucose": {
+     "n": 399,
+     "median": 1.0,
+     "q25": 0.9058990819800914,
+     "q75": 1.0,
+     "n_tested": 631,
+     "n_undefined": 232
+    },
+    "HCO3": {
+     "n": 1005,
+     "median": 1.0,
+     "q25": 1.0,
+     "q75": 1.0,
+     "n_tested": 1069,
+     "n_undefined": 64
+    },
+    "Lactate": {
+     "n": 1243,
+     "median": 0.07825531831806441,
+     "q25": 0.0,
+     "q75": 0.3117038360878852,
+     "n_tested": 1263,
+     "n_undefined": 20
+    },
+    "PaCO2": {
+     "n": 252,
+     "median": 0.8448532322429763,
+     "q25": 0.6180381042723052,
+     "q75": 0.9508800526823669,
+     "n_tested": 253,
+     "n_undefined": 1
+    },
+    "Platelets": {
+     "n": 254,
+     "median": 0.9795280538156254,
+     "q25": 0.8613390206558774,
+     "q75": 1.0,
+     "n_tested": 263,
+     "n_undefined": 9
+    },
+    "WBC": {
+     "n": 1744,
+     "median": 1.0,
+     "q25": 1.0,
+     "q75": 1.0,
+     "n_tested": 2310,
+     "n_undefined": 566
+    }
+   },
+   "value_share_all_labs": {
+    "n": 6776,
+    "median": 1.0,
+    "q25": 0.6656981337332162,
+    "q75": 1.0,
+    "n_tested": 9827,
+    "n_undefined": 3051
+   },
+   "lactate_shap_vs_checker": {
+    "n": 1243,
+    "checker_share": {
+     "n": 1243,
+     "median": 0.07825531831806441,
+     "q25": 0.0,
+     "q75": 0.3117038360878852
+    },
+    "shap_share": {
+     "n": 1263,
+     "median": 0.23313668370246887,
+     "q25": 0.1588030904531479,
+     "q75": 0.3363059461116791
+    },
+    "spearman": 0.536802562827025,
+    "median_abs_diff": 0.15042340842963886,
+    "checker_fail_shap_value_majority": 0.0056315366049879325
+   },
+   "draws_edit_baseline": {
+    "random_uncited_measured_lab_pass": 0.19303774276291683,
+    "n_random": 13645,
+    "cited_measured_lab_pass": 0.8127320073134245,
+    "n_cited_measured": 18049
+   },
+   "lactate_after_ph_hco3": {
+    "n": 1263,
+    "plain_value_edit_pass": 0.4164687252573238,
+    "added_lactate_effect_pass": 0.3903404592240697,
+    "n_with_abnormal_ph_or_hco3": 856,
+    "added_pass_when_ph_or_hco3_abnormal": 0.3925233644859813,
+    "plain_pass_when_ph_or_hco3_abnormal": 0.4310747663551402
+   },
+   "lactate_sampled_normal": {
+    "pool_median": 1.2000000476837158,
+    "pool_q25": 0.8999999761581421,
+    "pool_q75": 1.600000023841858,
+    "pass_by_replicate": [
+     0.2977038796516231,
+     0.2913697545526524,
+     0.3008709422011085,
+     0.29849564528899447,
+     0.30324623911322246
+    ],
+    "pass_mean": 0.29833729216152016
+   }
+  }
+ }
+}

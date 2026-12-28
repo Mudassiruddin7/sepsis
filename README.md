@@ -154,6 +154,7 @@ python -m glassbox.study.label_check    # label-duration and retrain-accuracy ch
 python -m glassbox.study.era_check      # AUROC by MIMIC-IV era with PhysioNet-style records
 python scripts/make_acm_charts.py       # data figures -> outputs/study/figures/
 python scripts/coauthor_checks.py       # December 2026 co-author review numbers
+python -m glassbox.study.review3        # 27 December 2026 review analyses (add mimic or mimic_retrains to run those)
 python -m pytest                        # tests
 ```
 
@@ -182,6 +183,8 @@ The Journal of Medical Systems version was reviewed by the co-author. Each quest
 | Did draw items fail the draws edit in 36.5% to 40.5% of split explanations? | No. `split.py` counted a draw item as failed when the draws edit had not been run for it, which happens when the lab's latest value is normal. `compute_effects(..., missing_all_observed=True)` now runs that edit for every measured lab: draw items pass in 93.5% to 98.9% and value items in 95.1% to 98.1%. The confirmatory analysis does not use the option and is unchanged. | `src/verify/effects.py`, `src/study/split.py`, `outputs/study/split_explanations.json` |
 | Why is MIMIC-IV AUROC only 0.616 with matched label durations, when the data come from the training hospital? | Not fully separated. Against the set A test patients, MIMIC-IV 2008 to 2010 has similar measurement rates and medians for most variables, records blood gases and glucose less often, and has matched-duration AUROC of 0.605 to 0.624 in every era, including 2008 to 2010. | `scripts/coauthor_checks.py variables`, `outputs/study/var_compare.json`, `outputs/study/era_check.json` |
 | Where do the other figures added in this review come from? | Deletion test on lactate 97.5% to 98.9%; lab-mix-adjusted MIMIC-IV rates 80.4% (2008 to 2010) and 80.1% (2020 to 2022); value-only gain over 20 retrain pairs 21.8 points (2.7 to 32.3). | `scripts/coauthor_checks.py`, `outputs/study/lactate_edits.json`, `outputs/study/nomeas_retrains.json` |
+| What does the checker add over a SHAP split, and is the lactate result stable? (27 Dec review) | The checker recovers known value shares within 0.03; the SHAP split gives 0.47 when the true share is 0. Lactate passes in a median of 20% to 33% of set A retrains (range 2% to 83%); pH and bicarbonate or sampled normal values do not change it. All 49,982 lab citations are grouped (45% draws only). | `src/study/review3.py` (`alerts`, `retrains`, `mixed`), `outputs/study/review3_*.json`, `scripts/make_review3_figure.py` |
+| Does a model refitted on MIMIC-IV behave differently? | AUROC 0.773 (later MIMIC-IV), 0.705 (set B), 0.681 (eICU); across 20 retrains its lactate citations pass in a median of 88% to 91%, and every retrain passes more than half. Set A labels do not rise with the lactate value. | `src/study/review3.py` (`mimic`, `mimic_retrains`), `outputs/study/review3_mimic.json` |
 
 ## Data protection
 

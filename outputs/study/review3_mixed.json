@@ -1,0 +1,95 @@
+{
+ "note": "EXPLORATORY, co-author review 27 Dec 2026. Known-mix control (revision.py design) with the SHAP value share added.",
+ "results": {
+  "0.0": {
+   "n_lactate_citations": 935,
+   "reproduces_revision_n": true,
+   "true_share_median": 0.0,
+   "checker": {
+    "n": 935,
+    "median": 0.0,
+    "median_abs_error": 0.0,
+    "spearman_with_true": null
+   },
+   "shap": {
+    "n": 935,
+    "median": 0.47456055879592896,
+    "median_abs_error": 0.47456055879592896,
+    "spearman_with_true": null
+   },
+   "spearman_checker_vs_shap": -0.5131419478689772
+  },
+  "0.25": {
+   "n_lactate_citations": 940,
+   "reproduces_revision_n": true,
+   "true_share_median": 0.21755817532539368,
+   "checker": {
+    "n": 940,
+    "median": 0.23080860142475879,
+    "median_abs_error": 0.028862337536301963,
+    "spearman_with_true": 0.9648368705556539
+   },
+   "shap": {
+    "n": 940,
+    "median": 0.7512514591217041,
+    "median_abs_error": 0.3218391239643097,
+    "spearman_with_true": 0.3098371357541018
+   },
+   "spearman_checker_vs_shap": 0.29099884934543263
+  },
+  "0.5": {
+   "n_lactate_citations": 938,
+   "reproduces_revision_n": true,
+   "true_share_median": 0.4561542868614197,
+   "checker": {
+    "n": 938,
+    "median": 0.4883036412264104,
+    "median_abs_error": 0.03302440004033269,
+    "spearman_with_true": 0.9765070605041
+   },
+   "shap": {
+    "n": 938,
+    "median": 0.9435010552406311,
+    "median_abs_error": 0.38444983959198,
+    "spearman_with_true": 0.30880139653172894
+   },
+   "spearman_checker_vs_shap": 0.27169307702425316
+  },
+  "0.75": {
+   "n_lactate_citations": 861,
+   "reproduces_revision_n": true,
+   "true_share_median": 0.7516223192214966,
+   "checker": {
+    "n": 861,
+    "median": 0.7541543598565268,
+    "median_abs_error": 0.025952115868850545,
+    "spearman_with_true": 0.9749859981605258
+   },
+   "shap": {
+    "n": 861,
+    "median": 0.972042441368103,
+    "median_abs_error": 0.1804048717021942,
+    "spearman_with_true": 0.46169316152767464
+   },
+   "spearman_checker_vs_shap": 0.4344486040938495
+  },
+  "1.0": {
+   "n_lactate_citations": 767,
+   "reproduces_revision_n": true,
+   "true_share_median": 1.0,
+   "checker": {
+    "n": 767,
+    "median": 0.9795593618984269,
+    "median_abs_error": 0.02044063810157315,
+    "spearman_with_true": null
+   },
+   "shap": {
+    "n": 767,
+    "median": 0.9755715727806091,
+    "median_abs_error": 0.02442842721939087,
+    "spearman_with_true": null
+   },
+   "spearman_checker_vs_shap": 0.7359345782905387
+  }
+ }
+}
