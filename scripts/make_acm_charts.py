@@ -61,7 +61,7 @@ def fig_fair():
         if s_ in cut:
             a1.plot([cut[s_], au[yi]], [yi, yi], color=GRID, lw=3, zorder=1)
             a1.plot(cut[s_], yi, "o", ms=8, mfc="white", mec=INK2, mew=1.5, zorder=3)
-            a1.text(cut[s_] - 0.016, yi, f"{cut[s_]:.3f}", va="center", ha="right", fontsize=8, color=MUTED)
+            a1.text(cut[s_] - 0.026, yi, f"{cut[s_]:.3f}", va="center", ha="right", fontsize=8, color=MUTED)
     a1.plot(au, y, "o", color=INK2, ms=8, mec="white", mew=1.3, zorder=4)
     for yi, v in zip(y, au):
         a1.text(v + 0.016, yi, f"{v:.3f}", va="center", fontsize=8.5)
@@ -85,10 +85,10 @@ def fig_fair():
         a2.plot(r0, yi, "o", ms=8, mfc="white", mec=MUTED, mew=1.6, zorder=3)
         a2.plot(r1, yi, "o", ms=8, color=BLUE, mec="white", mew=1.3, zorder=4)
         if r0 <= r1:   # observed left of adjusted: observed label on the left, adjusted label on the right
-            a2.text(r0 - 0.008, yi, f"{100 * r0:.1f}%", va="center", ha="right", fontsize=7.6, color=MUTED)
+            a2.text(r0 - 0.016, yi, f"{100 * r0:.1f}%", va="center", ha="right", fontsize=7.6, color=MUTED)
             a2.text(max(h, r1) + 0.006, yi, f"{100 * r1:.1f}%", va="center", fontsize=8.2, color=BLUE, weight="bold")
         else:          # observed right of adjusted: mirror the labels
-            a2.text(r0 + 0.008, yi, f"{100 * r0:.1f}%", va="center", fontsize=7.6, color=MUTED)
+            a2.text(r0 + 0.016, yi, f"{100 * r0:.1f}%", va="center", fontsize=7.6, color=MUTED)
             a2.text(min(l, r1) - 0.006, yi, f"{100 * r1:.1f}%", va="center", ha="right", fontsize=8.2, color=BLUE, weight="bold")
     a2.plot([], [], "o", mfc="white", mec=MUTED, mew=1.6, label="as observed")
     a2.plot([], [], "o", color=BLUE, label="same lab mix everywhere (95% CI)")
@@ -96,7 +96,7 @@ def fig_fair():
     a2.set_ylim(3.6, -0.6)
     a2.set_yticks(y, [""] * 4)
     a2.set_xlabel("Lab citations that are value-faithful")
-    a2.set_title("(b) Explanation behavior barely moves", loc="left", fontsize=9.5, weight="bold")
+    a2.set_title("(b) Value-faithful citations by dataset", loc="left", fontsize=9.5, weight="bold")
     a2.legend(loc="upper center", bbox_to_anchor=(0.45, -0.22), ncol=2, frameon=False, fontsize=8)
     for ax in (a1, a2):
         style(ax, "x")
@@ -128,9 +128,11 @@ def fig_checks():
         lo, hi = row["est_iqr"]
         a2.plot([row["true_median"]] * 2, [lo, hi], color=mixc[m], lw=2.4, zorder=3)
         a2.plot(row["true_median"], row["est_median"], "o", ms=6.5, color=mixc[m], mec="white", mew=1.1, zorder=4)
-        lab = f"{int(m * 100)}% value: {row['est_median']:.2f}"
-        a2.text(row["true_median"] + 0.03, row["est_median"] - 0.05, lab, fontsize=6.6, color=INK2, zorder=5)
-    a2.set_xlim(-0.05, 1.25)
+        a2.plot([], [], "o", ms=5, color=mixc[m], mec="white", mew=0.8,
+                label=f"{int(m * 100)}% value: {row['est_median']:.2f}")
+    a2.legend(loc="upper left", fontsize=6.6, frameon=False, handlelength=0.9, handletextpad=0.3,
+              labelspacing=0.25, borderaxespad=0.2)
+    a2.set_xlim(-0.05, 1.08)
     a2.set_ylim(-0.05, 1.08)
     a2.set_xlabel("True share of the value, per citation")
     a2.set_ylabel("Share estimated by the checker")

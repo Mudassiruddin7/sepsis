@@ -1,4 +1,4 @@
-<h1 align="center">Do Sepsis Alerts Cite the Lab Value or the Lab Order?</h1>
+<h1 align="center">Do Sepsis Alert Explanations Reflect Lab Values or Lab Orders?</h1>
 
 <p align="center">
   <b>Mohammed Mudassir Uddin</b>, Muffakham Jah College of Engineering and Technology, Hyderabad<br>
